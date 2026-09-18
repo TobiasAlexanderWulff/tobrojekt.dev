@@ -8,6 +8,12 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 
 ### Added
 
+- Cloudflare redirects for retired search, tag and portfolio-project URLs, plus temporary redirects while the blog is paused.
+
+- German and English project articles for the PCA covariance forecasting bachelor thesis and the private Local Voice Agent.
+- English article bodies for the existing Spline and Tetris projects, using shared canonical project metadata.
+- Personal About section with the completed assessments and pending formal degree status, plus a concise technology overview.
+
 - Tech‑agnostic repo scaffolding: directories and placeholders under `content/`, `public/`, `assets/`, `config/`, `docs/`, `tests/`.
 - Initial `AGENTS.md` with goals, workflows, and quality standards.
 - Minimal `README.md` and `CHANGELOG.md`.
@@ -33,6 +39,13 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 - Content/config validation test script at `tests/validate-content.mjs` with `npm run test`.
 
 ### Changed
+
+- Focus the homepage on Python, data and local AI, with three selected projects and links to the complete project list and GitHub.
+- Simplify the project index to one ordered list and localize the Projects / About navigation.
+- Limit Spline conclusions to the investigated experiments and add image dimensions.
+- Keep email addresses, contact forms and CV downloads off the public site.
+
+- Temporarily hide the blog section from the homepage and navigation, mark the placeholder post private, and omit the blog index from the sitemap while no public posts exist.
 
 - Base layout now reads site metadata and primary navigation from `config/site.json`.
 - Sitemap date serialization now skips invalid date values instead of throwing.

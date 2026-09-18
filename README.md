@@ -2,7 +2,7 @@
 
 Personal projects hub and portfolio for tobrojekt.dev. This repository will evolve to manage, present, and grow Tobias’s projects over time.
 
-This repo is intentionally tech‑agnostic at this stage. For overarching goals, workflow, and quality standards, see `AGENTS.md`.
+The site is built with Astro, MDX and Tailwind. For overarching goals, workflow, and quality standards, see `AGENTS.md`.
 
 ## Vision
 
@@ -10,10 +10,11 @@ This repo is intentionally tech‑agnostic at this stage. For overarching goals,
 - Simple to maintain, easy to extend as needs grow.
 - Strong defaults for accessibility, performance, and privacy.
 
-## Project Structure (initial)
+## Project Structure
 
-- `content/projects/` — project entries and metadata placeholders
-- `content/tags/` — tag/category metadata placeholders
+- `src/content/projects/` — canonical project metadata and German articles
+- `src/content/projectTranslations/` — English project articles
+- `src/content/tags/` — tag metadata
 - `public/` — public static assets (e.g., favicons, social images)
 - `assets/` — raw media to prepare/optimize for `public/`
 - `config/` — site metadata and redirects map
@@ -33,7 +34,7 @@ This repo is intentionally tech‑agnostic at this stage. For overarching goals,
 Notes
 
 - Site-wide metadata and primary navigation are loaded from `config/site.json`.
-- Redirect rules are defined in `config/redirects.json` (reserved for runtime mapping).
+- Cloudflare Pages redirects are defined in `public/_redirects`. The older `config/redirects.json` placeholder is reserved and is not read by the deployment.
 - Pagefind indexing runs in `postbuild` and generates `dist/pagefind` for full-text indexing.
 - Content is managed via Astro Content Collections in `src/content/`. See schemas in `src/content/config.ts`.
 - Optional external metadata: You can add `external.github` to a project entry to fetch the latest commit date at build time. Set `GITHUB_TOKEN` to raise rate limits; builds gracefully fall back if the API is unavailable.
@@ -42,8 +43,12 @@ Notes
 
 ## Content Model
 
+The homepage introduces Tobias, highlights three projects and includes an About section. The projects index lists each public project once, ordered by priority. Contact details and CV downloads are intentionally omitted. Private repositories can be described publicly without a source link.
+
+The blog is currently paused: it is hidden from the homepage and navigation, and the placeholder post is private. Blog templates remain available for later use. Cloudflare temporarily redirects blog URLs to the corresponding homepage. The blog index is only included in the sitemap when a public post exists.
+
 See tech‑neutral fields and invariants in `AGENTS.md` (Projects, Tags/Categories, Site Metadata). Astro content schemas live in `src/content/config.ts`.
-Projects are MDX files under `src/content/projects/`. Tags are JSON under `src/content/tags/`.
+Projects are MDX files under `src/content/projects/`. Keep translated article bodies in `src/content/projectTranslations/<slug>.en.mdx`, with `project: <slug>` and `locale: en` in the frontmatter. Titles and summaries remain in the canonical project entry. Tags are JSON under `src/content/tags/`.
 
 ## Projekt‑Exporte und Import
 

@@ -22,11 +22,16 @@ const resolvedTitle = resolveLocalizedValue(props.title, locale) ?? `${siteName}
 const resolvedDescription =
   resolveLocalizedValue(props.description, locale) ?? siteConfig.description ?? dictionary.site.description;
 
+const navigationLabels: Record<string, string> = {
+  '/projects': dictionary.nav.projects,
+  '/#about': dictionary.nav.about,
+  '/blogs': dictionary.nav.blogs,
+};
 const navLinks = getPrimaryNavigation()
   .filter((item) => item.href !== '/')
   .map((item) => ({
     href: localizePath(item.href, locale),
-    label: item.label,
+    label: navigationLabels[item.href] ?? item.label,
   }));
 
 const pathname = Astro.url.pathname;

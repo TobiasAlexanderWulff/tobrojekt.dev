@@ -50,7 +50,10 @@ export async function GET({ site }: { site: URL }) {
 
   const entries: SitemapEntry[] = [];
 
-  const staticPaths = ['/', '/projects', '/blogs'];
+  const staticPaths = ['/', '/projects'];
+  if (blogs.some((blog) => blog.data.visibility !== 'private')) {
+    staticPaths.push('/blogs');
+  }
   for (const path of staticPaths) {
     entries.push({ path });
   }

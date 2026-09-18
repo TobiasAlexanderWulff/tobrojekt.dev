@@ -11,5 +11,5 @@
       "~/*": ["src/*"]
     }
   },
-  "include": ["src", "astro.config.mjs", "package.json"]
+  "include": [".astro/types.d.ts", "src", "astro.config.mjs", "package.json"]
 }

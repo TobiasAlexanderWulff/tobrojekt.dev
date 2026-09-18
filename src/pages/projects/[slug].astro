@@ -28,9 +28,13 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props as { entry: ProjectEntry };
-const { Content, headings } = await entry.render();
-
 const locale = resolveLocale(Astro.currentLocale);
+const translations = await getCollection('projectTranslations');
+const translation = translations.find(
+  (item) => item.data.project === entry.slug && item.data.locale === locale,
+);
+const { Content, headings } = await (translation ?? entry).render();
+
 const dictionary = getDictionary(locale);
 const tocTitle = locale === 'de' ? 'Auf dieser Seite' : 'On this page';
 const detailsTitle = locale === 'de' ? 'Überblick' : 'Overview';

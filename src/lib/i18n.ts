@@ -29,12 +29,21 @@ export type Dictionary = {
     home: string;
     projects: string;
     blogs: string;
+    about: string;
   };
   footer: {
     rights: string;
   };
   links: Record<'demo' | 'docs' | 'github' | 'source' | 'related' | 'other', string>;
   homepage: {
+    metaDescription: string;
+    focus: string;
+    projectsCta: string;
+    allProjectsCta: string;
+    aboutHeading: string;
+    aboutParagraphs: string[];
+    toolsHeading: string;
+    tools: { label: string; items: string }[];
     heroTitle: string;
     heroIntro: string;
     featuredProjectsHeading: string;
@@ -95,6 +104,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       home: 'Home',
       projects: 'Projects',
       blogs: 'Blogs',
+      about: 'About me',
     },
     footer: {
       rights: 'All rights reserved.',
@@ -108,9 +118,27 @@ const dictionaries: Record<Locale, Dictionary> = {
       other: 'External link',
     },
     homepage: {
+      metaDescription:
+        'Tobias Wulff builds software with Python, data and local AI. Explore his bachelor thesis, voice agent and web projects.',
+      focus: 'Python · Data · Local AI',
+      projectsCta: 'Explore my work',
+      allProjectsCta: 'All projects',
+      aboutHeading: 'About me',
+      aboutParagraphs: [
+        'I enjoy exploring ideas and understanding the connections behind them. When a problem gets complex, I break it into manageable parts and work towards a solution step by step. My projects give me room to try things out, measure results and learn from what does not work.',
+        'My studies in Computer Visualistics and Design gave me a broad technical foundation. I am especially interested in projects where software development, data and AI come together.',
+        'Beyond application code, I also work with Linux and Docker in my own homelab. It gives me room to learn about deploying services, monitoring and backups.',
+      ],
+      toolsHeading: 'What I work with',
+      tools: [
+        { label: 'Software', items: 'Python · TypeScript · React · FastAPI' },
+        { label: 'Data & AI', items: 'pandas · NumPy · PyTorch · Ollama' },
+        { label: 'Development & operations', items: 'Git · Linux · Docker · automated tests' },
+      ],
       heroTitle: 'Hey, I am Tobias',
-      heroIntro: `I enjoy developing software, especially when data and machine learning are involved. I love the challenge of understanding and mastering complex topics.\n\nOn this page, I collect my projects and experiments. Feel free to take a look around, it's (mostly) tidy.`,
-      featuredProjectsHeading: 'Featured Projects',
+      heroIntro:
+        'I build software with Python and explore data, machine learning and local AI. I want to understand how new technologies work and use that understanding to build things that actually work.',
+      featuredProjectsHeading: 'Selected projects',
       featuredProjectsEmpty: 'No featured projects yet.',
       featuredBlogsHeading: 'Featured Blogs',
       featuredBlogsEmpty: 'No featured blogs yet.',
@@ -118,7 +146,8 @@ const dictionaries: Record<Locale, Dictionary> = {
     projectsIndex: {
       heading: 'Projects',
       metaDescription: 'All public projects',
-      description: 'Here you can browse all my public projects. Feel free to look around!',
+      description:
+        'From data pipelines to local AI and web applications. Here is what I have been building, exploring and learning.',
       recentHeading: 'Recently Added',
       recentEmpty: 'No recent projects found.',
       allHeading: 'All projects',
@@ -171,6 +200,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       home: 'Start',
       projects: 'Projekte',
       blogs: 'Blogs',
+      about: 'Über mich',
     },
     footer: {
       rights: 'Alle Rechte vorbehalten.',
@@ -184,10 +214,27 @@ const dictionaries: Record<Locale, Dictionary> = {
       other: 'Externer Link',
     },
     homepage: {
+      metaDescription:
+        'Tobias Wulff entwickelt Software mit Python, Daten und lokaler AI. Bachelorarbeit, Voice Agent und Webprojekte im Überblick.',
+      focus: 'Python · Daten · Lokale AI',
+      projectsCta: 'Projekte entdecken',
+      allProjectsCta: 'Alle Projekte',
+      aboutHeading: 'Über mich',
+      aboutParagraphs: [
+        'Ich probiere gerne neue Ideen aus und möchte die Zusammenhänge dahinter verstehen. Wenn ein Problem komplex wird, zerlege ich es in überschaubare Teile und arbeite mich Schritt für Schritt zu einer Lösung vor. Meine Projekte geben mir Raum, Dinge auszuprobieren, Ergebnisse zu messen und auch aus dem zu lernen, was nicht funktioniert.',
+        'Mein Studium der Computervisualistik und Design hat mir ein breites technisches Fundament gegeben. Besonders interessieren mich Projekte, in denen Softwareentwicklung, Daten und AI zusammenkommen.',
+        'Auch das Drumherum interessiert mich. In meinem Homelab beschäftige ich mich mit Linux, Docker und dem Betrieb eigener Dienste, von Monitoring bis Backups.',
+      ],
+      toolsHeading: 'Womit ich arbeite',
+      tools: [
+        { label: 'Software', items: 'Python · TypeScript · React · FastAPI' },
+        { label: 'Daten & AI', items: 'pandas · NumPy · PyTorch · Ollama' },
+        { label: 'Entwicklung & Betrieb', items: 'Git · Linux · Docker · automatisierte Tests' },
+      ],
       heroTitle: 'Hey, ich bin Tobias',
       heroIntro:
-        'Ich entwickle gerne Software, besonders wenn Daten und Machine Learning dabei eine Rolle spielen. Ich liebe die Herausforderung darin, komplexe Themen zu durchdringen und zu meistern.\n\nAuf dieser Seite sammle ich meine Projekte und Experimente. Schau dich gerne um, es ist (meistens) aufgeräumt.',
-      featuredProjectsHeading: 'Hervorgehobene Projekte',
+        'Ich entwickle Software mit Python und beschäftige mich mit Daten, Machine Learning und lokaler AI. Neue Technologien möchte ich nicht nur einsetzen, sondern verstehen, wie sie funktionieren, und daraus Lösungen bauen, die tatsächlich funktionieren.',
+      featuredProjectsHeading: 'Ausgewählte Projekte',
       featuredProjectsEmpty: 'Keine hervorgehobenen Projekte.',
       featuredBlogsHeading: 'Hervorgehobene Blogs',
       featuredBlogsEmpty: 'Keine hervorgehobenen Blogs.',
@@ -195,7 +242,8 @@ const dictionaries: Record<Locale, Dictionary> = {
     projectsIndex: {
       heading: 'Projekte',
       metaDescription: 'Alle öffentlichen Projekte',
-      description: 'Hier kannst du alle meine öffentlichen Projekte finden. Schau dich gerne um!',
+      description:
+        'Von Datenpipelines über lokale AI bis zu Webanwendungen. Hier zeige ich, was ich baue, untersuche und dabei lerne.',
       recentHeading: 'Kürzlich hinzugefügt',
       recentEmpty: 'Keine kürzlich hinzugefügten Projekte gefunden.',
       allHeading: 'Alle Projekte',

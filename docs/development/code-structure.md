@@ -13,11 +13,12 @@ This document captures the current stack-specific implementation details that co
 
 - Content is stored as Astro Content Collections. Schemas are defined in `src/content/config.ts` and mirror the shared model in `AGENTS.md`.
 - Project entries are MDX files under `src/content/projects/`. Use localized fields when more than one locale is required.
-- Tags live in `src/content/tags/` as JSON. Add metadata here to populate the tags index.
+- Tags live in `src/content/tags/` as JSON. The current site displays tags as project metadata; there is no tag index.
 - `getCollection()` is the single source for content in routes and components. Keep computed data in frontmatter or utilities rather than duplicating in multiple pages.
 
 ## Localization
 
+- German project bodies live with canonical metadata. English bodies live in `src/content/projectTranslations/` and reference the canonical `project` slug. The project template selects the translated body and headings for the current locale. See `docs/adr/0002-project-body-translations.md`.
 - Supported locales are maintained in `src/lib/i18n.ts`. Add copy for both `en` and `de` when expanding text keys.
 - Use `resolveLocalizedValue()` inside components/layouts to pick a language-specific variant while maintaining sensible fallbacks.
 - `LangToggle.astro` keeps the current path when switching locales and stores the preference under `preferred-locale` in `localStorage`.

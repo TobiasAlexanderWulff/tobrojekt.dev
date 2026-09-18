@@ -4,8 +4,8 @@ title:
   de: 'Sigmoid-Spline-Experiment'
   en: 'Sigmoid Spline Experiment'
 summary:
-  de: 'Im Rahmen meines Studiums habe ich an einer Alternative zu ReLU geforscht. Die Frage: Kann die klassische Sigmoid-Funktion in tiefen Netzen noch ihren Nutzen haben, wenn man sie mithilfe von Splines modifiziert? Genau dieser Frage bin ich in diesem Experiment nachgegangen.'
-  en: 'As part of my studies, I researched an alternative to ReLU. The question: Can the classic sigmoid function still be useful in deep networks if modified with splines? I investigated this exact question in this experiment.'
+  de: 'Ein PyTorch-Experiment über verschwindende Gradienten. Ich vergleiche eine mit Splines modifizierte Sigmoid-Funktion mit ReLU und Sigmoid und untersuche, was beim Training tiefer Netze passiert.'
+  en: 'A PyTorch experiment on vanishing gradients. I compare a spline-modified sigmoid with ReLU and sigmoid, exploring what happens when deep networks learn.'
 status: active
 tags:
   - python
@@ -41,7 +41,7 @@ dates:
   updated: '2025-08-24'
   started: '2025-07-08'
 featured: true
-priority: 999
+priority: 30
 visibility: public
 external:
   github:
@@ -71,11 +71,14 @@ Mein Ansatz ("Optimized-Sigmoid-Spline") approximiert im Kernbereich die Sigmoid
 
 <figure class="mx-auto my-8 w-full md:w-1/2">
   <img
+    width="3000"
+    height="1500"
+    loading="lazy"
     src="/projects/spline-vgp-projekt/optimized_sigmoid_spline_visualization.png"
     alt="Optimized Sigmoid Spline"
     class="w-full rounded-lg shadow-md"
   />
-  <figcaption class="mt-2 text-center text-sm italic text-gray-500">
+  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
     Abb 1: Funktionsverlauf (links) und Ableitung (rechts). Die lineare Fortsetzung an den Rändern
     verhindert, dass die Ableitung gesättigt wird (rechts, orange Linie), und hält so die Gradienten
     am Leben.
@@ -88,11 +91,14 @@ Die Experimente auf FashionMNIST, CIFAR-10 und Tiny ImageNet-200 lieferten spann
 
 <figure class="mx-auto my-8 w-full md:w-3/4">
   <img
+    width="3000"
+    height="1500"
+    loading="lazy"
     src="/projects/spline-vgp-projekt/fashionmnist_combined_accuracy.png"
     alt="Kombinierte Genauigkeiten auf FashionMNIST"
     class="w-full rounded-lg shadow-md"
   />
-  <figcaption class="mt-2 text-center text-sm italic text-gray-500">
+  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
     Abb 2: Vergleich der Validierungs-Genauigkeit. Man sieht deutlich, wie die Spline-Variante
     (orange) nach einer Einschwingphase fast zu ReLU (blau) aufschließt, während Sigmoid (grün) am
     Boden bleibt.
@@ -110,29 +116,35 @@ Die Experimente auf FashionMNIST, CIFAR-10 und Tiny ImageNet-200 lieferten spann
 Hier zeigt sich der eigentliche Effekt der Arbeit.
 
 **1. Sigmoid scheitert:**
-Wie theoretisch erwartet, führte die klassische Sigmoid-Funktion in diesem tiefen Netz zum Totalausfall. Die Gradienten fielen auf $10^{-11}$, das Netz lernte nichts mehr und verharrte auf Zufallsniveau.
+Wie theoretisch erwartet, führte die klassische Sigmoid-Funktion in diesem tiefen Netz zum Totalausfall. Die Gradienten fielen auf etwa 10⁻¹¹, das Netz lernte nichts mehr und verharrte auf Zufallsniveau.
 
 <figure class="mx-auto my-8 w-full md:w-2/3">
   <img
+    width="3600"
+    height="2295"
+    loading="lazy"
     src="/projects/spline-vgp-projekt/sigmoid_fashionmnist_overall_gradient_heatmap.png"
     alt="Heatmap Sigmoid"
     class="w-full rounded-lg shadow-md"
   />
-  <figcaption class="mt-2 text-center text-sm italic text-gray-500">
+  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
     Abb 3: Sigmoid Heatmap. Alles ist "kalt" (dunkelblau/türkis), die Gradienten sind tot.
   </figcaption>
 </figure>
 
 **2. Spline reaktiviert den Fluss:**
-Mein Ansatz konnte das VGP erfolgreich verhindern. Die Heatmaps der Gradienten zeigten, dass der Spline-Ansatz auch in frühen Schichten stabile Gradienten lieferte.
+In den untersuchten FashionMNIST-Läufen blieb der Gradientenfluss mit der Spline-Variante gegenüber der klassischen Sigmoid-Funktion erhalten. Die Heatmaps der Gradienten zeigten, dass der Spline-Ansatz auch in frühen Schichten stabile Gradienten lieferte.
 
 <figure class="mx-auto my-8 w-full md:w-2/3">
   <img
+    width="3600"
+    height="2295"
+    loading="lazy"
     src="/projects/spline-vgp-projekt/spline_fashionmnist_overall_gradient_heatmap.png"
     alt="Heatmap Spline"
     class="w-full rounded-lg shadow-md"
   />
-  <figcaption class="mt-2 text-center text-sm italic text-gray-500">
+  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
     Abb 4: Spline Heatmap. Hier sieht man deutlich "wärmere" Farben (Gelb/Grün) und vertikale
     Bänder, die zeigen, dass Signale durch das tiefe Netz propagiert werden.
   </figcaption>
@@ -143,18 +155,21 @@ Auf den komplexeren Datensätzen (CIFAR-10, Tiny ImageNet) war das einfache MLP-
 
 ## Fazit & Performance
 
-Das Projekt hat gezeigt, dass man das Vanishing Gradient Problem mathematisch rein über die Aktivierungsfunktion lösen kann.
+In diesem Versuchsaufbau verbesserte die Spline-Modifikation den Gradientenfluss gegenüber der klassischen Sigmoid-Funktion. Daraus folgt keine allgemeine Lösung des Vanishing Gradient Problems. Die Klassifikationsgüte hing deutlich vom Datensatz ab, und die höhere Rechenzeit gehört zur Bewertung des Ansatzes dazu.
 
 <figure class="mx-auto my-8 w-full md:w-1/2">
   <img
+    width="2400"
+    height="1500"
+    loading="lazy"
     src="/projects/spline-vgp-projekt/train_times.png"
     alt="Trainingszeiten"
     class="w-full rounded-lg shadow-md"
   />
-  <figcaption class="mt-2 text-center text-sm italic text-gray-500">
+  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
     Abb 5: Trainingszeiten im Vergleich. Der Spline-Ansatz (grün) ist rechenintensiver als ReLU, was
     der Preis für die komplexere Mathematik ist.
   </figcaption>
 </figure>
 
-Zwar erkauft man sich die Stabilität mit einer höheren Rechenzeit und erreicht nicht ganz die "Aggressivität" von ReLU beim Lernen, aber für Szenarien, in denen saturierende Funktionen benötigt werden, stellt der Spline-Ansatz eine funktionierende Alternative dar, die ein "totes" Netz wieder zum Lernen bringen kann.
+Für mich war besonders wertvoll, die Aktivierungsfunktionen nicht nur anhand einer Accuracy-Zahl zu vergleichen. Erst die Kombination aus Lernkurven, Gradienten und Laufzeiten zeigt, was ein Ansatz in diesen Experimenten leistet und wo seine Grenzen liegen.

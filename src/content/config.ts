@@ -117,5 +117,14 @@ const tags = defineCollection({
   }),
 });
 
+// Translated article bodies share the project's metadata and stable URL slug.
+const projectTranslations = defineCollection({
+  type: 'content',
+  schema: z.object({
+    project: z.string(),
+    locale: z.enum(['en']),
+  }),
+});
+
 /** Exported to Astro so `getCollection()` can hydrate the strongly-typed data. */
-export const collections = { projects, blogs, tags };
+export const collections = { projects, projectTranslations, blogs, tags };
