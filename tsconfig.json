@@ -5,15 +5,11 @@
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "types": ["astro/client"],
+    "types": ["astro/client", "node"],
     "baseUrl": ".",
     "paths": {
       "~/*": ["src/*"]
     }
   },
-  "include": [
-    "src",
-    "astro.config.mjs",
-    "package.json"
-  ]
+  "include": [".astro/types.d.ts", "src", "astro.config.mjs", "package.json"]
 }

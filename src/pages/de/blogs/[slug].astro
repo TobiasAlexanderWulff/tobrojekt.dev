@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import * as page from '../../blogs/[slug].astro';
+
+export const getStaticPaths = page.getStaticPaths;
+const Component = page.default;
+const { entry } = Astro.props as { entry: CollectionEntry<'blogs'> };
+---
+
+<Component entry={entry} />

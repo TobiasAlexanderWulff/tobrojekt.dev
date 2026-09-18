@@ -28,24 +28,37 @@ export type Dictionary = {
   nav: {
     home: string;
     projects: string;
-    tags: string;
-    search: string;
+    blogs: string;
+    about: string;
   };
   footer: {
     rights: string;
   };
   links: Record<'demo' | 'docs' | 'github' | 'source' | 'related' | 'other', string>;
   homepage: {
+    metaDescription: string;
+    focus: string;
+    projectsCta: string;
+    allProjectsCta: string;
+    aboutHeading: string;
+    aboutParagraphs: string[];
+    toolsHeading: string;
+    tools: { label: string; items: string }[];
     heroTitle: string;
     heroIntro: string;
-    featuredHeading: string;
-    featuredEmpty: string;
-    recentHeading: string;
-    recentEmpty: string;
+    featuredProjectsHeading: string;
+    featuredProjectsEmpty: string;
+    featuredBlogsHeading: string;
+    featuredBlogsEmpty: string;
   };
   projectsIndex: {
     heading: string;
     metaDescription: string;
+    description: string;
+    recentHeading: string;
+    recentEmpty: string;
+    allHeading: string;
+    allEmpty: string;
   };
   projectDetail: {
     status: string;
@@ -62,17 +75,14 @@ export type Dictionary = {
     imageCounterTemplate: string;
     statusLabels: Record<'planned' | 'active' | 'completed' | 'archived', string>;
   };
-  tagsIndex: {
+  blogIndex: {
     heading: string;
     metaDescription: string;
-    detailTitle: (label: string) => string;
-    detailMetaTitle: (label: string) => string;
-    detailMetaDescription: (label: string) => string;
-    empty: string;
-  };
-  search: {
-    heading: string;
-    metaDescription: string;
+    description: string;
+    recentHeading: string;
+    recentEmpty: string;
+    allHeading: string;
+    allEmpty: string;
   };
 };
 
@@ -93,8 +103,8 @@ const dictionaries: Record<Locale, Dictionary> = {
     nav: {
       home: 'Home',
       projects: 'Projects',
-      tags: 'Tags',
-      search: 'Search',
+      blogs: 'Blogs',
+      about: 'About me',
     },
     footer: {
       rights: 'All rights reserved.',
@@ -108,17 +118,40 @@ const dictionaries: Record<Locale, Dictionary> = {
       other: 'External link',
     },
     homepage: {
-      heroTitle: 'Hello, I’m Tobias',
+      metaDescription:
+        'Tobias Wulff builds software with Python, data and local AI. Explore his bachelor thesis, voice agent and web projects.',
+      focus: 'Python · Data · Local AI',
+      projectsCta: 'Explore my work',
+      allProjectsCta: 'All projects',
+      aboutHeading: 'About me',
+      aboutParagraphs: [
+        'I enjoy exploring ideas and understanding the connections behind them. When a problem gets complex, I break it into manageable parts and work towards a solution step by step. My projects give me room to try things out, measure results and learn from what does not work.',
+        'My studies in Computer Visualistics and Design gave me a broad technical foundation. I am especially interested in projects where software development, data and AI come together.',
+        'Beyond application code, I also work with Linux and Docker in my own homelab. It gives me room to learn about deploying services, monitoring and backups.',
+      ],
+      toolsHeading: 'What I work with',
+      tools: [
+        { label: 'Software', items: 'Python · TypeScript · React · FastAPI' },
+        { label: 'Data & AI', items: 'pandas · NumPy · PyTorch · Ollama' },
+        { label: 'Development & operations', items: 'Git · Linux · Docker · automated tests' },
+      ],
+      heroTitle: 'Hey, I am Tobias',
       heroIntro:
-        'This is my evolving home for projects. Featured work appears below; explore the full list on the Projects page.',
-      featuredHeading: 'Featured Projects',
-      featuredEmpty: 'No featured projects yet.',
-      recentHeading: 'Recently Added',
-      recentEmpty: 'No recent projects yet.',
+        'I build software with Python and explore data, machine learning and local AI. I want to understand how new technologies work and use that understanding to build things that actually work.',
+      featuredProjectsHeading: 'Selected projects',
+      featuredProjectsEmpty: 'No featured projects yet.',
+      featuredBlogsHeading: 'Featured Blogs',
+      featuredBlogsEmpty: 'No featured blogs yet.',
     },
     projectsIndex: {
       heading: 'Projects',
       metaDescription: 'All public projects',
+      description:
+        'From data pipelines to local AI and web applications. Here is what I have been building, exploring and learning.',
+      recentHeading: 'Recently Added',
+      recentEmpty: 'No recent projects found.',
+      allHeading: 'All projects',
+      allEmpty: 'No projects found.',
     },
     projectDetail: {
       status: 'Status',
@@ -140,17 +173,15 @@ const dictionaries: Record<Locale, Dictionary> = {
         archived: 'Archived',
       },
     },
-    tagsIndex: {
-      heading: 'Tags',
-      metaDescription: 'Browse projects by tag',
-      detailTitle: (label: string) => `Tag: ${label}`,
-      detailMetaTitle: (label: string) => `${label} – Tags`,
-      detailMetaDescription: (label: string) => `Projects tagged ${label}`,
-      empty: 'No projects with this tag yet.',
-    },
-    search: {
-      heading: 'Search',
-      metaDescription: 'Search projects and pages',
+    blogIndex: {
+      heading: 'Blogs',
+      metaDescription: 'My blogs all around programming',
+      description:
+        'Here I share my blogs on various programming-related topics.\n\nYou might find something interesting.',
+      recentHeading: 'Recently Added',
+      recentEmpty: 'No recent blogs found.',
+      allHeading: 'All Blogs',
+      allEmpty: 'No blogs found.',
     },
   },
   de: {
@@ -168,8 +199,8 @@ const dictionaries: Record<Locale, Dictionary> = {
     nav: {
       home: 'Start',
       projects: 'Projekte',
-      tags: 'Tags',
-      search: 'Suche',
+      blogs: 'Blogs',
+      about: 'Über mich',
     },
     footer: {
       rights: 'Alle Rechte vorbehalten.',
@@ -183,17 +214,40 @@ const dictionaries: Record<Locale, Dictionary> = {
       other: 'Externer Link',
     },
     homepage: {
-      heroTitle: 'Hallo, ich bin Tobias',
+      metaDescription:
+        'Tobias Wulff entwickelt Software mit Python, Daten und lokaler AI. Bachelorarbeit, Voice Agent und Webprojekte im Überblick.',
+      focus: 'Python · Daten · Lokale AI',
+      projectsCta: 'Projekte entdecken',
+      allProjectsCta: 'Alle Projekte',
+      aboutHeading: 'Über mich',
+      aboutParagraphs: [
+        'Ich probiere gerne neue Ideen aus und möchte die Zusammenhänge dahinter verstehen. Wenn ein Problem komplex wird, zerlege ich es in überschaubare Teile und arbeite mich Schritt für Schritt zu einer Lösung vor. Meine Projekte geben mir Raum, Dinge auszuprobieren, Ergebnisse zu messen und auch aus dem zu lernen, was nicht funktioniert.',
+        'Mein Studium der Computervisualistik und Design hat mir ein breites technisches Fundament gegeben. Besonders interessieren mich Projekte, in denen Softwareentwicklung, Daten und AI zusammenkommen.',
+        'Auch das Drumherum interessiert mich. In meinem Homelab beschäftige ich mich mit Linux, Docker und dem Betrieb eigener Dienste, von Monitoring bis Backups.',
+      ],
+      toolsHeading: 'Womit ich arbeite',
+      tools: [
+        { label: 'Software', items: 'Python · TypeScript · React · FastAPI' },
+        { label: 'Daten & AI', items: 'pandas · NumPy · PyTorch · Ollama' },
+        { label: 'Entwicklung & Betrieb', items: 'Git · Linux · Docker · automatisierte Tests' },
+      ],
+      heroTitle: 'Hey, ich bin Tobias',
       heroIntro:
-        'Dies ist mein stetig wachsendes Zuhause für Projekte. Hervorgehobene Arbeiten findest du unten; die vollständige Liste steht auf der Projekte-Seite.',
-      featuredHeading: 'Ausgewählte Projekte',
-      featuredEmpty: 'Noch keine ausgewählten Projekte.',
-      recentHeading: 'Kürzlich hinzugefügt',
-      recentEmpty: 'Noch keine neuen Projekte.',
+        'Ich entwickle Software mit Python und beschäftige mich mit Daten, Machine Learning und lokaler AI. Neue Technologien möchte ich nicht nur einsetzen, sondern verstehen, wie sie funktionieren, und daraus Lösungen bauen, die tatsächlich funktionieren.',
+      featuredProjectsHeading: 'Ausgewählte Projekte',
+      featuredProjectsEmpty: 'Keine hervorgehobenen Projekte.',
+      featuredBlogsHeading: 'Hervorgehobene Blogs',
+      featuredBlogsEmpty: 'Keine hervorgehobenen Blogs.',
     },
     projectsIndex: {
       heading: 'Projekte',
       metaDescription: 'Alle öffentlichen Projekte',
+      description:
+        'Von Datenpipelines über lokale AI bis zu Webanwendungen. Hier zeige ich, was ich baue, untersuche und dabei lerne.',
+      recentHeading: 'Kürzlich hinzugefügt',
+      recentEmpty: 'Keine kürzlich hinzugefügten Projekte gefunden.',
+      allHeading: 'Alle Projekte',
+      allEmpty: 'Keine Projekte gefunden.',
     },
     projectDetail: {
       status: 'Status',
@@ -201,7 +255,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       created: 'Erstellt',
       completed: 'Abgeschlossen',
       updated: 'Aktualisiert',
-      inlineDemoFallback: 'Wenn die Demo in deinem Browser nicht geladen wird, öffne sie in einem neuen Tab:',
+      inlineDemoFallback:
+        'Wenn die Demo in deinem Browser nicht geladen wird, öffne sie in einem neuen Tab:',
       openDemo: 'Demo öffnen',
       viewImage: 'Bild anzeigen',
       closeImage: 'Bildvorschau schließen',
@@ -215,17 +270,15 @@ const dictionaries: Record<Locale, Dictionary> = {
         archived: 'Archiviert',
       },
     },
-    tagsIndex: {
-      heading: 'Tags',
-      metaDescription: 'Projekte nach Tags durchsuchen',
-      detailTitle: (label: string) => `Schlagwort: ${label}`,
-      detailMetaTitle: (label: string) => `${label} – Tags`,
-      detailMetaDescription: (label: string) => `Projekte mit dem Schlagwort ${label}`,
-      empty: 'Noch keine Projekte mit diesem Schlagwort.',
-    },
-    search: {
-      heading: 'Suche',
-      metaDescription: 'Projekte und Seiten durchsuchen',
+    blogIndex: {
+      heading: 'Blogs',
+      metaDescription: 'Hier poste ich meine Blogs',
+      description:
+        'Hier poste ich meine Blogs zu verschiedenen Themen rund ums Programmieren. Vielleicht findest du etwas, das dich interessiert. ',
+      recentHeading: 'Kürzlich hinzugefügt',
+      recentEmpty: 'Keine kürzlich hinzugefügten Blogs gefunden.',
+      allHeading: 'Alle Blogs',
+      allEmpty: 'Keine Blogs gefunden.',
     },
   },
 };
@@ -258,7 +311,10 @@ export function resolveLocale(locale: string | undefined): Locale {
  * Expand localized content down to a single value using an explicit locale,
  * falling back to the default language and finally the first available entry.
  */
-export function resolveLocalizedValue<T>(value: LocalizedValue<T> | undefined, locale: Locale): T | undefined {
+export function resolveLocalizedValue<T>(
+  value: LocalizedValue<T> | undefined,
+  locale: Locale,
+): T | undefined {
   if (value === undefined || value === null) {
     return undefined;
   }

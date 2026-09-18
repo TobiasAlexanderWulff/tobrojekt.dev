@@ -1,20 +1,35 @@
 {
   "siteName": "tobrojekt.dev",
-  "tagline": "Projects hub and portfolio",
-  "description": "A clear, extensible home for Tobias's projects, built to grow over time.",
+  "tagline": "Software, data and local AI",
+  "description": "Software projects by Tobias Wulff, focused on Python, data and local AI applications.",
   "owner": {
     "name": "Tobias Wulff",
     "url": "https://tobrojekt.dev",
     "social": [
-      { "platform": "GitHub", "url": "https://github.com/tobiasalexanderwulff" }
+      {
+        "platform": "GitHub",
+        "url": "https://github.com/tobiasalexanderwulff"
+      }
     ]
   },
   "primaryNavigation": [
-    { "label": "Home", "href": "/" },
-    { "label": "Projects", "href": "/projects" }
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects"
+    },
+    {
+      "label": "About me",
+      "href": "/#about"
+    }
   ],
   "socialLinks": [
-    { "platform": "GitHub", "url": "https://github.com/tobiasalexanderwulff" }
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/tobiasalexanderwulff"
+    }
   ]
 }
-

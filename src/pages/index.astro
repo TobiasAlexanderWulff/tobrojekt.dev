@@ -1,134 +1,102 @@
 ---
-import Base from "~/layouts/Base.astro";
+import Base from '~/layouts/Base.astro';
+import ProjectCard from '~/components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
-import { resolveProjectLink } from "~/lib/links";
-import {
-  getDictionary,
-  resolveLocale,
-  localizePath,
-  resolveLocalizedValue,
-} from "~/lib/i18n";
-
-/**
- * Home page highlights featured projects before a lightweight recent list.
- * Filtering happens server-side so static builds stay fast.
- */
-const all = await getCollection('projects');
-const featured = all
-  .filter((p) => p.data.visibility !== 'private' && p.data.featured)
-  .sort((a, b) => (a.data.priority ?? 999) - (b.data.priority ?? 999));
-const recent = all
-  .filter((p) => p.data.visibility !== 'private')
-  .slice(0, 6);
+import { getDictionary, resolveLocale, localizePath } from '~/lib/i18n';
+import { siteConfig } from '~/lib/site-config';
 
 const locale = resolveLocale(Astro.currentLocale);
 const dictionary = getDictionary(locale);
-const featuredLocalized = featured.map((entry) => ({
-  entry,
-  title: resolveLocalizedValue(entry.data.title, locale) ?? '',
-  summary: resolveLocalizedValue(entry.data.summary, locale) ?? '',
-  links: (entry.data.links ?? []).map((link) => resolveProjectLink(link, dictionary)),
-}));
-const recentLocalized = recent.map((entry) => ({
-  entry,
-  title: resolveLocalizedValue(entry.data.title, locale) ?? '',
-  summary: resolveLocalizedValue(entry.data.summary, locale) ?? '',
-  links: (entry.data.links ?? []).map((link) => resolveProjectLink(link, dictionary)),
-}));
+const copy = dictionary.homepage;
+const github = siteConfig.socialLinks?.find((link) => link.platform.toLowerCase() === 'github');
+const projects = (await getCollection('projects'))
+  .filter((entry) => entry.data.visibility !== 'private' && entry.data.featured)
+  .sort((a, b) => (a.data.priority ?? 999) - (b.data.priority ?? 999))
+  .slice(0, 3);
 ---
-<Base>
-  <section class="container py-12">
-    <h1 class="text-3xl font-bold mb-3">{dictionary.homepage.heroTitle}</h1>
-    <p class="text-slate-700 max-w-prose dark:text-slate-300">{dictionary.homepage.heroIntro}</p>
+
+<Base title={`Tobias Wulff · Python, Software & AI`} description={copy.metaDescription}>
+  <section class="container py-14 sm:py-20">
+    <p class="mb-4 text-sm font-medium tracking-wide text-slate-500 dark:text-slate-400">
+      {copy.focus}
+    </p>
+    <h1 class="mb-5 text-4xl font-bold tracking-tight sm:text-5xl">{copy.heroTitle}</h1>
+    <p
+      class="max-w-2xl whitespace-pre-line text-lg leading-relaxed text-slate-600 dark:text-slate-300"
+    >
+      {copy.heroIntro}
+    </p>
+    <div class="mt-7 flex flex-wrap items-center gap-5">
+      <a
+        class="rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+        href="#projects">{copy.projectsCta}</a
+      >
+      {
+        github && (
+          <a
+            class="text-sm font-semibold underline decoration-slate-300 underline-offset-4 hover:decoration-current dark:decoration-slate-600"
+            href={github.url}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
   </section>
 
-  <section class="container py-6">
-    <h2 class="text-2xl font-semibold mb-4">{dictionary.homepage.featuredHeading}</h2>
-    {featuredLocalized.length === 0 ? (
-      <p class="text-slate-600 dark:text-slate-400">{dictionary.homepage.featuredEmpty}</p>
-    ) : (
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {featuredLocalized.map(({ entry, title, summary, links }) => (
-          <li class="p-4 border rounded bg-white transition hover:shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
-            <a href={localizePath(`/projects/${entry.slug}`, locale)} class="block">
-              <h3 class="font-semibold">{title}</h3>
-              <p class="text-slate-700 text-sm dark:text-slate-300">{summary}</p>
-            </a>
-            {links.length ? (
-              <div class="mt-2 flex items-center gap-2">
-                {links.map((link) => (
-                  <a
-                    href={link.href}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    aria-label={link.ariaLabel}
-                    class="inline-flex"
-                    title={link.label}
-                  >
-                    <img
-                      src={link.icon.light}
-                      alt={link.icon.alt}
-                      width="16"
-                      height="16"
-                      loading="lazy"
-                      class="w-4 h-4 rounded-sm"
-                      data-theme-image
-                      data-theme-src-light={link.icon.light}
-                      data-theme-src-dark={link.icon.dark}
-                      onerror={link.icon.onError}
-                    />
-                  </a>
-                ))}
-              </div>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-    )}
+  <section
+    id="projects"
+    class="container scroll-mt-8 pb-14 sm:pb-20"
+    aria-labelledby="projects-heading"
+  >
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+      <h2 id="projects-heading" class="text-2xl font-semibold">{copy.featuredProjectsHeading}</h2>
+      <a
+        class="text-sm font-medium underline decoration-slate-300 underline-offset-4 hover:decoration-current dark:decoration-slate-600"
+        href={localizePath('/projects', locale)}
+        >{copy.allProjectsCta} <span aria-hidden="true">→</span></a
+      >
+    </div>
+    {
+      projects.length ? (
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((entry) => (
+            <ProjectCard entry={entry} locale={locale} />
+          ))}
+        </ul>
+      ) : (
+        <p>{copy.featuredProjectsEmpty}</p>
+      )
+    }
   </section>
 
-  <section class="container py-6">
-    <h2 class="text-2xl font-semibold mb-4">{dictionary.homepage.recentHeading}</h2>
-    {recentLocalized.length === 0 ? (
-      <p class="text-slate-600 dark:text-slate-400">{dictionary.homepage.recentEmpty}</p>
-    ) : (
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {recentLocalized.map(({ entry, title, summary, links }) => (
-          <li class="p-4 border rounded bg-white transition hover:shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
-            <a href={localizePath(`/projects/${entry.slug}`, locale)} class="block">
-              <h3 class="font-semibold">{title}</h3>
-              <p class="text-slate-700 text-sm dark:text-slate-300">{summary}</p>
-            </a>
-            {links.length ? (
-              <div class="mt-2 flex items-center gap-2">
-                {links.map((link) => (
-                  <a
-                    href={link.href}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    aria-label={link.ariaLabel}
-                    class="inline-flex"
-                    title={link.label}
-                  >
-                    <img
-                      src={link.icon.light}
-                      alt={link.icon.alt}
-                      width="16"
-                      height="16"
-                      loading="lazy"
-                      class="w-4 h-4 rounded-sm"
-                      data-theme-image
-                      data-theme-src-light={link.icon.light}
-                      data-theme-src-dark={link.icon.dark}
-                      onerror={link.icon.onError}
-                    />
-                  </a>
-                ))}
+  <section
+    id="about"
+    class="scroll-mt-8 border-t border-slate-200 bg-slate-50/60 py-12 dark:border-slate-800 dark:bg-slate-900/30 sm:py-16"
+    aria-labelledby="about-heading"
+  >
+    <div class="container grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <h2 id="about-heading" class="mb-5 text-2xl font-semibold">{copy.aboutHeading}</h2>
+        <div class="max-w-prose space-y-4 leading-relaxed text-slate-600 dark:text-slate-300">
+          {copy.aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      <div>
+        <h3 class="mb-4 font-semibold">{copy.toolsHeading}</h3>
+        <dl class="space-y-4 text-sm">
+          {
+            copy.tools.map((group) => (
+              <div>
+                <dt class="mb-1 font-medium text-slate-900 dark:text-slate-100">{group.label}</dt>
+                <dd class="leading-relaxed text-slate-600 dark:text-slate-300">{group.items}</dd>
               </div>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-    )}
+            ))
+          }
+        </dl>
+      </div>
+    </div>
   </section>
 </Base>
