@@ -1,0 +1,96 @@
+---
+import { getDictionary, type Locale } from '~/lib/i18n';
+
+/** List the tools by purpose, with purely decorative marks matching the portfolio diagrams. */
+const { locale } = Astro.props as { locale: Locale };
+const { toolsHeading, tools } = getDictionary(locale).homepage;
+---
+
+<div class="tools border-t border-slate-300 dark:border-slate-700">
+  <h3>{toolsHeading}</h3>
+  <dl>
+    {tools.map(({ icon, label, items }) => (
+      <div>
+        <dt>
+          <svg
+            width="54"
+            height="54"
+            viewBox="0 0 54 54"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            aria-hidden="true"
+          >
+            {icon === 'code' && <path d="M16 15 3 27l13 12m22-24 13 12-13 12M32 8 22 46" />}
+            {icon === 'data' && (
+              <>
+                <path d="M3 3v47h49" stroke-width="2.8" />
+                <g fill="currentColor" stroke="none">
+                  <circle cx="15" cy="38" r="3.5" />
+                  <circle cx="25" cy="26" r="3.5" />
+                  <circle cx="39" cy="21" r="3.5" />
+                  <circle cx="47" cy="9" r="3.5" />
+                </g>
+              </>
+            )}
+            {icon === 'terminal' && <path d="m3 11 15 15L3 41m22 1h22" />}
+          </svg>
+          {label}
+        </dt>
+        <dd class="text-slate-700 dark:text-slate-300">{items.replaceAll(' ·', '\u00a0·')}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .tools {
+    padding-block: clamp(1.8rem, 2.15vw, 2rem) clamp(2.6rem, 3.9vw, 3.65rem);
+  }
+  h3 {
+    font-size: clamp(1.55rem, 2.25vw, 2.125rem);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    font-weight: 720;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.65rem 2.9%;
+    margin-top: clamp(1.55rem, 2vw, 1.9rem);
+    font-size: clamp(0.94rem, 1.18vw, 1.09rem);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+  }
+  dl > div {
+    position: relative;
+    padding-left: clamp(3.35rem, 5.35vw, 5.05rem);
+  }
+  dt {
+    font-size: clamp(1.14rem, 1.59vw, 1.47rem);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.023em;
+  }
+  dt svg {
+    position: absolute;
+    top: 0.1em;
+    left: 0;
+    width: clamp(2.25rem, 3.6vw, 3.375rem);
+    height: auto;
+    color: #ff7300;
+  }
+  dd {
+    margin-top: 0.22em;
+    text-wrap: balance;
+  }
+  @media (max-width: 819px) {
+    .tools {
+      max-width: 37.5rem;
+      margin-inline: auto;
+    }
+    dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -40,9 +40,11 @@ export type Dictionary = {
     projectsCta: string;
     allProjectsCta: string;
     aboutHeading: string;
-    aboutParagraphs: string[];
+    aboutStudy: string;
+    aboutGame: string;
+    aboutLab: string;
     toolsHeading: string;
-    tools: { label: string; items: string }[];
+    tools: { icon: 'code' | 'data' | 'terminal'; label: string; items: string }[];
     heroTitle: string;
     heroIntro: string;
     featuredProjectsHeading: string;
@@ -122,16 +124,21 @@ const dictionaries: Record<Locale, Dictionary> = {
       projectsCta: 'Explore my work',
       allProjectsCta: 'All projects',
       aboutHeading: 'About me',
-      aboutParagraphs: [
-        'I enjoy exploring ideas and understanding the connections behind them. When a problem gets complex, I break it into manageable parts and work towards a solution step by step. My projects give me room to try things out, measure results and learn from what does not work.',
-        'My studies in Computer Visualistics and Design gave me a broad technical foundation. I am especially interested in projects where software development, data and AI come together.',
-        'Beyond application code, I also work with Linux and Docker in my own homelab. It gives me room to learn about deploying services, monitoring and backups.',
-      ],
+      aboutStudy:
+        'One thing I loved about studying Computer Visualistics and Design was switching between programming and design.',
+      aboutGame:
+        'In {project}, I can write a test to check the score at the end of a game. To find out whether a combo sounds right with the music, I have to play and listen for myself.',
+      aboutLab:
+        'I run my own services on Linux with Docker in my homelab. I also look after monitoring and backups.',
       toolsHeading: 'What I work with',
       tools: [
-        { label: 'Software', items: 'Python · TypeScript · React · FastAPI' },
-        { label: 'Data & AI', items: 'pandas · NumPy · PyTorch · Ollama' },
-        { label: 'Development & operations', items: 'Git · Linux · Docker · automated tests' },
+        { icon: 'code', label: 'Software', items: 'Python · TypeScript · React · FastAPI' },
+        { icon: 'data', label: 'Data & AI', items: 'pandas · NumPy · PyTorch · Ollama' },
+        {
+          icon: 'terminal',
+          label: 'Development & operations',
+          items: 'Git · Linux · Docker · automated tests',
+        },
       ],
       heroTitle: 'Hey, I’m Tobias',
       heroIntro:
@@ -217,16 +224,21 @@ const dictionaries: Record<Locale, Dictionary> = {
       projectsCta: 'Projekte entdecken',
       allProjectsCta: 'Alle Projekte',
       aboutHeading: 'Über mich',
-      aboutParagraphs: [
-        'Ich probiere gerne neue Ideen aus und möchte die Zusammenhänge dahinter verstehen. Wenn ein Problem komplex wird, zerlege ich es in überschaubare Teile und arbeite mich Schritt für Schritt zu einer Lösung vor. Meine Projekte geben mir Raum, Dinge auszuprobieren, Ergebnisse zu messen und auch aus dem zu lernen, was nicht funktioniert.',
-        'Mein Studium der Computervisualistik und Design hat mir ein breites technisches Fundament gegeben. Besonders interessieren mich Projekte, in denen Softwareentwicklung, Daten und AI zusammenkommen.',
-        'Auch das Drumherum interessiert mich. In meinem Homelab beschäftige ich mich mit Linux, Docker und dem Betrieb eigener Dienste, von Monitoring bis Backups.',
-      ],
+      aboutStudy:
+        'Schon im Studium „Computervisualistik und Design“ mochte ich den Wechsel zwischen Programmieren und Gestalten.',
+      aboutGame:
+        'Bei {project} kann ich mit einem Test prüfen, ob am Ende einer Partie die Punktzahl stimmt. Ob eine Combo zur Musik passt, finde ich nur heraus, wenn ich selbst spiele und hinhöre.',
+      aboutLab:
+        'In meinem Homelab betreibe ich eigene Dienste mit Linux und Docker. Dort kümmere ich mich auch um Monitoring und Backups.',
       toolsHeading: 'Womit ich arbeite',
       tools: [
-        { label: 'Software', items: 'Python · TypeScript · React · FastAPI' },
-        { label: 'Daten & AI', items: 'pandas · NumPy · PyTorch · Ollama' },
-        { label: 'Entwicklung & Betrieb', items: 'Git · Linux · Docker · automatisierte Tests' },
+        { icon: 'code', label: 'Software', items: 'Python · TypeScript · React · FastAPI' },
+        { icon: 'data', label: 'Daten & KI', items: 'pandas · NumPy · PyTorch · Ollama' },
+        {
+          icon: 'terminal',
+          label: 'Entwicklung & Betrieb',
+          items: 'Git · Linux · Docker · automatisierte Tests',
+        },
       ],
       heroTitle: 'Hey, ich bin Tobias',
       heroIntro:

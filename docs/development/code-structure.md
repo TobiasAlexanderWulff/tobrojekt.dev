@@ -28,6 +28,8 @@ This document captures the current stack-specific implementation details that co
 
 - The home page and project list share the diagrams in `src/components/projects/`. A project without a plot can use its local `media.social_card`. Text-only entries are supported. `summary` supplies the homepage introduction, detail metadata and the default article introduction. The optional localized `indexSummary` overrides only the short introduction on the project index. Existing entries require no migration.
 - Keep status, priority, tags, visibility and demo URLs in the project collection. The index displays the first four tags. A game with a public demo gets a play link in addition to the local article link. No demo is embedded on the index.
+- `src/components/home/About.astro` renders the localized profile and `Toolbox.astro` lists the tools. Keep the `{project}` placeholder once in each translation of `aboutGame`. The paragraph is conditional on the public Tetris article. Its fragment matches the localized heading on combo sound.
+- The desk is a decorative `picture` with a light fallback. `ThemeToggle.astro` selects the responsive dark source through its media attribute. Astro generates WebP sizes from the two local PNGs. The browser requests one variant at a time. `LangToggle.astro` keeps `#about` and `#projects` only on the homepage.
 
 ## Project detail pages
 

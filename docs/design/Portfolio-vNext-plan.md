@@ -11,7 +11,13 @@ Was baut Tobias, wie denkt er und was davon kann ich öffnen? Der erste Bildschi
 - Rechts die separat erzeugte transparente Punktlandschaft in Orange und Blau, etwa 2:1, ohne Rahmen, Verlauf oder überlagerte Texte. Keine automatische Bewegung. Dunkle Ansicht mit aufgehellten Punkten. Keine externen Dienste oder Webfonts.
 - „Ausgewählte Projekte“ (32 px) und „Alle Projekte“ mit Rechtspfeil. Drei offene Spalten mit etwa 38 px Abstand und hellgraublauen Diagrammen im Verhältnis 2:1. Projekttitel (23 px) und Rechtspfeil, dann die vorhandenen Kurztexte in 16/25 px. Keine Tag-Leisten oder Statusplaketten auf der Startseite. Dunkelblau #0f172a, Text #334155, Akzent #ff7300. Feine Linienpfeile, 1 em. Fokus sichtbar, kein Schatten.
 - „Kovarianzprognosen mit PCA“, „Local Voice Agent“, „Sigmoid-Spline-Experiment“. Die Diagramme veranschaulichen die Themen schematisch und zeigen keine gemessenen Forschungsergebnisse. Ein Link je Projekt, alle Illustrationen vor Screenreadern verborgen. Die Projektliste behält Metadaten und vollständige Titel.
-- Bei schmalen Breiten folgen erst Text und Links, dann Grafik, dann Projekte untereinander. Auf Deutsch und Englisch ohne seitlichen Überlauf. Über mich und Fußzeile behalten ihre Inhalte.
+- Bei schmalen Breiten folgen erst Text und Links, dann Grafik, dann Projekte untereinander. Auf Deutsch und Englisch ohne seitlichen Überlauf. Die Fußzeile bleibt unverändert.
+
+## Über mich in der lokalen Vorschau
+
+Der Abschnitt unter `#about` erzählt auf Deutsch und Englisch vom Studium, vom Zusammenspiel aus Tests und Hinhören bei Tetris und vom eigenen Homelab. Der Link im Fließtext führt in der gewählten Sprache direkt zur Combo im Tetris-Artikel. Er erscheint zusammen mit dem Beispiel nur bei einem öffentlichen Eintrag. Der Sprachwechsel behält die beiden gemeinsamen Sprungziele der Startseite bei.
+
+Die Illustration zeigt einen stilisierten Arbeitsplatz. Auf dem Bildschirm kehrt die Punktlandschaft der Startseite wieder, auf dem Server schläft die Katze aus dem Dachkonzert. Für das helle und das dunkle Farbschema gibt es je eine eigene Fassung. Auf schmalen Geräten steht das Bild zwischen Studium und Praxisbeispiel. Die drei Werkzeuggruppen folgen unter einer feinen Trennlinie. Die Icons dienen der Orientierung, die Bezeichnungen stehen im Text.
 
 ## Projektübersicht in der lokalen Vorschau
 
@@ -38,4 +44,5 @@ Die Seiten nutzen den weißen Hintergrund, den orangefarbenen Schlusspunkt, dies
 1. **Startseite ausprobieren.** Ohne Erklärung ein Projekt, die komplette Liste und GitHub finden. Mit 320, 390, 844 und 1440 px, Tastatur, beiden Sprachen und Farbschemata prüfen. Bildgröße und Lesbarkeit beurteilen.
 2. **Projektliste ausprobieren.** Ohne Umweg zur laufenden Partie gelangen, den Artikel getrennt öffnen und auf Deutsch und Englisch zwischen Studie und Experiment unterscheiden. Suche oder Filter erst bei Bedarf.
 3. **Detailseiten ausprobieren.** Direkt im Artikel spielen und das Spiel separat öffnen. In der Studie den Unterschied zwischen Gesamtfehler und einzelnen Prognosen erklären und die Einordnung im Text finden. Beim Sprachassistenten beide Gesprächsverläufe vergleichen. Im Experiment die Datensätze mit den Pfeiltasten wechseln, die Werte mit der Tabelle abgleichen und eine Heatmap in Originalgröße öffnen.
-4. **Freigabe getrennt entscheiden.** Erst Wartung, dann Gestaltung beurteilen. Vor einer Veröffentlichung Buildumgebung prüfen, beide Sprachen durchklicken und mobile Darstellung abnehmen. Noch keine Versionsnummer festgelegt.
+4. **Über mich ausprobieren.** Auf der Startseite und aus einem Artikel zum Profil springen, die Sprache wechseln und über das Beispiel zum Klang der Combo gelangen. Am Smartphone die zurückgeklappte Navigation und den Lesefluss prüfen.
+5. **Freigabe getrennt entscheiden.** Erst Wartung, dann Gestaltung beurteilen. Vor einer Veröffentlichung Buildumgebung prüfen, beide Sprachen durchklicken und mobile Darstellung abnehmen. Noch keine Versionsnummer festgelegt.

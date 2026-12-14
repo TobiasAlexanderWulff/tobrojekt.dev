@@ -79,9 +79,14 @@ const storageKey = THEME_STORAGE_KEY;
       }
     };
 
+    /** Select one responsive picture source or swap a fixed-size icon for the active theme. */
     const updateThemeImages = (theme: Theme) => {
       const images = document.querySelectorAll('[data-theme-image]');
       images.forEach((node) => {
+        if (node instanceof HTMLSourceElement) {
+          node.media = node.dataset.themeImage === theme ? 'all' : 'not all';
+          return;
+        }
         if (!(node instanceof HTMLImageElement)) return;
         const lightSrc = node.dataset.themeSrcLight;
         const darkSrc = node.dataset.themeSrcDark;

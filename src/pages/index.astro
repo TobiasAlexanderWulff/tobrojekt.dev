@@ -1,5 +1,6 @@
 ---
 import Base from '~/layouts/Base.astro';
+import About from '~/components/home/About.astro';
 import Introduction from '~/components/home/Introduction.astro';
 import FeaturedProject from '~/components/home/FeaturedProject.astro';
 import Arrow from '~/components/Arrow.astro';
@@ -9,8 +10,9 @@ import { getDictionary, resolveLocale, localizePath } from '~/lib/i18n';
 const locale = resolveLocale(Astro.currentLocale);
 const dictionary = getDictionary(locale);
 const copy = dictionary.homepage;
-const projects = (await getCollection('projects'))
-  .filter((entry) => entry.data.visibility !== 'private' && entry.data.featured)
+const publicProjects = await getCollection('projects', ({ data }) => data.visibility === 'public');
+const projects = publicProjects
+  .filter((entry) => entry.data.featured)
   .sort((a, b) => (a.data.priority ?? 999) - (b.data.priority ?? 999))
   .slice(0, 3);
 ---
@@ -42,35 +44,7 @@ const projects = (await getCollection('projects'))
       )}
     </section>
   </div>
-  <section
-    id="about"
-    class="scroll-mt-8 border-t border-slate-200 bg-slate-50/60 py-12 dark:border-slate-800 dark:bg-slate-900/30 sm:py-16"
-    aria-labelledby="about-heading"
-  >
-    <div class="portfolio-width grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
-      <div>
-        <h2 id="about-heading" class="home-heading mb-5">
-          {copy.aboutHeading}
-        </h2>
-        <div class="max-w-prose space-y-4 leading-relaxed text-slate-600 dark:text-slate-300">
-          {copy.aboutParagraphs.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <h3 class="mb-4 font-semibold">{copy.toolsHeading}</h3>
-        <dl class="space-y-4 text-sm">
-          {copy.tools.map((group) => (
-            <div>
-              <dt class="mb-1 font-medium text-slate-900 dark:text-slate-100">{group.label}</dt>
-              <dd class="leading-relaxed text-slate-600 dark:text-slate-300">{group.items}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  </section>
+  <About locale={locale} hasTetris={publicProjects.some((entry) => entry.id === 'tetris')} />
 </Base>
 
 <style>

@@ -22,20 +22,58 @@ function localFile(url) {
   return files.has(join(name, 'index.html')) ? join(name, 'index.html') : name;
 }
 
+/** Read a rendered attribute without confusing a missing value with an empty alt. */
+function attr(node, name) {
+  return node.attrs.find((attribute) => attribute.name === name)?.value;
+}
+
+/** Check the profile separately from the selected projects, including its optional story link. */
+function checkAbout(section, prefix) {
+  const de = prefix === '/de';
+  const content = [...elements(section)];
+  /** Find the elements belonging to this section only. */
+  const only = (tag) => content.filter((node) => node.tagName === tag);
+  assert.equal(attr(section, 'aria-labelledby'), 'about-heading');
+  assert.equal(attr(only('h2')[0], 'id'), 'about-heading');
+  assert.equal(only('dt').length, 3);
+  assert.equal(only('dd').length, 3);
+  assert.equal(only('img').length, 1, 'Use one responsive image for both desk variants.');
+  const [image] = only('img');
+  const [source] = only('source');
+  assert.equal(attr(image, 'alt'), '');
+  assert.equal(attr(image, 'loading'), 'lazy');
+  assert(attr(image, 'width') && attr(image, 'height'));
+  assert.equal(attr(source, 'data-theme-image'), 'dark');
+  assert.equal(attr(source, 'media'), 'not all');
+  assert(attr(source, 'srcset') && attr(image, 'srcset'));
+  assert.notEqual(attr(source, 'srcset'), attr(image, 'srcset'));
+  const published = files.has((de ? 'de/' : '') + 'projects/tetris/index.html');
+  const chapter = de ? 'wann-klingt-eine-combo-gut' : 'what-should-a-combo-sound-like';
+  const story = prefix + '/projects/tetris#' + chapter;
+  assert.deepEqual(
+    only('a').map((link) => attr(link, 'href')),
+    published ? [story] : [],
+  );
+}
+
 /** Both homepages must lead into the same local projects without duplicate tab stops. */
 function checkHomepage(doc, localePrefix) {
-  const links = [];
-  let decoration = false;
-  for (const node of elements(doc)) {
-    const attrs = Object.fromEntries(node.attrs.map((a) => [a.name, a.value]));
-    if (node.tagName === 'a') links.push(attrs.href);
-    if (node.tagName === 'img' && attrs.srcset && attrs.alt === '' && attrs.width && attrs.height)
-      decoration = true;
-  }
-  assert(decoration, 'The homepage illustration needs responsive sizes and an empty alt.');
+  const nodes = [...elements(doc)];
+  /** Find an anchored section of the home page. */
+  const section = (id) => nodes.find((node) => attr(node, 'id') === id);
+  const links = nodes.filter((node) => node.tagName === 'a').map((link) => attr(link, 'href'));
+  const hero = nodes.find((node) => attr(node, 'aria-labelledby') === 'intro-title');
+  const image = [...elements(hero)].find((node) => node.tagName === 'img');
+  assert(attr(image, 'srcset') && attr(image, 'width') && attr(image, 'height'));
+  assert.equal(attr(image, 'alt'), '');
   assert(links.includes('#projects'), 'Missing jump to selected projects.');
   assert(links.includes(localePrefix + '/projects'), 'Missing local project list.');
-  const featured = links.filter((link) => link?.startsWith(localePrefix + '/projects/'));
+  assert(links.includes(localePrefix + '/#about'), 'Missing localized profile link.');
+  checkAbout(section('about'), localePrefix);
+  const featured = [...elements(section('projects'))]
+    .filter((node) => node.tagName === 'a')
+    .map((node) => attr(node, 'href'))
+    .filter((link) => link?.startsWith(localePrefix + '/projects/'));
   assert.equal(new Set(featured).size, featured.length, 'Duplicate featured links.');
   return featured.map((href) => href.slice(localePrefix.length));
 }

@@ -18,6 +18,7 @@ const storageKey = LOCALE_STORAGE_KEY;
 <div
   class={`flex items-center gap-1 ${className}`.trim()}
   role="group"
+  data-language-switcher
   aria-label={dictionary.site.languageLabel}
   data-storage-key={storageKey}
 >
@@ -46,11 +47,23 @@ const storageKey = LOCALE_STORAGE_KEY;
   }
 </div>
 <script>
-  const container = document.currentScript?.previousElementSibling;
+  const container = document.querySelector('[data-language-switcher]');
   if (container instanceof HTMLElement) {
     const storageKey = container.dataset.storageKey;
-    container.querySelectorAll('[data-lang-link]').forEach((link) => {
-      if (!(link instanceof HTMLElement)) return;
+    const links = container.querySelectorAll<HTMLAnchorElement>('[data-lang-link]');
+    if (document.getElementById('about')) {
+      /** Only the two homepage sections have identical anchors in both languages. */
+      const syncSection = () => {
+        const { hash } = window.location;
+        for (const link of links) {
+          link.hash = hash === '#about' || hash === '#projects' ? hash : '';
+        }
+      };
+      syncSection();
+      window.addEventListener('hashchange', syncSection);
+    }
+
+    links.forEach((link) => {
       link.addEventListener('click', () => {
         const locale = link.dataset.locale;
         try {

@@ -204,6 +204,13 @@ const currentYear = new Date().getFullYear();
               }
             });
 
+            // A jump within the homepage keeps the same document and its mobile menu.
+            if (document.getElementById('about')) {
+              navMenu.querySelector('a[href$="#about"]')?.addEventListener('click', () => {
+                if (!mql.matches) resetMobileLayout();
+              });
+            }
+
             navToggle.addEventListener('click', () => {
               if (mql.matches) {
                 return;
