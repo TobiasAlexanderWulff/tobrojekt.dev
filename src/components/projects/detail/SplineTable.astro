@@ -1,0 +1,54 @@
+---
+import { resolveLocale } from '~/lib/i18n';
+import { methods, results, accuracy } from './spline';
+
+/** Keep all nine reported scores side by side for readers who want the full comparison. */
+const locale = resolveLocale(Astro.currentLocale);
+---
+
+<table>
+  <caption class="sr-only">
+    {locale === 'de'
+      ? 'Klassifikationsgenauigkeit nach Datensatz'
+      : 'Classification accuracy by dataset'}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">{locale === 'de' ? 'Datensatz' : 'Dataset'}</th>
+      {methods.map((method) => (
+        <th scope="col">{method}</th>
+      ))}
+    </tr>
+  </thead>
+  <tbody>
+    {results.map(({ dataset, scores }) => (
+      <tr>
+        <th scope="row">{dataset}</th>
+        {scores.map((score) => (
+          <td>{accuracy(score, locale)}</td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  table {
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(0.8rem, 3.8vw, 0.94em);
+    letter-spacing: -0.02em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  th,
+  td {
+    padding: 0.75em 0;
+    vertical-align: middle;
+    text-align: inherit;
+  }
+  tr > :first-child {
+    text-align: left;
+  }
+  tbody th {
+    font-weight: 600;
+  }
+</style>

@@ -1,4 +1,4 @@
-/* The game and study use the same reading measure and navigation rhythm. */
+/* The illustrated articles use the same reading measure and navigation rhythm. */
 .story-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -5,9 +5,11 @@ import { resolveProjectLink } from './links';
 
 type Entry = CollectionEntry<'projects'>;
 type Heading = { depth: number; slug: string; text: string };
-type Story = 'game' | 'study';
+type Story = 'game' | 'study' | 'voice' | 'spline';
 const stories = new Map<string, Story>([
   ['tetris', 'game'],
+  ['local-voice-agent', 'voice'],
+  ['spline-vgp-projekt', 'spline'],
   ['pca-covariance-forecasting', 'study'],
 ]);
 

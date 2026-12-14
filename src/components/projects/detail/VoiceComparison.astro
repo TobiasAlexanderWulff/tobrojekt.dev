@@ -1,0 +1,105 @@
+---
+import type { Locale } from '~/lib/i18n';
+import ComparisonFigure from './ComparisonFigure.astro';
+
+/** Show one schematic interruption, holding the speaker's timing constant in both views. */
+const { locale } = Astro.props as { locale: Locale };
+const de = locale === 'de';
+const examples = de
+  ? [
+      'Wenn ich wieder spreche, bricht der Assistent seine Antwort ab.',
+      'Ohne Barge-in sprechen der Assistent und ich gleichzeitig.',
+    ]
+  : [
+      'When I start speaking again, the assistant cuts its reply short.',
+      'Without barge-in, the assistant keeps talking. Our voices overlap.',
+    ];
+
+/** Draw the syllables as a single path. These are illustrative amplitudes, never recordings. */
+function waveform(heights: number[], start: number) {
+  return heights.map((height, i) => `M${start + i * 7} ${50 - height}v${2 * height}`).join('');
+}
+const question = waveform(
+  [2, 5, 10, 7, 5, 11, 19, 23, 16, 10, 9, 23, 33, 38, 31, 22, 12, 16, 11, 7, 6, 4, 2],
+  4,
+);
+const interruption = waveform(
+  [2, 5, 9, 7, 16, 21, 17, 9, 6, 12, 23, 32, 28, 21, 12, 7, 12, 19, 16, 8, 7, 10, 6, 3],
+  452,
+);
+const reply = waveform(
+  [
+    2, 4, 6, 7, 7, 14, 20, 13, 9, 5, 3, 7, 12, 8, 11, 21, 27, 34, 32, 26, 19, 10, 5, 4, 3, 6, 11,
+    16, 23, 19, 14, 18, 17, 11, 8, 6, 5, 11, 9, 16,
+  ],
+  164,
+);
+const continuation = waveform(
+  [21, 14, 9, 8, 5, 6, 12, 15, 12, 10, 7, 5, 8, 12, 19, 26, 24, 17, 14, 10, 6, 3, 2],
+  444,
+);
+---
+
+<ComparisonFigure
+  name="barge-in"
+  note={de ? 'Schematischer Gesprächsverlauf' : 'Illustrative conversation'}
+  heading={de ? 'Wer spricht wann?' : 'Who speaks when?'}
+  group={de ? 'Umgang mit Unterbrechungen' : 'Handling interruptions'}
+  choices={de ? ['Mit Barge-in', 'Ohne Barge-in'] : ['With barge-in', 'Without barge-in']}
+>
+  {examples.map((example, index) => (
+    <div>
+      <div class="tracks" aria-hidden="true">
+        {[
+          { speaker: de ? 'Ich' : 'Me', sound: question + interruption, color: 'var(--orange)' },
+          {
+            speaker: de ? 'Assistent' : 'Assistant',
+            sound: reply + (index === 0 ? '' : continuation),
+            color: 'var(--blue)',
+          },
+        ].map(({ speaker, sound, color }) => (
+          <>
+            <span>{speaker}</span>
+            <svg viewBox="0 0 620 100" preserveAspectRatio="none" fill="none" stroke="currentColor">
+              <path d="M0 50H620" stroke-dasharray="2 6" stroke-width="2" />
+              <path d="M438 0V100" stroke-dasharray="7 5" stroke-width="1.5" />
+              <path d={sound} stroke={color} stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </>
+        ))}
+      </div>
+      <p>{example}</p>
+    </div>
+  ))}
+</ComparisonFigure>
+
+<style>
+  .tracks {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.5em;
+    align-items: center;
+    font-weight: 650;
+    margin-block: 0.65em 1em;
+  }
+  svg {
+    width: 100%;
+    height: clamp(3.5rem, 14.5cqw, 6.5rem);
+  }
+  p {
+    font-size: 0.95em;
+    text-wrap: pretty;
+  }
+  @container (max-width: 29rem) {
+    .tracks {
+      grid-template-columns: 1fr;
+      font-size: 0.88em;
+    }
+    svg {
+      height: 3.65em;
+    }
+    svg + span {
+      margin-top: 0.4em;
+    }
+  }
+</style>

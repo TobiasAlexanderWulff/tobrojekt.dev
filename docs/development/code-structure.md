@@ -26,14 +26,16 @@ This document captures the current stack-specific implementation details that co
 
 ## Project index
 
-- The home page and project list share the diagrams in `src/components/projects/`. A project without a plot can use its local `media.social_card`. Text-only entries are supported. `summary` remains the introduction on the home and detail pages. The optional localized `indexSummary` overrides only the short introduction on the project index. Existing entries require no migration.
+- The home page and project list share the diagrams in `src/components/projects/`. A project without a plot can use its local `media.social_card`. Text-only entries are supported. `summary` supplies the homepage introduction, detail metadata and the default article introduction. The optional localized `indexSummary` overrides only the short introduction on the project index. Existing entries require no migration.
 - Keep status, priority, tags, visibility and demo URLs in the project collection. The index displays the first four tags. A game with a public demo gets a play link in addition to the local article link. No demo is embedded on the index.
 
 ## Project detail pages
 
 - `src/pages/projects/[slug].astro` resolves the public entry and its translated MDX headings. The shared model in `src/lib/project-detail.ts` supplies links, dates and status for the components in `src/components/projects/detail/`.
-- Tetris and the PCA study use `StoryHeader` and `StoryNavigation`. All other articles keep `StandardHeader` and `StandardAside`. The reading styles in `src/styles/project-story.css` apply only to the two previews. See [ADR 0004](../adr/0004-project-detail-layouts.md).
+- The four slug mappings select `StoryHeader`, `StoryNavigation` and the reading styles in `src/styles/project-story.css`. Future articles without a mapping use `StandardHeader` and `StandardAside`. See [ADR 0004](../adr/0004-project-detail-layouts.md).
 - When changing the article's rounded results, update `study.ts` with the same values. When renaming the results heading, check both localized anchors. `npm run check` verifies the generated pages, including the comparison and game links. For an actual game test use `http://localhost:4321` and exercise start, pause, resume, language and image navigation.
+- `ComparisonFigure.astro` switches between two or three panels using native radio controls and CSS. Supply one direct child for each label, in order. Browsers without `:has()` show the first example. Text descriptions and the complete table remain available. The voice tracks use illustrative SVG paths and no audio APIs.
+- `spline.ts` holds the percentages reported in the article. The interactive chart and `SplineTable.astro` use the same values. Review the prose in both languages and the independent expectations in `tests/check-stories.mjs` when updating results. Keep legacy fragment identifiers when editing the headings linked in `introductions.ts`.
 
 ## Search & Metadata
 

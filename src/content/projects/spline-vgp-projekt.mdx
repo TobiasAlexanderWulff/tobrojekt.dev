@@ -52,127 +52,91 @@ external:
     branch: 'main'
 ---
 
+import ExperimentPlot from '~/components/projects/detail/ExperimentPlot.astro';
+import SplineTable from '~/components/projects/detail/SplineTable.astro';
+
 ## Hintergrund & Motivation
 
-Im Jahr 2025 wollte ich im Rahmen meines Studiums tiefer in die mathematischen Grundlagen neuronaler Netze eintauchen. Mein Fokus lag auf dem klassischen **Vanishing Gradient Problem (VGP)**. Während moderne Netze standardmäßig auf ReLU setzen, um dieses Problem zu umgehen, wollte ich untersuchen, ob die theoretisch "veraltete" Sigmoid-Funktion durch eine mathematische Modifikation rehabilitiert werden kann.
+In einer Mathematikvorlesung habe ich gelernt, wie sich Kurven aus einzelnen Polynomen zusammensetzen lassen. Mich hat interessiert, ob ich damit ein Problem beim Training tiefer Netze lösen kann.
 
-Die Idee basierte auf Inhalten meiner Mathematik-Vorlesung: Die Verwendung von **kubischen hermiteschen Splines**, um das Sättigungsverhalten der Sigmoid-Funktion zu verändern. Ziel war es, den Gradientenfluss auch in sehr tiefen Netzen "künstlich" am Leben zu erhalten.
+Wenn die Gradienten auf dem Weg zurück durch das Netz immer kleiner werden, lernen die ersten Schichten kaum noch. Dieses Phänomen heißt **Vanishing Gradient Problem**.
 
-## Methodik: Das "Worst-Case-Szenario"
+Im Studium habe ich 2025 untersucht, was passiert, wenn ich die Sigmoid-Funktion mit **kubischen hermiteschen Splines** verändere. Bleiben die Gradienten groß genug, damit auch die ersten Schichten lernen?
 
-Um das VGP isoliert betrachten und die Effekte der Aktivierungsfunktionen sauber messen zu können, habe ich ein Szenario konstruiert, das das Verschwinden von Gradienten provoziert:
+<span id="methodik-das-worst-case-szenario" />
 
-- **Modellarchitektur:** Ein tiefes Feedforward MLP mit **16 Hidden Layers** (à 512 Neuronen).
-- **Isolierung:** Ich habe bewusst auf moderne Hilfsmittel wie Residual Connections, Batch Normalization und Dropout verzichtet. Das Netz ist somit vollständig auf die Aktivierungsfunktion angewiesen, um den Signalfluss aufrechtzuerhalten.
-- **Training:** 250 Epochen mit dem Adam Optimizer auf einer NVIDIA RTX 4070 Ti Super.
+## Der Versuchsaufbau
 
-Verglichen wurden **ReLU** (Standard), **Sigmoid** (Baseline) und mein **Optimized-Sigmoid-Spline**.
+Ich habe die Bedingungen so gewählt, dass verschwindende Gradienten möglichst deutlich sichtbar werden.
+
+- Das Netz bestand aus **16 vollständig verbundenen verborgenen Schichten** mit je 512 Neuronen.
+- Um den Einfluss der Aktivierungsfunktion zu isolieren, habe ich auf Residualverbindungen, Batch-Normalisierung und Dropout verzichtet.
+- Ich habe das Netz 250 Epochen lang mit Adam auf einer NVIDIA RTX 4070 Ti Super trainiert.
+
+Dabei habe ich **ReLU**, die klassische **Sigmoid-Funktion** und meine **Spline-Variante** verglichen.
 
 ### Die Spline-Modifikation
 
-Mein Ansatz ("Optimized-Sigmoid-Spline") approximiert im Kernbereich die Sigmoid-Kurve durch Splines. Im äußeren Bereich wird die Funktion jedoch linear fortgesetzt. Dies verhindert, dass die Ableitung gegen 0 strebt, was bei der klassischen Sigmoid-Funktion der Hauptgrund für sterbende Gradienten ist.
+Im mittleren Bereich nähere ich die Sigmoid-Kurve mit Splines an. An beiden Rändern setze ich die Kurve linear fort. Während die Ableitung der klassischen Sigmoid-Funktion dort gegen null geht, behält die modifizierte Funktion eine konstante Steigung.
 
-<figure class="mx-auto my-8 w-full md:w-1/2">
-  <img
-    width="3000"
-    height="1500"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/optimized_sigmoid_spline_visualization.png"
-    alt="Optimized Sigmoid Spline"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    Abb 1: Funktionsverlauf (links) und Ableitung (rechts). Die lineare Fortsetzung an den Rändern
-    verhindert, dass die Ableitung gesättigt wird (rechts, orange Linie), und hält so die Gradienten
-    am Leben.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="optimized_sigmoid_spline_visualization"
+  width={3000}
+  height={1500}
+  alt="Sigmoid, Spline und ihre Ableitungen mit linearer Fortsetzung außerhalb des mittleren Bereichs"
+  caption="Links sieht man den Funktionsverlauf, rechts die Ableitung. Außerhalb des mittleren Bereichs bleibt die Steigung der Spline-Variante konstant."
+/>
 
 ## Ergebnisse
 
-Die Experimente auf FashionMNIST, CIFAR-10 und Tiny ImageNet-200 lieferten spannende Einblicke in die Trainingsdynamik.
+Auf FashionMNIST erreichte die Spline-Variante eine Genauigkeit von 86,9 %. Bei CIFAR-10 waren es 13,1 %. Um diesen Unterschied einzuordnen, lohnt sich ein Blick auf den Trainingsverlauf und alle drei Datensätze.
 
-<figure class="mx-auto my-8 w-full md:w-3/4">
-  <img
-    width="3000"
-    height="1500"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/fashionmnist_combined_accuracy.png"
-    alt="Kombinierte Genauigkeiten auf FashionMNIST"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    Abb 2: Vergleich der Validierungs-Genauigkeit. Man sieht deutlich, wie die Spline-Variante
-    (orange) nach einer Einschwingphase fast zu ReLU (blau) aufschließt, während Sigmoid (grün) am
-    Boden bleibt.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="fashionmnist_combined_accuracy"
+  width={3000}
+  height={1500}
+  alt="Trainings- und Validierungsgenauigkeit der drei Varianten auf FashionMNIST"
+  caption="Die gestrichelten Linien zeigen die Validierungsgenauigkeit auf FashionMNIST. Die Spline-Variante nähert sich nach etwa 100 Epochen ReLU an. Sigmoid bleibt auf Zufallsniveau."
+/>
 
-| Datensatz         | ReLU (Standard) | Sigmoid (Baseline) | Spline (Mein Ansatz) |
-| :---------------- | :-------------- | :----------------- | :------------------- |
-| **FashionMNIST**  | 90.1 %          | 10.0 % (Lernstopp) | 86.9 %               |
-| **CIFAR-10**      | 53.9 %          | 10.0 %             | 13.1 %               |
-| **Tiny ImageNet** | 8.4 %           | 0.5 %              | **8.9 %**            |
+<SplineTable />
 
 ### Analyse der Gradienten
 
-Hier zeigt sich der eigentliche Effekt der Arbeit.
+Mit der klassischen Sigmoid-Funktion fielen die Gradienten in diesem tiefen Netz auf etwa 10⁻¹¹. Die Genauigkeit blieb auf Zufallsniveau.
 
-**1. Sigmoid scheitert:**
-Wie theoretisch erwartet, führte die klassische Sigmoid-Funktion in diesem tiefen Netz zum Totalausfall. Die Gradienten fielen auf etwa 10⁻¹¹, das Netz lernte nichts mehr und verharrte auf Zufallsniveau.
+<ExperimentPlot
+  file="sigmoid_fashionmnist_overall_gradient_heatmap"
+  width={3600}
+  height={2295}
+  alt="Kleine Gradienten in den frühen Schichten des Sigmoid-Netzes auf FashionMNIST"
+  caption="Jede Zeile steht für eine Schicht, jede Spalte für eine Epoche. Die roten und orangefarbenen Bereiche oben zeigen, wie klein die Gradienten in den ersten Schichten sind."
+/>
 
-<figure class="mx-auto my-8 w-full md:w-2/3">
-  <img
-    width="3600"
-    height="2295"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/sigmoid_fashionmnist_overall_gradient_heatmap.png"
-    alt="Heatmap Sigmoid"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    Abb 3: Sigmoid Heatmap. Alles ist "kalt" (dunkelblau/türkis), die Gradienten sind tot.
-  </figcaption>
-</figure>
-
-**2. Spline reaktiviert den Fluss:**
 In den untersuchten FashionMNIST-Läufen blieb der Gradientenfluss mit der Spline-Variante gegenüber der klassischen Sigmoid-Funktion erhalten. Die Heatmaps der Gradienten zeigten, dass der Spline-Ansatz auch in frühen Schichten stabile Gradienten lieferte.
 
-<figure class="mx-auto my-8 w-full md:w-2/3">
-  <img
-    width="3600"
-    height="2295"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/spline_fashionmnist_overall_gradient_heatmap.png"
-    alt="Heatmap Spline"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    Abb 4: Spline Heatmap. Hier sieht man deutlich "wärmere" Farben (Gelb/Grün) und vertikale
-    Bänder, die zeigen, dass Signale durch das tiefe Netz propagiert werden.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="spline_fashionmnist_overall_gradient_heatmap"
+  width={3600}
+  height={2295}
+  alt="Stärkere Gradienten in den frühen Schichten des Spline-Netzes auf FashionMNIST"
+  caption="Mit der Spline-Variante wechseln auch die oberen Zeilen ins Türkise. Auf derselben Farbskala sind das deutlich größere Gradienten."
+/>
 
-**3. Grenzen der Architektur:**
-Auf den komplexeren Datensätzen (CIFAR-10, Tiny ImageNet) war das einfache MLP-Modell generell überfordert. Während ReLU hier starkes Overfitting zeigte (hohe Trainings-, niedrige Validierungs-Accuracy), verhielt sich der Spline-Ansatz zwar stabil, konnte aber aufgrund der limitierten Modellarchitektur keine Wunder bewirken.
+Auch mit stabileren Gradienten blieb die Genauigkeit auf CIFAR-10 deutlich hinter ReLU zurück. Auf Tiny ImageNet-200 lag die Spline-Variante knapp vorn. Dort erreichte jedoch keine der drei Varianten 10 %.
 
-## Fazit & Performance
+<span id="fazit--performance" />
+
+## Fazit und Laufzeit
 
 In diesem Versuchsaufbau verbesserte die Spline-Modifikation den Gradientenfluss gegenüber der klassischen Sigmoid-Funktion. Daraus folgt keine allgemeine Lösung des Vanishing Gradient Problems. Die Klassifikationsgüte hing deutlich vom Datensatz ab, und die höhere Rechenzeit gehört zur Bewertung des Ansatzes dazu.
 
-<figure class="mx-auto my-8 w-full md:w-1/2">
-  <img
-    width="2400"
-    height="1500"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/train_times.png"
-    alt="Trainingszeiten"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    Abb 5: Trainingszeiten im Vergleich. Der Spline-Ansatz (grün) ist rechenintensiver als ReLU, was
-    der Preis für die komplexere Mathematik ist.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="train_times"
+  width={2400}
+  height={1500}
+  alt="Trainingszeiten für ReLU, Sigmoid und Spline auf den drei Datensätzen"
+  caption="Auf allen drei Datensätzen dauerte das Training mit der Spline-Variante am längsten."
+/>
 
 Für mich war besonders wertvoll, die Aktivierungsfunktionen nicht nur anhand einer Accuracy-Zahl zu vergleichen. Erst die Kombination aus Lernkurven, Gradienten und Laufzeiten zeigt, was ein Ansatz in diesen Experimenten leistet und wo seine Grenzen liegen.

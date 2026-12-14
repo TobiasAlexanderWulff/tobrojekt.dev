@@ -1,10 +1,10 @@
 # Project Header Design Philosophy
 
-## Local preview for the game and thesis
+## Local preview of the four featured articles
 
-The two pilot articles put a live demo or a readable results figure next to the introduction. The back link always returns to the current language's project index. Project links sit beside the introduction. The contents, dates, status and tools share a side column. On small screens a native disclosure keeps these links accessible above the article. See [the design plan](Portfolio-vNext-plan.md) and [ADR 0004](../adr/0004-project-detail-layouts.md).
+A live game, indexed forecast comparison, schematic interruption or dataset comparison sits next to each introduction. The two interactive figures use native radio buttons. Readers can use arrow keys to switch examples and read the selected outcome in text. The back link always returns to the current language's project index. Project links sit beside the introduction. The contents, dates, status and tools share a side column. On small screens a native disclosure keeps these links accessible above the article. See [the design plan](Portfolio-vNext-plan.md) and [ADR 0004](../adr/0004-project-detail-layouts.md).
 
-The principles below describe the standard header for all remaining projects.
+The principles below describe the standard header for projects without a custom introduction.
 
 ## Goal
 

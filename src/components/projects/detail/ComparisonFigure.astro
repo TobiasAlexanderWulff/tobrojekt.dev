@@ -1,0 +1,150 @@
+---
+/** Switch between two or three views with native radio buttons, including without JavaScript. */
+interface Props {
+  heading: string;
+  note?: string;
+  group: string;
+  choices: string[];
+  name: 'barge-in' | 'dataset';
+}
+const { heading, note, group, choices, name } = Astro.props;
+---
+
+<figure class="comparison bg-[#eaf1f7] dark:bg-slate-900">
+  <figcaption>{heading}</figcaption>
+  <fieldset class={name}>
+    <legend class="sr-only">{group}</legend>
+    {choices.map((choice, index) => (
+      <label>
+        <input class="sr-only" type="radio" name={name} value={index} checked={index === 0} />
+        <span>{choice}</span>
+      </label>
+    ))}
+  </fieldset>
+  <div class="views" aria-live="polite" aria-atomic="true">
+    <slot />
+  </div>
+  {note && <p class="note text-slate-600 dark:text-slate-300">{note}</p>}
+</figure>
+<style>
+  .comparison {
+    --blue: #2674ec;
+    --orange: #ff7300;
+    container-type: inline-size;
+    font-size: clamp(1rem, 1.59vw, 1.5rem);
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+    padding: clamp(1rem, 2.8vw, 2.65rem);
+  }
+  :global(.dark) .comparison {
+    --blue: #60a5fa;
+    --orange: #ff923c;
+  }
+  .note {
+    margin-top: 0.72em;
+    margin-bottom: -0.4em;
+    font-size: max(0.85rem, 0.72em);
+  }
+  figcaption {
+    font-size: clamp(1.42rem, 6.1cqw, 2.85rem);
+    line-height: 1.14;
+    font-weight: 720;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    column-gap: 6%;
+    margin: 0.6em 0 0;
+    color: #475569;
+  }
+  :global(.dark) fieldset {
+    color: #cbd5e1;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    min-height: 2.75rem;
+    padding-block: 0.2em;
+  }
+  label span {
+    border-bottom: 0.16em solid transparent;
+    padding-bottom: 0.1em;
+    letter-spacing: -0.02em;
+  }
+  label:hover span {
+    border-color: currentColor;
+  }
+  input:checked + span {
+    color: #0f172a;
+    font-weight: 700;
+    border-color: var(--orange);
+  }
+  :global(.dark) input:checked + span {
+    color: #f8fafc;
+  }
+  input:focus-visible + span {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  /* Stack the panels so a different caption never moves the article under the reader. */
+  .views {
+    display: grid;
+  }
+  .views > :global(*) {
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+  }
+  fieldset:has([value='0']:checked) + .views > :global(:nth-child(1)),
+  fieldset:has([value='1']:checked) + .views > :global(:nth-child(2)),
+  fieldset:has([value='2']:checked) + .views > :global(:nth-child(3)) {
+    visibility: visible;
+  }
+  @container (max-width: 28rem) {
+    fieldset {
+      column-gap: 4%;
+      font-size: clamp(0.85rem, 4.5cqw, 1rem);
+    }
+    label {
+      line-height: 1.15;
+      text-align: center;
+    }
+    .dataset {
+      display: grid;
+      grid-template-columns: 35% 22% 35%;
+      font-size: clamp(0.8125rem, 4.25cqw, 1rem);
+    }
+    .dataset label:nth-of-type(2) {
+      justify-content: center;
+    }
+    .dataset label:last-child {
+      justify-content: end;
+    }
+    .barge-in label {
+      max-width: 48%;
+    }
+  }
+  @container (max-width: 17.5rem) {
+    .dataset {
+      column-gap: 2%;
+      grid-template-columns: 42% 25% 29%;
+    }
+  }
+  @supports not selector(:has(input)) {
+    fieldset {
+      display: none;
+    }
+    .views > :global(:first-child) {
+      visibility: visible;
+    }
+  }
+  @media (forced-colors: active) {
+    input:checked + span {
+      border-color: Highlight;
+    }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import type { Locale } from '~/lib/i18n';
+import ComparisonFigure from './ComparisonFigure.astro';
+import { methods, results, accuracy, contrast } from './spline';
+
+/** Compare classification accuracy at a fixed 0–100% scale across all datasets. */
+const { locale } = Astro.props as { locale: Locale };
+const de = locale === 'de';
+---
+
+<ComparisonFigure
+  name="dataset"
+  heading={de ? 'Genauigkeit im Vergleich' : 'Accuracy by dataset'}
+  group={de ? 'Datensatz' : 'Dataset'}
+  choices={results.map(({ dataset }) => dataset)}
+>
+  {results.map((result) => (
+    <div>
+      <dl>
+        {result.scores.map((score, i) => (
+          <div>
+            <dt>{methods[i]}</dt>
+            <dd>
+              <span class="scale" aria-hidden="true">
+                <span style={{ width: `${score}%` }}></span>
+              </span>
+              <span>{accuracy(score, locale)}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p>{contrast(result, locale)}</p>
+    </div>
+  ))}
+</ComparisonFigure>
+
+<style>
+  dl {
+    display: grid;
+    gap: clamp(1rem, 4vw, 1.12em);
+    margin-block: 1.55em;
+    font-weight: 700;
+  }
+  dl > div {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 4.65em minmax(0, 1fr);
+    gap: 0.4em;
+  }
+  dd {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 5.3ch;
+    gap: 0.3em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .scale span {
+    display: block;
+    height: 1.35em;
+    background: currentColor;
+  }
+  dl > div:nth-child(2) .scale {
+    color: var(--blue);
+  }
+  dl > div:last-child .scale {
+    color: var(--orange);
+  }
+  p {
+    max-width: 26em;
+    text-wrap: pretty;
+  }
+  @container (max-width: 24rem) {
+    dl > div {
+      grid-template-columns: 4.2em minmax(0, 1fr);
+    }
+    dl {
+      font-size: 0.9em;
+    }
+  }
+  @media (forced-colors: active) {
+    .scale span {
+      border-block: 0.6em solid CanvasText;
+    }
+  }
+</style>

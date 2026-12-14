@@ -3,6 +3,9 @@ project: spline-vgp-projekt
 locale: en
 ---
 
+import ExperimentPlot from '~/components/projects/detail/ExperimentPlot.astro';
+import SplineTable from '~/components/projects/detail/SplineTable.astro';
+
 ## Background and motivation
 
 During my studies in 2025, I wanted to explore the mathematical foundations of neural networks, especially the **vanishing gradient problem**. I investigated whether modifying the sigmoid activation could make it useful in a deep network.
@@ -23,79 +26,49 @@ I compared **ReLU**, standard **sigmoid** and my **optimised sigmoid spline**.
 
 The modified function approximates sigmoid with splines in the central region and continues linearly beyond it. This keeps the derivative from approaching zero in the outer regions, unlike the standard sigmoid.
 
-<figure class="mx-auto my-8 w-full md:w-1/2">
-  <img
-    width="3000"
-    height="1500"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/optimized_sigmoid_spline_visualization.png"
-    alt="Modified sigmoid curve and its derivative, including the linear continuation"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    The function on the left and its derivative on the right. Linear continuation keeps the
-    derivative nonzero in the outer regions.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="optimized_sigmoid_spline_visualization"
+  width={3000}
+  height={1500}
+  alt="Modified sigmoid curve and its derivative, including the linear continuation"
+  caption="The function on the left and its derivative on the right. Linear continuation keeps the derivative nonzero in the outer regions."
+/>
 
 ## Results
 
 The experiments on FashionMNIST, CIFAR-10 and Tiny ImageNet-200 showed different learning behaviour across the datasets.
 
-<figure class="mx-auto my-8 w-full md:w-3/4">
-  <img
-    width="3000"
-    height="1500"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/fashionmnist_combined_accuracy.png"
-    alt="FashionMNIST accuracy curves comparing ReLU, sigmoid and the spline variant"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    On FashionMNIST, the spline variant approaches ReLU after an initial phase, while standard
-    sigmoid stays near chance level.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="fashionmnist_combined_accuracy"
+  width={3000}
+  height={1500}
+  alt="FashionMNIST accuracy curves comparing ReLU, sigmoid and the spline variant"
+  caption="On FashionMNIST, the spline variant approaches ReLU after an initial phase, while standard sigmoid stays near chance level."
+/>
 
-| Dataset       | ReLU  | Sigmoid | Spline |
-| :------------ | :---- | :------ | :----- |
-| FashionMNIST  | 90.1% | 10.0%   | 86.9%  |
-| CIFAR-10      | 53.9% | 10.0%   | 13.1%  |
-| Tiny ImageNet | 8.4%  | 0.5%    | 8.9%   |
+<SplineTable />
 
 ### Looking at the gradients
 
 With standard sigmoid, gradients fell to around 10⁻¹¹ in this deep network and learning stalled near chance level.
 
-<figure class="mx-auto my-8 w-full md:w-2/3">
-  <img
-    width="3600"
-    height="2295"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/sigmoid_fashionmnist_overall_gradient_heatmap.png"
-    alt="Heatmap showing very small gradients with standard sigmoid on FashionMNIST"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    The sigmoid heatmap shows the weak gradient signal.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="sigmoid_fashionmnist_overall_gradient_heatmap"
+  width={3600}
+  height={2295}
+  alt="Heatmap showing very small gradients with standard sigmoid on FashionMNIST"
+  caption="Rows show layers and columns show epochs. Red and orange near the top indicate very small gradients in the early layers."
+/>
 
 In the investigated FashionMNIST runs, the spline variant preserved gradient flow compared with standard sigmoid, including in earlier layers.
 
-<figure class="mx-auto my-8 w-full md:w-2/3">
-  <img
-    width="3600"
-    height="2295"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/spline_fashionmnist_overall_gradient_heatmap.png"
-    alt="Heatmap showing stronger gradients with the spline variant on FashionMNIST"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    Stronger gradient signals are visible with the spline variant.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="spline_fashionmnist_overall_gradient_heatmap"
+  width={3600}
+  height={2295}
+  alt="Heatmap showing stronger gradients with the spline variant on FashionMNIST"
+  caption="With splines the upper rows turn turquoise. On the same colour scale this indicates much larger gradients."
+/>
 
 Better gradient flow did not automatically lead to competitive classification accuracy. On CIFAR-10, for example, the spline model remained well below ReLU. The results need to be considered in the context of this simple MLP architecture and the individual datasets.
 
@@ -103,18 +76,12 @@ Better gradient flow did not automatically lead to competitive classification ac
 
 In this setup, the spline modification improved gradient flow compared with standard sigmoid. This does not establish a general solution to the vanishing gradient problem. Classification performance depended strongly on the dataset, and the additional computation also matters.
 
-<figure class="mx-auto my-8 w-full md:w-1/2">
-  <img
-    width="2400"
-    height="1500"
-    loading="lazy"
-    src="/projects/spline-vgp-projekt/train_times.png"
-    alt="Training time comparison for ReLU, sigmoid and the spline variant"
-    class="w-full rounded-lg shadow-md"
-  />
-  <figcaption class="mt-2 text-center text-sm italic text-slate-600 dark:text-slate-400">
-    The spline variant required more computation than ReLU in these runs.
-  </figcaption>
-</figure>
+<ExperimentPlot
+  file="train_times"
+  width={2400}
+  height={1500}
+  alt="Training time comparison for ReLU, sigmoid and the spline variant"
+  caption="The spline variant required more computation than ReLU in these runs."
+/>
 
 The most useful lesson for me was to look beyond a single accuracy number. Learning curves, gradients and runtime together show what an approach achieves in these experiments and where its limits are.

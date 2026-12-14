@@ -8,6 +8,7 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 
 ### Changed
 
+- Extended the local portfolio preview to Local Voice Agent and the sigmoid spline experiment in English and German. The articles now illustrate interruptions and compare three datasets with keyboard-accessible controls. All five experiment plots link to their full size. The German captions now follow the heatmaps' colour scale.
 - Added local German and English previews of the Tetris and thesis articles. Tetris opens with the live game, while the thesis compares normalized forecast errors and links to the interpretation.
 - Extended the local preview to the bilingual project index with shared illustrations, a separate play link and shorter introductions.
 - Local design preview of the bilingual homepage with a shorter introduction, a point landscape and illustrated links to the existing featured projects.

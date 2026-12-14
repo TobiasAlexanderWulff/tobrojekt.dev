@@ -5,8 +5,11 @@ import Arrow from '~/components/Arrow.astro';
 import ProjectDemo from './ProjectDemo.astro';
 import StudyComparison from './StudyComparison.astro';
 import studyCopy from './study';
+import { introductions } from './introductions';
+import VoiceComparison from './VoiceComparison.astro';
+import SplineComparison from './SplineComparison.astro';
 
-/** Pair the introduction with the live project or a comparison from the thesis. */
+/** Give each article one primary action and a live demo or a figure. */
 const { detail } = Astro.props as { detail: ProjectDetail };
 const {
   story,
@@ -17,7 +20,8 @@ const {
   resolvedLinks,
   inlineDemoUrl,
 } = detail;
-const study = story === 'study' ? studyCopy[locale] : null;
+const stories = { study: studyCopy, ...introductions };
+const intro = story && story !== 'game' ? stories[story][locale] : null;
 const resources = resolvedLinks.filter((link) => link.rel !== 'demo');
 ---
 
@@ -31,43 +35,44 @@ const resources = resolvedLinks.filter((link) => link.rel !== 'demo');
       {dictionary.homepage.allProjectsCta}
     </a>
     <h1>
-      {study?.title ?? localizedTitle}
+      {intro && 'title' in intro ? intro.title : localizedTitle}
       <span class="stop" aria-hidden="true"></span>
     </h1>
-    <p>{study?.intro ?? localizedSummary}</p>
-    {study ? (
-      <a class="action" href={`#${study.anchor}`}>
-        {study.action}
-        <Arrow direction="down" />
-      </a>
-    ) : (
-      inlineDemoUrl && (
-        <a class="action" href={inlineDemoUrl} target="_blank" rel="noopener noreferrer">
-          {dictionary.projectDetail.playInTab}
-          <Arrow direction="external" />
+    <p>{intro?.intro ?? localizedSummary}</p>
+    <div class="actions">
+      {intro ? (
+        <a class="action" href={`#${intro.anchor}`}>
+          {intro.action}
+          <Arrow direction="down" />
         </a>
-      )
-    )}
-    {resources.length > 0 && (
-      <div class="resources flex flex-wrap gap-x-8 gap-y-3">
-        {resources.map((link) => (
-          <a
-            class="inline-flex items-center gap-2 underline decoration-slate-400 underline-offset-[6px] hover:decoration-current"
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {link.label} <Arrow direction="external" />
+      ) : (
+        inlineDemoUrl && (
+          <a class="action" href={inlineDemoUrl} target="_blank" rel="noopener noreferrer">
+            {dictionary.projectDetail.playInTab}
+            <Arrow direction="external" />
           </a>
-        ))}
-      </div>
-    )}
+        )
+      )}
+      {resources.length > 0 && (
+        <div class="resources flex flex-wrap gap-x-8 gap-y-3">
+          {resources.map((link) => (
+            <a
+              class="inline-flex items-center gap-2 underline decoration-slate-400 underline-offset-[6px] hover:decoration-current"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label} <Arrow direction="external" />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   </div>
-  {study ? (
-    <StudyComparison locale={locale} />
-  ) : (
-    inlineDemoUrl && <ProjectDemo src={inlineDemoUrl} title={localizedTitle} />
-  )}
+  {story === 'study' && <StudyComparison locale={locale} />}
+  {story === 'voice' && <VoiceComparison locale={locale} />}
+  {story === 'spline' && <SplineComparison locale={locale} />}
+  {story === 'game' && inlineDemoUrl && <ProjectDemo src={inlineDemoUrl} title={localizedTitle} />}
 </header>
 
 <style>
@@ -99,7 +104,7 @@ const resources = resolvedLinks.filter((link) => link.rel !== 'demo');
     content: '.';
     color: #ff7300;
   }
-  .study h1 {
+  .story-header:not(.game) h1 {
     font-size: clamp(1.6rem, 8.5vw, 3.45rem);
     line-height: 1.16;
     text-wrap: balance;
@@ -108,8 +113,19 @@ const resources = resolvedLinks.filter((link) => link.rel !== 'demo');
     max-width: 53ch;
     text-wrap: pretty;
   }
-  .action {
+  .actions {
     margin-top: clamp(1.25rem, 2.25vw, 2.1rem);
+  }
+  .spline .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.15rem 1.6em;
+  }
+  .spline .resources {
+    margin-top: 0;
+  }
+  .action {
     display: inline-flex;
     align-items: center;
     gap: 0.55em;
@@ -148,10 +164,20 @@ const resources = resolvedLinks.filter((link) => link.rel !== 'demo');
       grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
       gap: 3%;
     }
-    .study {
+    .story-header:not(.game) {
       grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
     }
-    .study h1 {
+    .voice .action {
+      font-size: 1.03em;
+    }
+    .voice h1 {
+      letter-spacing: -0.027em;
+    }
+    .voice .intro p {
+      font-size: 1.045em;
+      line-height: 1.56;
+    }
+    .story-header:not(.game) h1 {
       font-size: min(3.51vw, 3.23rem);
       margin-block: min(2.85vw, 2.7rem) min(1.68vw, 1.6rem);
     }

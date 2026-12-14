@@ -1,0 +1,68 @@
+---
+import { resolveLocale } from '~/lib/i18n';
+import Arrow from '~/components/Arrow.astro';
+
+/** Keep each original experiment plot readable in the article and link to its full resolution. */
+interface Props {
+  file: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+const { file, width, height, alt, caption } = Astro.props;
+const src = `/projects/spline-vgp-projekt/${file}.png`;
+const expand = resolveLocale(Astro.currentLocale) === 'de' ? 'Originalgröße' : 'Full size';
+---
+
+<figure>
+  <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${expand} · ${alt}`}>
+    <img src={src} {alt} {width} {height} loading="lazy" decoding="async" />
+    <span>
+      {expand} <Arrow direction="external" />
+    </span>
+  </a>
+  <figcaption class="text-slate-600 dark:text-slate-300">{caption}</figcaption>
+</figure>
+<style>
+  figure {
+    padding-top: 0.4rem;
+  }
+  figure a {
+    display: block;
+    position: relative;
+    cursor: zoom-in;
+  }
+  figure a img {
+    padding: 0.5rem;
+    background: white;
+    width: 100%;
+    object-fit: contain;
+    margin: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  figure a span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    float: right;
+    margin-left: 1.5em;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    padding-top: 0.65rem;
+  }
+  @media (max-width: 575px) {
+    figure a span {
+      float: none;
+      margin-left: 0;
+    }
+  }
+  a:focus-visible img {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>

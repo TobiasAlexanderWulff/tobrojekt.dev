@@ -246,6 +246,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         'activation-function': 'Aktivierungsfunktion',
         game: 'Spiel',
         reproducibility: 'Reproduzierbarkeit',
+        visualization: 'Visualisierung',
       },
       allEmpty: 'Keine Projekte gefunden.',
     },

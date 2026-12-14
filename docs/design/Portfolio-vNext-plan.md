@@ -21,11 +21,15 @@ Die Liste verbindet die drei Illustrationen der Startseite mit dem vorhandenen T
 - Auf Weiß stehen der dunkelblaue Titel mit etwa 60 px und vier offene Zeilen in einem Rahmen von 90 % Breite. Feine Trennlinien, rund 22 px Abstand zur Linie, links etwa 24 % für die unveränderten Diagramme oder das vollständige Titelbild ohne Überlagerung. Daneben jeweils ein Projekttitel mit Rechtspfeil (28 px), ein kurzer Text (18 px) und bis zu vier Begriffe mit Mittelpunkten (16 px). Der Status rechts steht in Textform mit Häkchen oder orangefarbenem Punkt. „Jetzt spielen“ mit Außenpfeil öffnet das Spiel direkt.
 - Die Reihenfolge lautet Bachelorarbeit, Local Voice Agent, Sigmoid-Spline-Experiment, Tetris. Der Link im Titel öffnet den Artikel in der aktuellen Sprache. Die Bildfläche gehört zum gleichen Link. Bei weniger Platz rücken Status und Demo unter den Text, auf dem Smartphone folgt der Text dem Bild. Die dunkle Variante nutzt die Farben der bestehenden Startseite.
 
-## Zwei Detailseiten in der lokalen Vorschau
+## Vier Detailseiten in der lokalen Vorschau
 
 Bei Tetris stehen „Alle Projekte“, „Tetris.“, die bestehende Einleitung und „Im neuen Tab spielen“ links neben der laufenden Demo. GitHub und der Release bleiben davon unabhängig erreichbar. Das Spiel behält seine eigenen Bedienelemente, die Galerie ihre drei Bilder. Auf schmalen Geräten bleibt die eingebettete Partie im Hochformat 74 Prozent der kleinen Viewporthöhe hoch.
 
 Bei der Bachelorarbeit führt „Zur Auswertung“ zur Einordnung im Text. Die Grafik stellt die direkte Kovarianzpersistenz auf 100 und das Verfahren mit PCA und ARFIMA auf 77,30. Grundlage sind 8.784 Prognosen. Die Senkung des gesamten RMSE um 22,70 % und der kleinere Einzelfehler an 35,3 % der Zeitpunkte beantworten unterschiedliche Fragen. Deshalb bleiben beide Aussagen beieinander. Die Angaben sind auf diesen Testzeitraum begrenzt.
+
+Beim Local Voice Agent vergleicht „Wer spricht wann?“ zwei Verläufe derselben Unterbrechung. Die orange Spur bleibt gleich. Die blaue Spur des Assistenten bricht mit Barge-in ab und läuft ohne Barge-in weiter. Das Schema enthält keine Aufnahmen, benötigt kein Mikrofon und verbindet sich mit keinem Sprachmodell. „So funktioniert Barge-in“ führt zur Erklärung im Artikel.
+
+Beim Sigmoid-Spline-Experiment zeigt „Genauigkeit im Vergleich“ die Werte für FashionMNIST, CIFAR-10 oder Tiny ImageNet. Die Skala reicht bei allen drei Datensätzen von 0 bis 100 Prozent. Der Abstand zu ReLU wird in Prozentpunkten angegeben. Alle neun Ergebnisse stehen außerdem zusammen in der Tabelle. Die fünf vorhandenen Abbildungen lassen sich im Original öffnen.
 
 Die Seiten nutzen den weißen Hintergrund, den orangefarbenen Schlusspunkt, dieselbe Schrift und dieselbe Navigation wie die Übersicht. Unter der Trennlinie stehen links das mitlaufende Inhaltsverzeichnis und die Projektdaten, rechts der Artikel. Auf mobilen Geräten ist das Verzeichnis aufklappbar. Links und Diagrammwerte funktionieren auch ohne zusätzliche Visualisierungsbibliothek.
 
@@ -33,5 +37,5 @@ Die Seiten nutzen den weißen Hintergrund, den orangefarbenen Schlusspunkt, dies
 
 1. **Startseite ausprobieren.** Ohne Erklärung ein Projekt, die komplette Liste und GitHub finden. Mit 320, 390, 844 und 1440 px, Tastatur, beiden Sprachen und Farbschemata prüfen. Bildgröße und Lesbarkeit beurteilen.
 2. **Projektliste ausprobieren.** Ohne Umweg zur laufenden Partie gelangen, den Artikel getrennt öffnen und auf Deutsch und Englisch zwischen Studie und Experiment unterscheiden. Suche oder Filter erst bei Bedarf.
-3. **Detailseiten ausprobieren.** Direkt im Artikel spielen und das Spiel separat öffnen. In der Studie den Unterschied zwischen Gesamtfehler und einzelnen Prognosen erklären und die Einordnung im Text finden. Erst danach die Gestaltung weiterer Detailseiten festlegen.
+3. **Detailseiten ausprobieren.** Direkt im Artikel spielen und das Spiel separat öffnen. In der Studie den Unterschied zwischen Gesamtfehler und einzelnen Prognosen erklären und die Einordnung im Text finden. Beim Sprachassistenten beide Gesprächsverläufe vergleichen. Im Experiment die Datensätze mit den Pfeiltasten wechseln, die Werte mit der Tabelle abgleichen und eine Heatmap in Originalgröße öffnen.
 4. **Freigabe getrennt entscheiden.** Erst Wartung, dann Gestaltung beurteilen. Vor einer Veröffentlichung Buildumgebung prüfen, beide Sprachen durchklicken und mobile Darstellung abnehmen. Noch keine Versionsnummer festgelegt.
