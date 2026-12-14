@@ -2,7 +2,7 @@
 import Base from '~/layouts/Base.astro';
 import TagList from '~/components/TagList.astro';
 import GalleryLightbox from '~/components/GalleryLightbox.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { formatYMD } from '~/lib/github';
 import { resolveBlogLink } from '~/lib/links';
 import type { BlogLinkInput, ResolvedBlogLink } from '~/lib/links';
@@ -23,11 +23,11 @@ export async function getStaticPaths() {
   const entries: BlogEntry[] = await getCollection('blogs');
   return entries
     .filter((e: BlogEntry) => e.data.visibility !== 'private')
-    .map((entry: BlogEntry) => ({ params: { slug: entry.slug }, props: { entry } }));
+    .map((entry: BlogEntry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props as { entry: BlogEntry };
-const { Content, headings } = await entry.render();
+const { Content, headings } = await render(entry);
 
 const locale = resolveLocale(Astro.currentLocale);
 const dictionary = getDictionary(locale);

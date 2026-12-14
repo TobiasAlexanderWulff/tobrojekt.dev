@@ -5,13 +5,13 @@ This document captures the current stack-specific implementation details that co
 ## Build Overview
 
 - [Astro](https://astro.build/) drives the site. Components live under `src/components/`, layouts under `src/layouts/`, and routes under `src/pages/`.
-- Styling uses Tailwind (configured in `tailwind.config.mjs`) with global resets in `src/styles/global.css`.
+- Styling uses Tailwind 3 through `postcss.config.cjs` and `tailwind.config.mjs` with global resets in `src/styles/global.css`.
 - TypeScript is enabled across server/runtime code. Set `strict` flags in `tsconfig.json` remain on.
 - The dev server runs via `npm run dev`; production builds use `npm run build` and output to `dist/`.
 
 ## Content Pipeline
 
-- Content is stored as Astro Content Collections. Schemas are defined in `src/content/config.ts` and mirror the shared model in `AGENTS.md`.
+- Astro 7 loads file collections with `glob`. Routes use the file-based `entry.id`. The stable business identifier is `entry.data.id`. Use `render(entry)` from `astro:content` for articles. Schemas are defined in `src/content.config.ts` and mirror the shared model in `AGENTS.md`.
 - Project entries are MDX files under `src/content/projects/`. Use localized fields when more than one locale is required.
 - Tags live in `src/content/tags/` as JSON. The current site displays tags as project metadata; there is no tag index.
 - `getCollection()` is the single source for content in routes and components. Keep computed data in frontmatter or utilities rather than duplicating in multiple pages.
@@ -35,6 +35,8 @@ This document captures the current stack-specific implementation details that co
 ## Automation & Scripts
 
 - `scripts/import-portfolio-export.mjs` imports project exports into content collections, rewrites media paths, and keeps YAML tidy. See the header comment for usage examples (`--slug`, `--force`).
+- `scripts/portfolio-media.mjs` handles images only for explicit public imports. `npm run validate:content` runs before every build and flags remaining public project folders and articles for private exports.
+- `npm run check` includes the tests in `tests/*.test.mjs` and validates bilingual generated pages, local links, anchors, sitemap entries and Pagefind output via `tests/check-site.mjs`.
 - Keep new scripts colocated under `scripts/` with a short usage block at the top.
 
 ## Conventions

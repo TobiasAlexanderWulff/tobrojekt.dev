@@ -26,7 +26,7 @@ function toIsoOrUndefined(value: string | undefined): string | undefined {
  * commit timestamps when available. Astro calls this handler at build time.
  */
 export async function GET({ site }: { site: URL }) {
-  const projects: CollectionEntry<'projects'>[] = await getCollection('projects');
+  const projects = await getCollection('projects', ({ data }) => data.visibility === 'public');
   const blogs: CollectionEntry<'blogs'>[] = await getCollection('blogs');
 
   // Pre-fetch external updated dates for projects with GitHub metadata
@@ -36,13 +36,13 @@ export async function GET({ site }: { site: URL }) {
       const gh = (p.data.external as GitHubExternal | undefined)?.github;
       if (gh?.repo) {
         const dt = await getLatestCommitDate(gh.repo, gh.branch ?? 'main');
-        if (dt) externalUpdated.set(p.slug, dt);
+        if (dt) externalUpdated.set(p.id, dt);
       }
     }),
   );
 
   const projectLastmod = (p: CollectionEntry<'projects'>) =>
-    externalUpdated.get(p.slug) ??
+    externalUpdated.get(p.id) ??
     p.data.dates?.updated ??
     p.data.dates?.completed ??
     p.data.dates?.created ??
@@ -59,10 +59,9 @@ export async function GET({ site }: { site: URL }) {
   }
 
   for (const p of projects) {
-    if (p.data.visibility === 'private') continue;
     const lastmod = projectLastmod(p);
     entries.push({
-      path: `/projects/${p.slug}`,
+      path: `/projects/${p.id}`,
       lastmod: toIsoOrUndefined(lastmod),
     });
   }
@@ -71,7 +70,7 @@ export async function GET({ site }: { site: URL }) {
     if (b.data.visibility === 'private') continue;
     const lastmod = b.data.dates?.updated ?? b.data.dates?.created;
     entries.push({
-      path: `/blogs/${b.slug}`,
+      path: `/blogs/${b.id}`,
       lastmod: toIsoOrUndefined(lastmod),
     });
   }

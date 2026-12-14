@@ -1,4 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 import { linkTypeList } from '~/lib/links';
 
 /**
@@ -18,7 +20,7 @@ const localizedString = z.union([
 const linkSchema = z.object({
   rel: z.enum(linkTypeList).optional().default('other'),
   label: z.string().optional(),
-  url: z.string().url(),
+  url: z.url(),
   icon: z.string().optional(), // Optional override/icon path or URL
   iconDark: z.string().optional(),
 });
@@ -33,7 +35,10 @@ const imageSchema = z.object({
 const mediaSchema = z
   .object({
     social_card: imageSchema.optional(),
-    images: z.array(imageSchema.extend({ alt: localizedString })).default([]).optional(),
+    images: z
+      .array(imageSchema.extend({ alt: localizedString }))
+      .default([])
+      .optional(),
   })
   .optional();
 
@@ -51,7 +56,7 @@ const datesSchema = z
  * used to hydrate list/detail pages. Fields align with the shared content model.
  */
 const projects = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/projects', pattern: '*.mdx' }),
   schema: z.object({
     id: z.string(),
     title: localizedString,
@@ -75,7 +80,7 @@ const projects = defineCollection({
       .optional(),
     featured: z.boolean().default(false).optional(),
     priority: z.number().int().nonnegative().optional(),
-    visibility: z.enum(['public', 'private']).default('public').optional(),
+    visibility: z.enum(['public', 'private']).default('public'),
     external: z
       .object({
         github: z
@@ -90,7 +95,7 @@ const projects = defineCollection({
 });
 
 const blogs = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/blogs', pattern: '*.mdx' }),
   schema: z.object({
     id: z.string(),
     title: localizedString,
@@ -103,13 +108,13 @@ const blogs = defineCollection({
     dates: datesSchema,
     featured: z.boolean().default(false).optional(),
     priority: z.number().int().nonnegative().optional(),
-    visibility: z.enum(['public', 'private']).default('public').optional(),
+    visibility: z.enum(['public', 'private']).default('public'),
   }),
 });
 
 /** Lightweight taxonomy entries for tag/category landing pages. */
 const tags = defineCollection({
-  type: 'data',
+  loader: glob({ base: './src/content/tags', pattern: '*.json' }),
   schema: z.object({
     id: z.string(),
     label: z.string(),
@@ -119,7 +124,7 @@ const tags = defineCollection({
 
 // Translated article bodies share the project's metadata and stable URL slug.
 const projectTranslations = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/projectTranslations', pattern: '*.mdx' }),
   schema: z.object({
     project: z.string(),
     locale: z.enum(['en']),

@@ -61,7 +61,7 @@ const recentLocalized: LocalizedBlog[] = recent.map((entry: BlogEntry) => ({
           <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {recentLocalized.map(({ entry, title, summary, links }) => (
               <li class="rounded border bg-white p-4 transition hover:shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
-                <a href={localizePath(`/blogs/${entry.slug}`, locale)} class="blog">
+                <a href={localizePath(`/blogs/${entry.id}`, locale)} class="blog">
                   <h3 class="font-semibold">{title}</h3>
                   <p class="text-sm text-slate-700 dark:text-slate-300">{summary}</p>
                   <TagList tags={entry.data.tags} max={4} className="mt-2" />
@@ -108,7 +108,7 @@ const recentLocalized: LocalizedBlog[] = recent.map((entry: BlogEntry) => ({
           <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {localizedBlogs.map(({ entry, title, summary, links }) => (
               <li class="rounded border bg-white p-4 transition hover:shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
-                <a href={localizePath(`/blogs/${entry.slug}`, locale)} class="blog">
+                <a href={localizePath(`/blogs/${entry.id}`, locale)} class="blog">
                   <h3 class="font-semibold">{title}</h3>
                   <p class="text-sm text-slate-700 dark:text-slate-300">{summary}</p>
                   <TagList tags={entry.data.tags} max={5} className="mt-2" />

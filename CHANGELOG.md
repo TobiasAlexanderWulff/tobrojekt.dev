@@ -8,6 +8,9 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 
 ### Changed
 
+- Updated the build to Astro 7 and Node 24, pinned the npm dependency tree and kept existing bilingual routes.
+- Limited project imports to explicit public exports. Existing articles keep their media without `--force`. Builds now flag stale private project files and `npm run check` verifies generated pages.
+
 - Rewrote the Tetris article in English and German for v2.0.0, with new screenshots, localised gallery descriptions and a link to the release. The embedded game uses a taller viewport on phones in portrait mode.
 
 ### Added

@@ -1,5 +1,6 @@
-import { promises as fs } from 'node:fs';
+import { lstatSync, promises as fs } from 'node:fs';
 import path from 'node:path';
+import { parse } from 'yaml';
 
 const root = process.cwd();
 const failures = [];
@@ -76,7 +77,9 @@ async function validateContentDates() {
       const filePath = path.join(dir, file);
       const raw = await fs.readFile(filePath, 'utf8');
       const [, frontmatter = ''] = raw.split('---');
-      const matches = frontmatter.matchAll(/\b(created|updated|started|completed):\s*['"]?([^'"\n]+)['"]?/g);
+      const matches = frontmatter.matchAll(
+        /\b(created|updated|started|completed):\s*['"]?([^'"\n]+)['"]?/g,
+      );
       for (const match of matches) {
         const field = match[1];
         const value = match[2].trim();
@@ -88,11 +91,43 @@ async function validateContentDates() {
   }
 }
 
+/**
+ * Reject stale public files and article routes when a project is made private.
+ * Existing files need an explicit review, never automatic deletion.
+ */
+async function validatePublication() {
+  const content = 'src/content/projects';
+  const exportsDir = 'portfolio-export';
+  const articles = new Map();
+  for (const file of await fs.readdir(content)) {
+    if (!file.endsWith('.mdx')) continue;
+    const raw = await fs.readFile(path.join(content, file), 'utf8');
+    const data = parse(raw.split(/^---\s*$/m)[1]);
+    articles.set(path.basename(file, '.mdx'), data.visibility ?? 'public');
+  }
+  const hidden = new Set([...articles].filter(([, v]) => v === 'private').map(([slug]) => slug));
+  for (const dir of await fs.readdir(exportsDir, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const file = path.join(exportsDir, dir.name, 'project.json');
+    if (!lstatSync(file, { throwIfNoEntry: false })) continue;
+    const data = await readJson(file);
+    if (data.visibility !== 'public') hidden.add(dir.name);
+  }
+  for (const slug of hidden) {
+    if (articles.get(slug) === 'public') fail('Private export with public article: ' + slug);
+    const dir = path.join('public/projects', slug);
+    if (lstatSync(dir, { throwIfNoEntry: false }))
+      fail('Check public media for private project: ' + slug);
+  }
+}
+
+/** Run local validations before building pages. */
 async function main() {
   await validateSiteConfig();
   await validateRedirects();
   await validateTags();
   await validateContentDates();
+  await validatePublication();
 
   if (failures.length > 0) {
     console.error('Validation failed:');

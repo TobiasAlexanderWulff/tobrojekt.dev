@@ -2,15 +2,17 @@
 /**
  * Import projects from portfolio-export/<slug>/project.json
  * and generate MDX files under src/content/projects/<slug>.mdx.
- * Copies media to public/projects/<slug>/ and rewrites paths.
+ * Only exports explicitly marked public are imported, including their media.
  *
  * Usage:
  *   node scripts/import-portfolio-export.mjs            # import all
  *   node scripts/import-portfolio-export.mjs --slug foo # import one
  *   node scripts/import-portfolio-export.mjs --force    # overwrite existing MDX
  */
-import { promises as fs } from 'fs';
-import path from 'path';
+import { lstatSync, promises as fs } from 'node:fs';
+import path from 'node:path';
+import { stringify } from 'yaml';
+import { copyPublicMedia } from './portfolio-media.mjs';
 
 const repoRoot = process.cwd();
 const exportRoot = path.join(repoRoot, 'portfolio-export');
@@ -22,36 +24,10 @@ for (let i = 2; i < process.argv.length; i++) {
   const a = process.argv[i];
   if (a === '--force') args.set('force', true);
   else if (a === '--slug') args.set('slug', process.argv[++i]);
+  else throw new Error('Unknown option: ' + a);
 }
 
-function toYaml(value, indent = 0) {
-  const pad = '  '.repeat(indent);
-  if (value === null || value === undefined) return 'null';
-  if (typeof value === 'string') {
-    // Quote strings that contain special characters
-    if (
-      /[:\-{}#&,>*!|>'"%@`]/.test(value) ||
-      value.includes('[') ||
-      value.includes(']') ||
-      value.trim() !== value
-    ) {
-      return JSON.stringify(value);
-    }
-    return value;
-  }
-  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
-  if (Array.isArray(value)) {
-    if (value.length === 0) return '[]';
-    return '\n' + value.map((v) => pad + '- ' + toYaml(v, indent + 1)).join('\n');
-  }
-  if (typeof value === 'object') {
-    const entries = Object.entries(value).filter(([, v]) => v !== undefined);
-    if (entries.length === 0) return '{}';
-    return '\n' + entries.map(([k, v]) => pad + `${k}: ` + toYaml(v, indent + 1)).join('\n');
-  }
-  return JSON.stringify(value);
-}
-
+/** Map the export format to project actions. */
 function mapLinks(linksObj) {
   if (!linksObj || typeof linksObj !== 'object') return [];
   const arr = [];
@@ -67,31 +43,7 @@ function mapLinks(linksObj) {
   return arr;
 }
 
-async function copyMedia(slug, media) {
-  if (!media) return { social_card: undefined, images: [] };
-  const destDir = path.join(publicRoot, slug);
-  await fs.mkdir(destDir, { recursive: true });
-
-  const rewrite = async (entry) => {
-    if (!entry || !entry.src) return undefined;
-    const srcPath = path.join(exportRoot, slug, entry.src);
-    const filename = path.basename(entry.src);
-    const destPath = path.join(destDir, filename);
-    try {
-      await fs.copyFile(srcPath, destPath);
-    } catch {
-      console.warn(`[warn] Media not copied (missing?): ${srcPath}`);
-    }
-    return { ...entry, src: `/projects/${slug}/${filename}` };
-  };
-
-  const social = media.cover ? await rewrite(media.cover) : undefined;
-  const images = Array.isArray(media.images)
-    ? (await Promise.all(media.images.map((img) => rewrite(img)))).filter(Boolean)
-    : [];
-  return { social_card: social, images };
-}
-
+/** Link GitHub-based project identifiers to their public repository metadata. */
 function ghExternalFromId(id) {
   if (typeof id === 'string' && id.startsWith('gh:')) {
     const repo = id.slice(3);
@@ -100,6 +52,7 @@ function ghExternalFromId(id) {
   return undefined;
 }
 
+/** Preserve stable IDs and omit empty optional fields. */
 function buildFrontmatter(data, mappedLinks, mediaOut) {
   // Order keys to match collection expectations and keep diffs tidy
   const fm = {
@@ -120,7 +73,7 @@ function buildFrontmatter(data, mappedLinks, mediaOut) {
     metrics: data.metrics && Object.keys(data.metrics).length ? data.metrics : undefined,
     featured: !!data.featured,
     priority: typeof data.priority === 'number' ? data.priority : undefined,
-    visibility: data.visibility || 'public',
+    visibility: data.visibility,
     external: ghExternalFromId(data.id),
   };
 
@@ -130,64 +83,69 @@ function buildFrontmatter(data, mappedLinks, mediaOut) {
   return fm;
 }
 
+/** Decide whether this export should be imported before touching public files. */
 async function importOne(slug, force = false) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error('Expected a lowercase project slug.');
+  }
   const exportDir = path.join(exportRoot, slug);
   const jsonPath = path.join(exportDir, 'project.json');
   const mdxPath = path.join(contentRoot, `${slug}.mdx`);
 
-  const buf = await fs.readFile(jsonPath, 'utf8').catch(() => null);
+  const buf = await fs.readFile(jsonPath, 'utf8').catch((error) => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
   if (!buf) {
     console.warn(`[skip] No project.json for slug: ${slug}`);
     return false;
   }
   const data = JSON.parse(buf);
 
-  if (!data.id || !data.slug || !data.title || !data.summary || !data.visibility) {
-    throw new Error(`Missing required fields in ${jsonPath}`);
+  if (data.visibility === 'private') {
+    console.log(`[skip] Private export: ${slug}`);
+    return false;
+  }
+  if (
+    data.visibility !== 'public' ||
+    !data.id ||
+    !data.title ||
+    !data.summary ||
+    data.slug !== slug
+  ) {
+    throw new Error(`Invalid public project in ${jsonPath}`);
   }
 
-  if (data.slug !== slug) {
-    console.warn(`[warn] Slug mismatch: folder=${slug} vs. json=${data.slug} — using folder`);
+  const existing = lstatSync(mdxPath, { throwIfNoEntry: false });
+  if (existing && !existing.isFile()) throw new Error('Invalid article destination.');
+  if (!force && existing) {
+    console.log(`[keep] ${slug}: article and media unchanged. Use --force to overwrite.`);
+    return false;
   }
 
   const links = mapLinks(data.links);
-  const mediaOut = await copyMedia(slug, data.media);
+  const mediaOut = await copyPublicMedia(exportDir, publicRoot, data);
   const frontmatter = buildFrontmatter(data, links, mediaOut);
-
   const body =
-    data.description && String(data.description).trim()
-      ? String(data.description).trim() + '\n'
-      : `${data.title} — imported via portfolio export.\n`;
-
-  const yaml = '---\n' + toYaml(frontmatter).trimStart() + '\n---\n\n' + body;
-
-  try {
-    await fs.mkdir(contentRoot, { recursive: true });
-    const exists = await fs
-      .access(mdxPath)
-      .then(() => true)
-      .catch(() => false);
-    if (exists && !force) {
-      console.log(`[keep] ${path.relative(repoRoot, mdxPath)} exists. Use --force to overwrite.`);
-      return false;
-    }
-    await fs.writeFile(mdxPath, yaml, 'utf8');
-    console.log(`[ok] Wrote ${path.relative(repoRoot, mdxPath)}`);
-    return true;
-  } catch (err) {
-    throw new Error(`Failed to write MDX for ${slug}: ${err.message}`);
-  }
+    data.description?.trim() || (typeof data.title === 'string' ? data.title : data.title.en);
+  await fs.mkdir(contentRoot, { recursive: true });
+  await fs.writeFile(mdxPath, `---\n${stringify(frontmatter)}---\n\n${body}\n`, {
+    flag: force ? 'w' : 'wx',
+  });
+  console.log(`[ok] Wrote ${path.relative(repoRoot, mdxPath)}`);
+  return true;
 }
 
+/** Import only the requested project, or every export when --slug is omitted. */
 async function main() {
   // Ensure roots exist
   await fs.mkdir(exportRoot, { recursive: true });
-  await fs.mkdir(publicRoot, { recursive: true });
 
   const force = !!args.get('force');
   const only = args.get('slug');
 
-  if (only) {
+  if (args.has('slug')) {
+    if (!only) throw new Error('Missing --slug value.');
     await importOne(only, force);
     return;
   }

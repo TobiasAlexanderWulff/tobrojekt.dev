@@ -3,7 +3,7 @@ import rawSiteConfig from '../../config/site.json';
 
 const socialLinkSchema = z.object({
   platform: z.string(),
-  url: z.string().url(),
+  url: z.url(),
 });
 
 const navItemSchema = z.object({
@@ -17,7 +17,7 @@ const siteConfigSchema = z.object({
   description: z.string().optional(),
   owner: z.object({
     name: z.string(),
-    url: z.string().url().optional(),
+    url: z.url().optional(),
     social: z.array(socialLinkSchema).default([]).optional(),
   }),
   primaryNavigation: z.array(navItemSchema).default([]).optional(),

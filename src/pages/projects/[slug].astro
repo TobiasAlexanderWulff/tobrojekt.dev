@@ -2,7 +2,7 @@
 import Base from '~/layouts/Base.astro';
 import TagList from '~/components/TagList.astro';
 import GalleryLightbox from '~/components/GalleryLightbox.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { getLatestCommitDate, formatYMD } from '~/lib/github';
 import { resolveProjectLink } from '~/lib/links';
 import type { ProjectLinkInput, ResolvedProjectLink } from '~/lib/links';
@@ -24,16 +24,16 @@ export async function getStaticPaths() {
   const entries: ProjectEntry[] = await getCollection('projects');
   return entries
     .filter((e: ProjectEntry) => e.data.visibility !== 'private')
-    .map((entry: ProjectEntry) => ({ params: { slug: entry.slug }, props: { entry } }));
+    .map((entry: ProjectEntry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props as { entry: ProjectEntry };
 const locale = resolveLocale(Astro.currentLocale);
 const translations = await getCollection('projectTranslations');
 const translation = translations.find(
-  (item) => item.data.project === entry.slug && item.data.locale === locale,
+  (item) => item.data.project === entry.id && item.data.locale === locale,
 );
-const { Content, headings } = await (translation ?? entry).render();
+const { Content, headings } = await render(translation ?? entry);
 
 const dictionary = getDictionary(locale);
 const tocTitle = locale === 'de' ? 'Auf dieser Seite' : 'On this page';

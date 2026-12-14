@@ -33,14 +33,14 @@ const detailsLabel = locale === 'de' ? 'Projekt ansehen' : 'Explore project';
   <Heading class="text-xl font-semibold leading-snug">
     <a
       class="rounded-sm hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-      href={localizePath(`/projects/${entry.slug}`, locale)}>{title}</a
+      href={localizePath(`/projects/${entry.id}`, locale)}>{title}</a
     >
   </Heading>
   <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{summary}</p>
   <TagList tags={entry.data.tags.slice(0, 4)} max={4} className="mt-5" />
   <a
     class="mt-auto pt-6 text-sm font-semibold underline decoration-slate-300 underline-offset-4 hover:decoration-current dark:decoration-slate-600"
-    href={localizePath(`/projects/${entry.slug}`, locale)}
+    href={localizePath(`/projects/${entry.id}`, locale)}
     aria-label={`${detailsLabel}: ${title}`}
   >
     {detailsLabel}
