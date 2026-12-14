@@ -33,7 +33,7 @@ const imageSchema = z.object({
 const mediaSchema = z
   .object({
     social_card: imageSchema.optional(),
-    images: z.array(imageSchema).default([]).optional(),
+    images: z.array(imageSchema.extend({ alt: localizedString })).default([]).optional(),
   })
   .optional();
 

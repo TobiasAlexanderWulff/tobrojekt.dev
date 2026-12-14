@@ -3,41 +3,34 @@ project: tetris
 locale: en
 ---
 
-## Background and motivation
+## Why I started with Tetris
 
-This project started with curiosity. I wanted to see how far I could get using an **AI coding agent**, OpenAI Codex, for an entire application rather than individual snippets.
+My first request to OpenAI Codex was short.
 
-I chose **Tetris** because the familiar game mechanics gave me a clear goal and a practical way to check progress.
+> I want to build Tetris.
 
-## Programming through delegation
+I wanted to see how far I could get with a coding agent working on an entire project. Tetris gave me a head start. Before we wrote a line of code, I knew how it should feel to rotate a piece into a gap at the last possible moment.
 
-I normally initialise a project myself, plan its structure and spend time getting familiar with the stack through documentation and experimentation.
+We wrote down the rules and architecture in Markdown. I added a few ground rules for working together in `AGENTS.md`. Work on one task at a time, test larger changes and split large files into smaller modules. At first, I spent most of my time reviewing code, playing a round and trying to explain exactly what felt off.
 
-Here I started by telling the agent that I wanted to build Tetris. Through a planning conversation, we worked out the scope, stack, architecture, game mechanics, milestones and completion criteria. The agent recorded the plan in Markdown.
+## The tenth line
 
-To keep the work focused, I added an `AGENTS.md` file and refined it as the project developed. Its instructions included working on one task at a time, splitting large tasks and keeping the architecture modular.
+For **v2.0.0**, I kept coming back to the reason I still play. I can unwind even as the pieces fall faster. The music has a lot to do with that.
 
-Most of my contribution was reviewing the output and expressing requirements clearly. When the agent went off track, I primarily corrected its instructions. This project is therefore an experiment in directing and reviewing AI-assisted development.
+We started with a single line. Clear your tenth line in **Dachkonzert** and the level changes. The rooftop cat reacts, windows light up across the city and the music picks up the change. The next piece is already falling. If I lose track of it while watching the lights, we have gone too far.
 
-## Architecture and stack
+Pause and open **Settings → Display → Background** to take a seat by the window in **Fensterplatz** or strip the scenery back with **Minimal**. The music keeps its place.
 
-The resulting **pnpm monorepo** separates the game into two packages.
+## What should a combo sound like?
 
-- **`@tetris/core`** contains the game logic and can be tested without the UI.
-- **`@tetris/web`** uses Canvas and React to render the game and consumes the core package.
+In the first listening tests, I could tell exactly when the effect kicked in. That was the problem. I heard the music first, then a separate sound laid over it.
 
-Dedicated modules handle pieces, the board, scoring and audio. Tests cover mechanics such as the Super Rotation System and the 7-bag randomiser.
+Now the T and square pieces occasionally echo a few notes of the melody. Clear four lines twice in a row and you get a stronger response. If you are on the rooftop, glance up at the sky. You can turn the quieter replies off in **Settings → Sound** and keep the combo cue.
 
-## The result
+## Playing the same round twice
 
-The playable web version includes configurable controls, local highscores, a ghost piece and audio built around the Web Audio API.
+To compare two versions, I need the same pieces and the same moves. A regular game starts with a random sequence. For tests, we replay two recorded rounds with a fixed seed and precisely timed inputs.
 
-One of my favourite parts is the soundtrack. I asked the agent to generate 8-bit sounds with a script rather than use downloaded sound effects. It used `ffmpeg` to combine waveforms into a chiptune soundtrack that fitted the game well.
+The engine in `@tetris/core` knows nothing about rooftops or music. In `@tetris/web`, React, Canvas and the Web Audio API turn its events into images and sound. On each of the three backgrounds, the longer replay should finish with **92 lines and 19,266 points**.
 
-The audio layer maps game events, such as clearing a line, to sounds. Together with configurable movement timing, these details make the game feel more complete.
-
-## What I learned
-
-Working with a coding agent made planning, precise requirements and reviewing the result especially important. I learned a lot about guiding development from a higher level and defining rules that help keep a project manageable.
-
-I still enjoy playing the result, particularly with its 8-bit music. It also gives me a concrete example of what AI-assisted development can produce and where my own role in that process lies.
+That test cannot tell me whether I can still follow the melody when the game speeds up. For that, I had to sit down, play and listen again. That was my favourite part of making the second version.

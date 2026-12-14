@@ -86,8 +86,6 @@ if (demoLink?.url) {
     inlineDemoUrl = null;
   }
 }
-const sc = entry.data.media?.social_card;
-const aspectPadding = sc?.width && sc?.height ? `${(sc.height / sc.width) * 100}%` : '56.25%';
 const resolvedLinks: ResolvedProjectLink[] = (entry.data.links ?? []).map((link: ProjectLinkInput) =>
   resolveProjectLink(link, dictionary),
 );
@@ -179,7 +177,7 @@ const galleryImages = Array.isArray(entry.data.media?.images) ? entry.data.media
                       >
                         <img
                           src={link.icon.dark || link.icon.light}
-                          alt={link.icon.alt}
+                          alt=""
                           width="16"
                           height="16"
                           loading="lazy"
@@ -202,7 +200,7 @@ const galleryImages = Array.isArray(entry.data.media?.images) ? entry.data.media
                       >
                         <img
                           src={link.icon.light}
-                          alt={link.icon.alt}
+                          alt=""
                           width="16"
                           height="16"
                           loading="lazy"
@@ -225,15 +223,14 @@ const galleryImages = Array.isArray(entry.data.media?.images) ? entry.data.media
       </div>
 
       {inlineDemoUrl ? (
-        <section class="mt-4 max-w-4xl">
+        <section class="mx-auto mt-4 max-w-4xl">
           <div class="rounded border border-slate-200 overflow-hidden dark:border-slate-700">
-            <div class="relative w-full" style={`padding-top: ${aspectPadding}`}>
+            <div class="relative aspect-video max-h-[82svh] w-full max-sm:portrait:aspect-auto max-sm:portrait:h-[74svh]">
               <iframe
                 src={inlineDemoUrl}
                 title={`${localizedTitle} demo`}
                 loading="lazy"
                 allow="autoplay; fullscreen; clipboard-write; gamepad"
-                allowfullscreen
                 referrerpolicy="strict-origin-when-cross-origin"
                 class="absolute inset-0 w-full h-full"
               ></iframe>

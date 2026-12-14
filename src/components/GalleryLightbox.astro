@@ -1,7 +1,9 @@
 ---
+import { resolveLocale, resolveLocalizedValue, type LocalizedValue } from '~/lib/i18n';
+
 type GalleryImage = {
   src: string;
-  alt: string;
+  alt: LocalizedValue<string>;
   width?: number;
   height?: number;
 };
@@ -20,7 +22,11 @@ type Props = {
 };
 
 const props = Astro.props as Props;
-const images = Array.isArray(props.images) ? props.images : [];
+const locale = resolveLocale(Astro.currentLocale);
+const images = props.images.map((image) => ({
+  ...image,
+  alt: resolveLocalizedValue(image.alt, locale) ?? '',
+}));
 const labels = props.labels;
 ---
 
@@ -28,11 +34,14 @@ const labels = props.labels;
   <>
     <section class="mt-8">
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {images.map((img: GalleryImage, index: number) => (
+        {images.map((img, index) => (
           <li class="border rounded overflow-hidden border-slate-200 dark:border-slate-700">
             <a
               href={img.src}
-              class="group relative flex h-64 w-full items-center justify-center bg-slate-50 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-slate-900 dark:focus-visible:ring-offset-slate-950"
+              class:list={[
+                'group relative flex w-full items-center justify-center bg-slate-50 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-slate-900 dark:focus-visible:ring-offset-slate-950',
+                img.width && img.height && img.width > img.height ? 'aspect-video' : 'h-64',
+              ]}
               data-gallery-open
               data-gallery-src={img.src}
               data-gallery-alt={img.alt ?? ''}

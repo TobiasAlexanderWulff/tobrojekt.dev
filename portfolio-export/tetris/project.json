@@ -2,56 +2,76 @@
   "id": "gh:TobiasAlexanderWulff/tetris",
   "slug": "tetris",
   "title": "Tetris",
-  "summary": "Modern TypeScript Tetris in a tidy monorepo: a small core engine plus a Vite + React web app with configurable controls, audio, and local highscores.",
-  "description": "This project is a pragmatic Tetris implementation organized as a two‑package monorepo: `@tetris/core` for engine scaffolding and `@tetris/web` for the playable web client. The web app renders to an HTML5 canvas and targets a smooth 60 FPS experience with a clean UI, including Settings for DAS/ARR, 180° rotation, themes, animation toggles, mouse controls, and audio preferences. Local highscores are built in with export/import and clearing utilities.\n\nThe codebase favors modularity and testability: TypeScript throughout, Vite for fast dev/build, Vitest and Testing Library for unit/UI tests, and ESLint/Prettier for consistency. Audio is abstracted via a small service and a Web Audio adapter, mapping engine events (line clears, tetris, level up) to SFX and music in a future‑proof way.\n\nThis MVP lays groundwork toward a guideline‑inspired ruleset (SRS, 7‑bag, scoring, ghost, hold, next queue) and keeps project hygiene front‑and‑center: workspace scripts, CI hooks, and a documented plan for larger features like mouse input and audio.",
+  "summary": {
+    "de": "Wie ich mit OpenAI Codex ein Browserspiel gebaut habe und warum mich bei Tetris v2.0.0 der Klang einer einzigen Combo so lange beschäftigt hat.",
+    "en": "I built a browser game with OpenAI Codex. For Tetris v2.0.0, one of the hardest decisions was how a single combo should sound."
+  },
+  "description": "## Warum ich mit Tetris angefangen habe\n\nMein erster Auftrag an OpenAI Codex war ziemlich kurz.\n\n> Ich will Tetris programmieren.\n\nIch wollte wissen, wie weit ich mit einem Coding-Agenten bei einem ganzen Projekt komme. Bei Tetris hatte ich einen Vorteil. Ich wusste schon vor der ersten Zeile Code, wie es sich anfühlen sollte, einen Stein im letzten Moment noch in eine Lücke zu drehen.\n\nWir haben die Spielregeln und die Architektur in Markdown festgehalten. In einer `AGENTS.md` habe ich ein paar Regeln für die Zusammenarbeit ergänzt. Immer nur eine Aufgabe auf einmal, größere Änderungen mit Tests und große Dateien in kleinere Module aufteilen. Meine Arbeit bestand anfangs vor allem darin, den Code durchzugehen, zu spielen und möglichst genau zu beschreiben, was noch nicht stimmte.\n\n## Die zehnte Reihe\n\nFür **v2.0.0** wollte ich an das anknüpfen, was mich selbst immer wieder für eine Runde zurückholt. Ich kann bei dem Spiel abschalten, obwohl die Steine immer schneller fallen. Daran hat die Musik einen ziemlich großen Anteil.\n\nUnsere erste Probe dafür war eine einzige Reihe. Wenn du im **Dachkonzert** die zehnte Reihe abräumst, wechselt das Level. Auf dem Dach reagiert die Katze, in der Stadt gehen Fenster an und die Musik greift den Wechsel auf. Währenddessen fällt schon der nächste Stein. Wenn ich vor lauter Lichtern den Anschluss verliere, war es zu viel.\n\nUnter **Settings → Display → Background** kannst du während der Pause zum **Fensterplatz** wechseln oder mit **Minimal** fast alles ausblenden. Die Musik läuft im selben Takt weiter.\n\n## Wann klingt eine Combo gut?\n\nBei den ersten Hörproben konnte ich genau sagen, wann der Effekt einsetzte. Das war das Problem. Ich hörte erst die Musik und dann einen Sound, der darübergelegt wurde.\n\nHeute greifen T und Quadrat gelegentlich ein paar Töne der Melodie auf. Räumst du mit zwei Steinen hintereinander jeweils vier Reihen ab, darf die Antwort deutlicher ausfallen. Auf dem Dach lohnt sich dann ein kurzer Blick in den Himmel. Die kleinen Antworten der Steine kannst du unter **Settings → Sound** abschalten, ohne die Combo zu verlieren.\n\n## Zweimal dieselbe Partie\n\nFür einen Vergleich brauche ich dieselben Steine und dieselben Züge. Im normalen Spiel ist die Folge bei jedem Start zufällig. Für die Tests spielen wir zwei aufgezeichnete Partien mit festem Startwert und exakt getakteten Eingaben nach.\n\nDer Spielkern in `@tetris/core` kennt weder das Dach noch die Musik. `@tetris/web` setzt seine Ereignisse mit React, Canvas und der Web Audio API in Bild und Ton um. So lässt sich auf allen drei Hintergründen prüfen, ob nach der langen Referenzpartie wieder **92 Reihen und 19.266 Punkte** auf der Anzeige stehen.\n\nOb ich die Melodie bei hohem Tempo noch verfolgen kann, verrät mir dieser Test nicht. Dafür musste ich wieder selbst spielen und hinhören. Genau das hat mir an der zweiten Version am meisten Spaß gemacht.",
   "status": "active",
-  "tags": ["typescript", "react", "vite", "web-audio", "pnpm", "game", "monorepo"],
+  "tags": ["typescript", "react", "web-audio", "game", "vite", "pnpm"],
   "categories": ["game", "web-app"],
   "roles": ["engineering"],
   "skills": [
     "TypeScript",
     "React",
-    "Vite",
+    "Canvas 2D",
     "Web Audio API",
-    "State management",
-    "Unit testing (Vitest)"
+    "Vitest",
+    "Playwright",
+    "OpenAI Codex"
   ],
   "links": {
-    "source": "https://github.com/TobiasAlexanderWulff/tetris"
+    "source": "https://github.com/TobiasAlexanderWulff/tetris",
+    "demo": "https://tetris.tobrojekt.dev",
+    "related": [
+      {
+        "label": "Release v2.0.0",
+        "url": "https://github.com/TobiasAlexanderWulff/tetris/releases/tag/v2.0.0"
+      }
+    ]
   },
   "media": {
     "social_card": {
-      "src": "social-card.png",
-      "alt": "Gameplay view with playfield, next queue, and HUD.",
-      "width": 1908,
-      "height": 1022
+      "src": "media/cover.png",
+      "alt": "Dachkonzert, with the cat and radio above the city at dusk.",
+      "width": 1366,
+      "height": 768
     },
     "images": [
       {
         "src": "media/screenshot-gameplay.png",
-        "alt": "In-game action at high level with colorful tetromino stack.",
-        "width": 1908,
-        "height": 1022
+        "alt": {
+          "de": "Nach der zehnten Reihe leuchten die Fenster hinter dem Spielfeld.",
+          "en": "Windows light up behind the board after the tenth line."
+        },
+        "width": 1366,
+        "height": 768
       },
       {
         "src": "media/screenshot-settings.png",
-        "alt": "Settings modal with controls, DAS/ARR, theme, audio, and highscores actions.",
-        "width": 606,
-        "height": 853
+        "alt": {
+          "de": "Die Hintergrundauswahl zeigt den Fensterplatz zwischen Dachkonzert und Minimal.",
+          "en": "Background picker with Fensterplatz selected between Dachkonzert and Minimal."
+        },
+        "width": 1366,
+        "height": 768
       },
       {
         "src": "media/screenshot-gameover.png",
-        "alt": "Game Over dialog showing score table with new #1 score.",
-        "width": 963,
-        "height": 971
+        "alt": {
+          "de": "Der letzte Stapel bildet eine kleine Stadt unter dem Endstand.",
+          "en": "The final stack forms a skyline below the score."
+        },
+        "width": 1366,
+        "height": 768
       }
     ]
   },
   "dates": {
     "created": "2025-09-09",
-    "updated": "2025-09-14"
+    "updated": "2026-12-14"
   },
-  "featured": true,
-  "priority": 999,
+  "featured": false,
+  "priority": 40,
   "visibility": "public"
 }

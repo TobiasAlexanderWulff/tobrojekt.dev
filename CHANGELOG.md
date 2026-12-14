@@ -6,6 +6,10 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 
 ## [Unreleased]
 
+### Changed
+
+- Rewrote the Tetris article in English and German for v2.0.0, with new screenshots, localised gallery descriptions and a link to the release. The embedded game uses a taller viewport on phones in portrait mode.
+
 ### Added
 
 - Cloudflare redirects for retired search, tag and portfolio-project URLs, plus temporary redirects while the blog is paused.

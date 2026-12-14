@@ -1,119 +1,109 @@
 ---
-id: 'gh:TobiasAlexanderWulff/tetris'
+id: gh:TobiasAlexanderWulff/tetris
 title:
-  en: 'Tetris'
-  de: 'Tetris'
+  en: Tetris
+  de: Tetris
 summary:
-  de: 'Dieses Projekt ist ein Experiment mit OpenAIs Coding Agent (Codex). Ich wollte herausfinden, wie gut KI inzwischen wirklich coden kann, und habe gemeinsam mit dem Agenten eine moderne Web-Version von Tetris gebaut.'
-  en: "This project is an experiment with OpenAI's coding agent (Codex). I wanted to see how well AI can actually code, so I built a modern web version of Tetris together with the agent."
+  de: Wie ich mit OpenAI Codex ein Browserspiel gebaut habe und warum mich bei Tetris v2.0.0 der Klang einer einzigen Combo so lange beschäftigt hat.
+  en: I built a browser game with OpenAI Codex. For Tetris v2.0.0, one of the hardest decisions was how a single combo should sound.
 status: active
 tags:
   - typescript
   - react
-  - vite
-  - 'web-audio'
-  - pnpm
+  - web-audio
   - game
-  - monorepo
+  - vite
+  - pnpm
 categories:
   - game
-  - 'web-app'
+  - web-app
 roles:
   - engineering
 skills:
   - TypeScript
   - React
-  - Vite
+  - Canvas 2D
   - Web Audio API
-  - State management
-  - Unit testing (Vitest)
-  - AI Prompting
+  - Vitest
+  - Playwright
+  - OpenAI Codex
 links:
-  - rel: 'demo'
-    label: 'Play Online'
-    url: 'https://tetris.tobrojekt.dev'
-    icon: '/icons/tetris.svg'
-  - rel: 'source'
-    label: 'GitHub'
-    url: 'https://github.com/TobiasAlexanderWulff/tetris'
+  - rel: demo
+    url: https://tetris.tobrojekt.dev
+    icon: /icons/tetris.svg
+  - rel: source
+    label: GitHub
+    url: https://github.com/TobiasAlexanderWulff/tetris
+  - rel: related
+    label: Release v2.0.0
+    url: https://github.com/TobiasAlexanderWulff/tetris/releases/tag/v2.0.0
+    icon: /icons/github-light.svg
+    iconDark: /icons/github-dark.svg
 media:
   social_card:
-    src: '/projects/tetris/cover.png'
-    alt: 'Gameplay view with playfield, next queue, and HUD.'
-    width: 3000
-    height: 1500
+    src: /projects/tetris/cover.png
+    alt: Dachkonzert, with the cat and radio above the city at dusk.
+    width: 1366
+    height: 768
   images:
-    - src: '/projects/tetris/screenshot-gameplay.png'
-      alt: 'In-game action at high level with colorful tetromino stack.'
-      width: 1908
-      height: 1022
-    - src: '/projects/tetris/screenshot-settings.png'
-      alt: 'Settings modal with controls, DAS/ARR, theme, audio, and highscores actions.'
-      width: 606
-      height: 853
-    - src: '/projects/tetris/screenshot-gameover.png'
-      alt: 'Game Over dialog showing score table with new #1 score.'
-      width: 963
-      height: 971
+    - src: /projects/tetris/screenshot-gameplay.png
+      alt:
+        de: Nach der zehnten Reihe leuchten die Fenster hinter dem Spielfeld.
+        en: Windows light up behind the board after the tenth line.
+      width: 1366
+      height: 768
+    - src: /projects/tetris/screenshot-settings.png
+      alt:
+        de: Die Hintergrundauswahl zeigt den Fensterplatz zwischen Dachkonzert und Minimal.
+        en: Background picker with Fensterplatz selected between Dachkonzert and Minimal.
+      width: 1366
+      height: 768
+    - src: /projects/tetris/screenshot-gameover.png
+      alt:
+        de: Der letzte Stapel bildet eine kleine Stadt unter dem Endstand.
+        en: The final stack forms a skyline below the score.
+      width: 1366
+      height: 768
 dates:
   created: '2025-09-09'
+  updated: '2026-12-14'
 featured: false
 priority: 40
 visibility: public
 external:
   github:
-    repo: 'TobiasAlexanderWulff/tetris'
-    branch: 'main'
+    repo: TobiasAlexanderWulff/tetris
+    branch: main
 ---
 
-## Hintergrund & Motivation
+## Warum ich mit Tetris angefangen habe
 
-Die Motivation hinter diesem Projekt war meine Neugier. Ich wollte wissen, wie weit und wie gut ich vorankomme, wenn ich einen **KI-Coding-Agenten** (in diesem Fall OpenAI Codex) nicht nur für Snippets, sondern für eine komplette App-Architektur nutze.
+Mein erster Auftrag an OpenAI Codex war ziemlich kurz.
 
-Ich habe mich entschieden, **Tetris** zu bauen, damit ein klares Ziel ohne lange Konzeptionsphase vor Augen ist und ich den Fortschritt anhand der bekannten Spielmechanik gut verfolgen kann.
+> Ich will Tetris programmieren.
 
-## Programmieren durch Delegieren
+Ich wollte wissen, wie weit ich mit einem Coding-Agenten bei einem ganzen Projekt komme. Bei Tetris hatte ich einen Vorteil. Ich wusste schon vor der ersten Zeile Code, wie es sich anfühlen sollte, einen Stein im letzten Moment noch in eine Lücke zu drehen.
 
-Normalerweise initialisiere ich ein Projekt selbst, lege die Ordnerstruktur an und mache mir Pläne, wie ich vorgehe. Ich mache mich mit dem Tech Stack vertraut und verbringe viel Zeit in Dokumentationen und Foren.
+Wir haben die Spielregeln und die Architektur in Markdown festgehalten. In einer `AGENTS.md` habe ich ein paar Regeln für die Zusammenarbeit ergänzt. Immer nur eine Aufgabe auf einmal, größere Änderungen mit Tests und große Dateien in kleinere Module aufteilen. Meine Arbeit bestand anfangs vor allem darin, den Code durchzugehen, zu spielen und möglichst genau zu beschreiben, was noch nicht stimmte.
 
-Bei diesem Projekt war das anders. Ich habe angefangen, indem ich dem Agenten im Planungsmodus einfach geschrieben habe: _"Ich will Tetris programmieren"_. Darauf folgte eine Planungsphase, in welcher sich durch ein Hin und Her mit dem Agenten ein Plan herauskristallisierte. Diesen ließ ich dann vom Agenten in einer Markdown-Datei festhalten. Es wurden Ziel und Scope, der Tech Stack, ein Architekturüberblick, Spielmechaniken sowie Meilensteine und Abschlusskriterien festgelegt. All das hat super funktioniert, ohne dass viel Input von meiner Seite aus notwendig war.
+## Die zehnte Reihe
 
-Um den Agenten besser kontrollieren zu können und um zu verhindern, dass Features implementiert werden, die nicht geplant waren, ist mir klar geworden, dass der Agent Regeln braucht. Diese habe ich ihm in Form einer `AGENTS.md`-Datei gegeben und im Laufe des Projektes immer wieder ergänzt.
+Für **v2.0.0** wollte ich an das anknüpfen, was mich selbst immer wieder für eine Runde zurückholt. Ich kann bei dem Spiel abschalten, obwohl die Steine immer schneller fallen. Daran hat die Musik einen ziemlich großen Anteil.
 
-> **Aus meiner AGENTS.md:**
->
-> 1. Only do one task at a time.
-> 2. If a task is too big, don't implement it. Instead break it down...
-> 3. Always try to implement a modular- and component-based structure.
-> 4. If files are too big, split them into multiple files...
+Unsere erste Probe dafür war eine einzige Reihe. Wenn du im **Dachkonzert** die zehnte Reihe abräumst, wechselt das Level. Auf dem Dach reagiert die Katze, in der Stadt gehen Fenster an und die Musik greift den Wechsel auf. Währenddessen fällt schon der nächste Stein. Wenn ich vor lauter Lichtern den Anschluss verliere, war es zu viel.
 
-Meine Arbeit bestand zu 90 % aus Reviewen und "Prompt Engineering" – also dem Versuch, mich so präzise wie möglich auszudrücken, damit das Ergebnis auch das Gewünschte ist. Wenn der Agent vom Weg abkam, habe ich ihn nicht durch Code-Korrekturen, sondern durch präzisere Anweisungen zurückgeholt.
+Unter **Settings → Display → Background** kannst du während der Pause zum **Fensterplatz** wechseln oder mit **Minimal** fast alles ausblenden. Die Musik läuft im selben Takt weiter.
 
-## Architektur & Tech Stack
+## Wann klingt eine Combo gut?
 
-Das Spannende war zu sehen, ob der Agent abstrakte Anweisungen wie "modular structure" (Regel 5) wirklich umsetzen kann.
+Bei den ersten Hörproben konnte ich genau sagen, wann der Effekt einsetzte. Das war das Problem. Ich hörte erst die Musik und dann einen Sound, der darübergelegt wurde.
 
-Und wie sich herausgestellt hat, konnte er dies. Ohne dass ich die Ordnerstruktur vorgegeben habe, hat der Agent (auf Basis meiner Prompts) ein sauberes **Monorepo** mit **pnpm** kreiert:
+Heute greifen T und Quadrat gelegentlich ein paar Töne der Melodie auf. Räumst du mit zwei Steinen hintereinander jeweils vier Reihen ab, darf die Antwort deutlicher ausfallen. Auf dem Dach lohnt sich dann ein kurzer Blick in den Himmel. Die kleinen Antworten der Steine kannst du unter **Settings → Sound** abschalten, ohne die Combo zu verlieren.
 
-- **`@tetris/core`**: Die reine Logik. Getrennt, testbar, ohne UI-Abhängigkeiten.
-- **`@tetris/web`**: Der Visual Layer. Nutzt Canvas und React und konsumiert nur den Core.
+## Zweimal dieselbe Partie
 
-Der Code ist erstaunlich "hygienisch". Die Regel 7 ("split files if too big") wurde konsequent befolgt. Statt einer riesigen `Game.ts` gibt es dedizierte Module für `Piece`, `Board`, `Scoring` und `Audio`.
+Für einen Vergleich brauche ich dieselben Steine und dieselben Züge. Im normalen Spiel ist die Folge bei jedem Start zufällig. Für die Tests spielen wir zwei aufgezeichnete Partien mit festem Startwert und exakt getakteten Eingaben nach.
 
-## Ergebnis
+Der Spielkern in `@tetris/core` kennt weder das Dach noch die Musik. `@tetris/web` setzt seine Ereignisse mit React, Canvas und der Web Audio API in Bild und Ton um. So lässt sich auf allen drei Hintergründen prüfen, ob nach der langen Referenzpartie wieder **92 Reihen und 19.266 Punkte** auf der Anzeige stehen.
 
-Das Ziel war kein einfaches "Hello World", sondern ein Spiel, das sich _echt_ anfühlt. Durch die strikte Einhaltung von Regel 2 ("Add Tests") konnte ich sicherstellen, dass komplexe Mechaniken wie das **Super Rotation System (SRS)** oder der **7-Bag-Randomizer** korrekt funktionieren, bevor überhaupt ein Pixel auf den Bildschirm gezeichnet wurde.
-
-Ein besonderes Highlight sind die **Assets**. Ich wollte keine Standard-Sounds herunterladen, sondern habe den Agenten beauftragt, **8-bit-Sounds per Skript** zu generieren. Er lieferte prompt ein Shell-Skript, das mittels `ffmpeg` mathematische Wellenformen zu einem stimmigen Chiptune-Soundtrack mischt. Das Ergebnis passte ohne nennenswerte Iterationen sofort perfekt zum Vibe.
-
-Auch technisch ist das Audio-System sauber gelöst, indem eine Abstraktionsschicht die Engine-Events (wie _Line Clear_) auf die **Web Audio API** mappt. Das macht das System extrem reaktionsschnell und vermeidet Latenzen.
-
-Dazu kommen Features wie **Local Storage Highscores**, anpassbare Steuerungen (DAS, ARR) und ein Ghost-Piece, die das Spielgefühl abrunden.
-
-## Fazit
-
-Das Projekt hat mir gezeigt, dass KI ein extrem mächtiger **Co-Pilot** ist, welcher allerdings möglichst präzise Anweisungen, einen Plan sowie Regeln braucht. Je besser diese sind, desto besser ist auch das Ergebnis. Die persönlichen Anforderungen an so ein Projekt sind daher andere als bei einem herkömmlichen Softwareprojekt. Es geht mehr um Planungsfähigkeit, klare Ausdrucksweise und darum, zu wissen, was man will. Das Praktische ist, dass der Agent einen auch bei diesen Sachen unterstützt, wenn man ihn denn damit beauftragt.
-
-Ich konnte aus dem Projekt sehr viel über das Prompten und Managen von Projekten aus einer abstrakteren Ebene heraus lernen und war überwältigt von dem Ergebnis und dem relativ geringen zeitlichen Aufwand.
-
-Das Spiel ist voll funktionsfähig und ich liebe es, hin und wieder in ihm und vor allem der stimmigen 8-bit-Musik zu versinken. Ich habe noch ein paar Ideen für Extras und Ergänzungen, die in Zukunft hoffentlich bald implementiert sein werden.
+Ob ich die Melodie bei hohem Tempo noch verfolgen kann, verrät mir dieser Test nicht. Dafür musste ich wieder selbst spielen und hinhören. Genau das hat mir an der zweiten Version am meisten Spaß gemacht.
