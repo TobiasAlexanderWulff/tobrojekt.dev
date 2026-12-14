@@ -26,6 +26,8 @@ export type Dictionary = {
     themeToggle: string;
   };
   nav: {
+    primary: string;
+    menu: string;
     home: string;
     projects: string;
     blogs: string;
@@ -33,6 +35,7 @@ export type Dictionary = {
   };
   footer: {
     rights: string;
+    backToTop: string;
   };
   links: Record<'demo' | 'docs' | 'github' | 'source' | 'related' | 'other', string>;
   homepage: {
@@ -99,9 +102,11 @@ const dictionaries: Record<Locale, Dictionary> = {
         de: 'Deutsch',
       },
       toggleAria: 'Change language',
-      themeToggle: 'Toggle color theme',
+      themeToggle: 'Dark mode',
     },
     nav: {
+      primary: 'Main navigation',
+      menu: 'Menu',
       home: 'Home',
       projects: 'Projects',
       blogs: 'Blogs',
@@ -109,6 +114,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     footer: {
       rights: 'All rights reserved.',
+      backToTop: 'Back to top',
     },
     links: {
       demo: 'Live demo',
@@ -199,9 +205,11 @@ const dictionaries: Record<Locale, Dictionary> = {
         de: 'Deutsch',
       },
       toggleAria: 'Sprache ändern',
-      themeToggle: 'Farbschema umschalten',
+      themeToggle: 'Dunkelmodus',
     },
     nav: {
+      primary: 'Hauptnavigation',
+      menu: 'Menü',
       home: 'Start',
       projects: 'Projekte',
       blogs: 'Blogs',
@@ -209,6 +217,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     footer: {
       rights: 'Alle Rechte vorbehalten.',
+      backToTop: 'Nach oben',
     },
     links: {
       demo: 'Live-Demo',

@@ -11,7 +11,15 @@ Was baut Tobias, wie denkt er und was davon kann ich öffnen? Der erste Bildschi
 - Rechts die separat erzeugte transparente Punktlandschaft in Orange und Blau, etwa 2:1, ohne Rahmen, Verlauf oder überlagerte Texte. Keine automatische Bewegung. Dunkle Ansicht mit aufgehellten Punkten. Keine externen Dienste oder Webfonts.
 - „Ausgewählte Projekte“ (32 px) und „Alle Projekte“ mit Rechtspfeil. Drei offene Spalten mit etwa 38 px Abstand und hellgraublauen Diagrammen im Verhältnis 2:1. Projekttitel (23 px) und Rechtspfeil, dann die vorhandenen Kurztexte in 16/25 px. Keine Tag-Leisten oder Statusplaketten auf der Startseite. Dunkelblau #0f172a, Text #334155, Akzent #ff7300. Feine Linienpfeile, 1 em. Fokus sichtbar, kein Schatten.
 - „Kovarianzprognosen mit PCA“, „Local Voice Agent“, „Sigmoid-Spline-Experiment“. Die Diagramme veranschaulichen die Themen schematisch und zeigen keine gemessenen Forschungsergebnisse. Ein Link je Projekt, alle Illustrationen vor Screenreadern verborgen. Die Projektliste behält Metadaten und vollständige Titel.
-- Bei schmalen Breiten folgen erst Text und Links, dann Grafik, dann Projekte untereinander. Auf Deutsch und Englisch ohne seitlichen Überlauf. Die Fußzeile bleibt unverändert.
+- Bei schmalen Breiten folgen erst Text und Links, dann Grafik, dann Projekte untereinander. Auf Deutsch und Englisch ohne seitlichen Überlauf. Die gemeinsame Kopf- und Fußzeile folgt der unten beschriebenen Vorschau.
+
+## Navigation und Fußzeile in der lokalen Vorschau
+
+Das T mit dem Schriftzug führt zur Startseite. In der Projektliste und in jedem Artikel trägt „Projekte“ einen orangefarbenen Strich. Auf der Startseite folgt die Markierung den Sprüngen zu den ausgewählten Projekten und zu „Über mich“. Sonne und Mond zeigen das aktuelle Farbschema. Die aktive Sprache hebt sich im gemeinsamen Umschalter ab.
+
+Unter 46 rem stehen Farbschema und Menü neben dem Logo. Das Menü öffnet sich im Seitenfluss. Die Sprachwahl folgt den beiden Links. Escape führt den Fokus zur Menütaste zurück. Ohne JavaScript sind Links und Sprachwahl direkt sichtbar. Die Animation entfällt bei reduzierter Bewegung.
+
+Am Seitenende greift eine kleine Punktlandschaft das Motiv der Startseite auf. Unter 52 rem stehen GitHub und „Nach oben“ unter der Illustration. „Nach oben“ führt zum Seitenanfang, der nächste Tab zum Logo.
 
 ## Über mich in der lokalen Vorschau
 
@@ -45,4 +53,5 @@ Die Seiten nutzen den weißen Hintergrund, den orangefarbenen Schlusspunkt, dies
 2. **Projektliste ausprobieren.** Ohne Umweg zur laufenden Partie gelangen, den Artikel getrennt öffnen und auf Deutsch und Englisch zwischen Studie und Experiment unterscheiden. Suche oder Filter erst bei Bedarf.
 3. **Detailseiten ausprobieren.** Direkt im Artikel spielen und das Spiel separat öffnen. In der Studie den Unterschied zwischen Gesamtfehler und einzelnen Prognosen erklären und die Einordnung im Text finden. Beim Sprachassistenten beide Gesprächsverläufe vergleichen. Im Experiment die Datensätze mit den Pfeiltasten wechseln, die Werte mit der Tabelle abgleichen und eine Heatmap in Originalgröße öffnen.
 4. **Über mich ausprobieren.** Auf der Startseite und aus einem Artikel zum Profil springen, die Sprache wechseln und über das Beispiel zum Klang der Combo gelangen. Am Smartphone die zurückgeklappte Navigation und den Lesefluss prüfen.
-5. **Freigabe getrennt entscheiden.** Erst Wartung, dann Gestaltung beurteilen. Vor einer Veröffentlichung Buildumgebung prüfen, beide Sprachen durchklicken und mobile Darstellung abnehmen. Noch keine Versionsnummer festgelegt.
+5. **Navigation ausprobieren.** Auf dem Handy das Menü öffnen, unterhalb auf die Überschrift tippen und prüfen, dass nur das Menü schließt. Danach per Tastatur die Sprache wechseln, einen Artikel öffnen und über „Nach oben“ zum Logo gelangen.
+6. **Freigabe getrennt entscheiden.** Erst Wartung, dann Gestaltung beurteilen. Vor einer Veröffentlichung Buildumgebung prüfen, beide Sprachen durchklicken und mobile Darstellung abnehmen. Noch keine Versionsnummer festgelegt.

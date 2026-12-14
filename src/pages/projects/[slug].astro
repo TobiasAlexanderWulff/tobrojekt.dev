@@ -31,7 +31,6 @@ const Header = story ? StoryHeader : StandardHeader;
 <Base
   title={`${localizedTitle} – ${dictionary.site.name}`}
   description={localizedSummary}
-  projectStory={Boolean(story)}
 >
   <article class={story ? 'portfolio-width story' : 'container py-10'}>
     <Header detail={detail} />

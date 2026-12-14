@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import hills from '~/assets/footer-landscape.png';
+import Arrow from '~/components/Arrow.astro';
+import { getDictionary, type Locale } from '~/lib/i18n';
+import { siteConfig } from '~/lib/site-config';
+
+/** Close the page with a small echo of the homepage and a native link back to the header. */
+const { locale } = Astro.props as { locale: Locale };
+const { footer } = getDictionary(locale);
+const github = siteConfig.socialLinks?.find((link) => link.platform.toLowerCase() === 'github');
+---
+
+<footer class="border-t border-slate-200 dark:border-slate-800">
+  <div class="portfolio-width">
+    <Image
+      src={hills}
+      width={240}
+      densities={[1, 2]}
+      alt=""
+      loading="lazy"
+      format="webp"
+      quality={90}
+      class="hills"
+    />
+    <div class="actions">
+      {github && (
+        <a href={github.url} target="_blank" rel="noopener noreferrer">
+          GitHub <Arrow direction="external" />
+        </a>
+      )}
+      <a href="#top">
+        {footer.backToTop} <Arrow direction="up" />
+      </a>
+    </div>
+    <p>
+      © {new Date().getFullYear()} {siteConfig.owner.name}. <span>{footer.rights}</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .portfolio-width {
+    display: grid;
+    grid-template-areas: 'hills' 'actions' 'credit';
+    align-items: center;
+    justify-items: center;
+    row-gap: 1rem;
+    padding-block: 1rem 1.65rem;
+  }
+  .portfolio-width :global(.hills) {
+    grid-area: hills;
+    width: 15rem;
+    height: auto;
+  }
+  :global(.dark) .portfolio-width :global(.hills) {
+    filter: invert(1) hue-rotate(186deg) brightness(1.12);
+  }
+  .actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.6rem, 3.2vw, 3rem);
+  }
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    font-weight: 650;
+    font-size: clamp(1rem, 1.18vw, 1.1rem);
+    letter-spacing: -0.015em;
+  }
+  .actions a:hover {
+    text-decoration: underline 2px #ff7300;
+    text-underline-offset: 0.3em;
+  }
+  .actions :global(svg) {
+    font-size: 1.12em;
+  }
+  p {
+    grid-area: credit;
+    text-align: center;
+    font-size: clamp(0.875rem, 1.08vw, 1rem);
+    width: 100%;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e2e8f0;
+    letter-spacing: -0.01em;
+  }
+  :global(.dark) p {
+    border-color: #29364a;
+  }
+  p span {
+    display: inline-block;
+  }
+  @media (min-width: 52rem) {
+    .portfolio-width {
+      grid-template-columns: 1fr min(18vw, 15rem) 1fr;
+      grid-template-areas: 'credit hills actions';
+      gap: 1rem;
+      padding-block: 1rem;
+      min-height: 6.5rem;
+    }
+    p {
+      text-align: start;
+      border: none;
+      padding: 0;
+    }
+    .actions {
+      justify-self: end;
+    }
+  }
+</style>

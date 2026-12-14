@@ -1,51 +1,68 @@
 ---
 import type { Locale } from '~/lib/i18n';
-// Inline locale switcher; keeps current path while swapping the language prefix.
 import { LOCALE_STORAGE_KEY, getDictionary, localizePath, locales } from '~/lib/i18n';
 
-const props = Astro.props as {
-  locale: Locale;
-  pathname: string;
-  class?: string;
-};
-
-const { locale, pathname } = props;
-const className = props.class ?? '';
+/** Keep the same route when switching languages, including shared homepage anchors. */
+const { locale, pathname } = Astro.props as { locale: Locale; pathname: string };
 const dictionary = getDictionary(locale);
 const storageKey = LOCALE_STORAGE_KEY;
 ---
 
 <div
-  class={`flex items-center gap-1 ${className}`.trim()}
   role="group"
   data-language-switcher
   aria-label={dictionary.site.languageLabel}
   data-storage-key={storageKey}
 >
-  {
-    locales.map((code) => {
-      const isActive = code === locale;
-      const href = localizePath(pathname, code);
-      const label = dictionary.site.localeNames[code];
-      return (
-        <a
-          href={href}
-          data-lang-link
-          data-locale={code}
-          lang={code}
-          class={`rounded border px-2 py-1 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-slate-500 ${
-            isActive
-              ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
-              : 'border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900 dark:border-slate-600 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-white'
-          }`}
-          aria-current={isActive ? 'true' : undefined}
-        >
-          {label}
-        </a>
-      );
-    })
-  }
+  {locales.map((code) => {
+    const isActive = code === locale;
+    const href = localizePath(pathname, code);
+    const label = dictionary.site.localeNames[code];
+    return (
+      <a
+        href={href}
+        data-lang-link
+        data-locale={code}
+        lang={code}
+        hreflang={code}
+        aria-current={isActive ? 'true' : undefined}
+      >
+        {label}
+      </a>
+    );
+  })}
 </div>
+<style>
+  [data-language-switcher] {
+    display: flex;
+    background: var(--surface);
+    border-radius: 0.55rem;
+    font-size: clamp(0.875rem, 1.3vw, 1rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+  a {
+    display: grid;
+    place-items: center;
+    padding-inline: clamp(0.7rem, 1.25vw, 1.125rem);
+    min-height: 2.75rem;
+    border-radius: inherit;
+  }
+  a[aria-current] {
+    color: #fff;
+    background: #0f172a;
+    font-weight: 700;
+  }
+  :global(.dark) a[aria-current] {
+    color: #0f172a;
+    background: #f8fafc;
+  }
+  a:not([aria-current]):hover {
+    text-decoration: underline 2px #ff7300;
+    text-underline-offset: 0.3em;
+  }
+</style>
 <script>
   const container = document.querySelector('[data-language-switcher]');
   if (container instanceof HTMLElement) {

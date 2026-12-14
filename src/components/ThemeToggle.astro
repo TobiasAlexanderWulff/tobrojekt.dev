@@ -3,28 +3,23 @@ import type { Locale } from '~/lib/i18n';
 import { getDictionary } from '~/lib/i18n';
 import { THEME_STORAGE_KEY } from '~/lib/theme';
 
-const props = Astro.props as {
-  locale: Locale;
-  class?: string;
-};
-
-const className = props.class ?? '';
-const dictionary = getDictionary(props.locale);
+/** Toggle dark mode and keep themed assets and the saved preference in sync. */
+const { locale } = Astro.props as { locale: Locale };
+const dictionary = getDictionary(locale);
 const storageKey = THEME_STORAGE_KEY;
 ---
 
 <button
   type="button"
-  class={`flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-slate-600 transition hover:border-slate-400 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-600 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-white dark:focus-visible:ring-slate-500 ${className}`.trim()}
+  class="theme-button"
   aria-label={dictionary.site.themeToggle}
   aria-pressed="false"
   data-theme-toggle
   data-storage-key={storageKey}
 >
-  <span class="sr-only">{dictionary.site.themeToggle}</span>
   <svg
     data-theme-icon="light"
-    class="h-5 w-5"
+    class="h-6 w-6"
     viewBox="0 0 20 20"
     fill="none"
     stroke="currentColor"
@@ -39,7 +34,7 @@ const storageKey = THEME_STORAGE_KEY;
   </svg>
   <svg
     data-theme-icon="dark"
-    class="hidden h-5 w-5"
+    class="h-6 w-6"
     viewBox="0 0 20 20"
     fill="none"
     stroke="currentColor"
@@ -49,9 +44,26 @@ const storageKey = THEME_STORAGE_KEY;
     <path
       stroke-linecap="round"
       stroke-linejoin="round"
-      d="M15.5 13.5A6.5 6.5 0 016.5 4.5 5 5 0 1015.5 13.5z"></path>
+      d="M17.9 11.6A8 8 0 0 1 8.4 2.1a8 8 0 1 0 9.5 9.5Z"
+    ></path>
   </svg>
 </button>
+<style>
+  .theme-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+  }
+  .theme-button:hover {
+    background: var(--surface);
+  }
+  :global(html:not(.dark)) [data-theme-icon='dark'],
+  :global(.dark) [data-theme-icon='light'] {
+    display: none;
+  }
+</style>
 <script>
   (function () {
     const doc = document.documentElement;
@@ -69,15 +81,6 @@ const storageKey = THEME_STORAGE_KEY;
 
     const storageKey =
       doc.dataset.themeStorage || buttons[0].dataset.storageKey || 'preferred-theme';
-
-    const setIconState = (button: HTMLButtonElement, theme: Theme) => {
-      const lightIcon = button.querySelector('[data-theme-icon="light"]');
-      const darkIcon = button.querySelector('[data-theme-icon="dark"]');
-      if (lightIcon instanceof SVGElement && darkIcon instanceof SVGElement) {
-        lightIcon.classList.toggle('hidden', theme !== 'light');
-        darkIcon.classList.toggle('hidden', theme !== 'dark');
-      }
-    };
 
     /** Select one responsive picture source or swap a fixed-size icon for the active theme. */
     const updateThemeImages = (theme: Theme) => {
@@ -101,7 +104,6 @@ const storageKey = THEME_STORAGE_KEY;
       const isDark = theme === 'dark';
       buttons.forEach((button) => {
         button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-        setIconState(button, theme);
       });
       updateThemeImages(theme);
     };

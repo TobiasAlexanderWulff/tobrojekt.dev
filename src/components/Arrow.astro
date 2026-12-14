@@ -1,11 +1,12 @@
 ---
 /** A small, decorative link arrow pointing to a route, a section or an external page. */
 const { direction = 'right' } = Astro.props as {
-  direction?: 'right' | 'left' | 'down' | 'external';
+  direction?: 'right' | 'left' | 'up' | 'down' | 'external';
 };
 const paths = {
   left: 'M21 12H3m7-7-7 7 7 7',
   right: 'M3 12h18m-7-7 7 7-7 7',
+  up: 'M12 21V3m-7 7 7-7 7 7',
   down: 'M12 3v18m-7-7 7 7 7-7',
   external: 'M5 19 19 5M6 5h13v13',
 };

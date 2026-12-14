@@ -24,6 +24,13 @@ This document captures the current stack-specific implementation details that co
 - `LangToggle.astro` keeps the current path when switching locales and stores the preference under `preferred-locale` in `localStorage`.
 - Route helpers `localizePath()` and `stripLocaleFromPath()` ensure URLs stay canonical. Prefer them over manual string concatenation.
 
+## Shared navigation
+
+- `src/layouts/Base.astro` renders `SiteHeader.astro` and `SiteFooter.astro` from `src/components/site/`. The primary links and GitHub URL come from `config/site.json`. The localized menu labels and back-to-top label live in `src/lib/i18n.ts`.
+- `navigation.ts` handles Escape, clicks, focus changes and homepage fragments. Keep its desktop media query in sync with `SiteHeader.astro`. Closing on click avoids moving a link under a finger during a tap. The native `#top` target also works without scripts.
+- The two `brand-*.webp` files are 192 px WebP encodings of the artwork in `public/logo-light.svg` and `public/logo-dark.svg`. CSS selects the matching version. The browser tab uses the existing ICO. Astro builds the decorative footer landscape at 1× and 2×.
+- `tests/check-navigation.mjs` checks both language versions of each built route, including the menu target, language links, project state and footer anchor.
+
 ## Project index
 
 - The home page and project list share the diagrams in `src/components/projects/`. A project without a plot can use its local `media.social_card`. Text-only entries are supported. `summary` supplies the homepage introduction, detail metadata and the default article introduction. The optional localized `indexSummary` overrides only the short introduction on the project index. Existing entries require no migration.

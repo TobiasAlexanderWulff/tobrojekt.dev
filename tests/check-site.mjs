@@ -1,5 +1,6 @@
 import { parse } from 'parse5';
 import { checkProjectIndex } from './check-projects.mjs';
+import { checkNavigation } from './check-navigation.mjs';
 import { checkStory } from './check-stories.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -90,6 +91,7 @@ for (const file of files) {
   if (file === 'projects/index.html' || file === 'de/projects/index.html') {
     await checkProjectIndex(doc, file.startsWith('de/') ? '/de' : '', elements);
   }
+  checkNavigation(doc, url.pathname, elements, attr);
   checkStory(doc, url.pathname, elements);
   const ids = new Set();
   const counts = new Map();
