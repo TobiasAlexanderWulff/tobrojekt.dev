@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { localizePath, resolveLocalizedValue, type Locale } from '~/lib/i18n';
+import ProjectPlot from './ProjectPlot.astro';
+import Arrow from './Arrow.astro';
+import type { Plot } from './plots';
+
+/** Keep editorial illustrations and compact titles local to the homepage preview. */
+const artwork: Record<string, { plot: Plot; shortTitle?: Record<Locale, string> }> = {
+  'pca-covariance-forecasting': {
+    plot: 'correlation',
+    shortTitle: { de: 'Kovarianzprognosen mit PCA', en: 'PCA covariance forecasting' },
+  },
+  'local-voice-agent': { plot: 'voice' },
+  'spline-vgp-projekt': { plot: 'sigmoid' },
+};
+
+/** Render a single keyboard stop, falling back to the full title for new entries. */
+const { entry, locale } = Astro.props as { entry: CollectionEntry<'projects'>; locale: Locale };
+const art = artwork[entry.id];
+const title = art?.shortTitle?.[locale] ?? resolveLocalizedValue(entry.data.title, locale);
+---
+
+<li class="relative min-w-0">
+  {art && <ProjectPlot plot={art.plot} />}
+  <h3>
+    <a
+      class="flex w-fit items-center gap-1.5 after:absolute after:inset-0 after:cursor-pointer hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4"
+      href={localizePath(`/projects/${entry.id}`, locale)}
+    >
+      {title} <Arrow />
+    </a>
+  </h3>
+  <p class="mt-3 leading-relaxed text-slate-700 dark:text-slate-300">
+    {resolveLocalizedValue(entry.data.summary, locale)}
+  </p>
+</li>
+<style>
+  h3 {
+    font-size: clamp(1.13rem, 1.59vw, 1.47rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.023em;
+    overflow-wrap: anywhere;
+  }
+  p {
+    font-size: clamp(0.9375rem, 1.08vw, 1rem);
+    line-height: 1.55;
+    letter-spacing: -0.012em;
+  }
+</style>

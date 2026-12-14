@@ -175,3 +175,40 @@
 .prose p + ol {
   margin-top: 0.5rem;
 }
+
+/* A wider frame for illustrations on the homepage only. */
+.home-width {
+  width: min(90%, 82.5rem);
+  margin-inline: auto;
+}
+.home-nav > div:first-child > a {
+  margin-left: -.95rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+.home-width :where(a:not(h3 a)):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (min-width: 1024px) {
+  .home-nav {
+    min-height: 5.2rem;
+    column-gap: 2.35rem;
+    font-size: 1.18rem;
+  }
+  .home-nav > div:first-child > a {
+    font-size: 1.25rem;
+  }
+  .home-nav [data-nav-menu] > div:first-child {
+    gap: 1.9rem;
+  }
+  .home-nav [data-storage-key][role='group'] {
+    gap: .85rem;
+  }
+  .home-nav [data-lang-link] {
+    padding: .45rem .85rem;
+    font-size: 1rem;
+    border-radius: .375rem;
+  }
+}

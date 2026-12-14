@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import landscape from '~/assets/point-landscape.png';
+import { getDictionary, type Locale } from '~/lib/i18n';
+import { siteConfig } from '~/lib/site-config';
+import Arrow from './Arrow.astro';
+
+/** Introduce Tobias and link to his selected projects and public profile. */
+const { locale } = Astro.props as { locale: Locale };
+const copy = getDictionary(locale).homepage;
+const github = siteConfig.socialLinks?.find((link) => link.platform.toLowerCase() === 'github');
+---
+
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro-text">
+    <h1 id="intro-title">
+      {copy.heroTitle}
+      <span class="text-[#ff7300]">.</span>
+    </h1>
+    <p class="text-slate-700 dark:text-slate-300">{copy.heroIntro}</p>
+    <div class="actions flex flex-wrap items-center font-semibold">
+      <a
+        class="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-5 py-3 text-white transition-colors hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white sm:px-6"
+        href="#projects"
+      >
+        {copy.projectsCta}
+        <Arrow direction="down" />
+      </a>
+      {github && (
+        <a
+          class="inline-flex items-center gap-1.5 underline decoration-slate-400 underline-offset-[6px] hover:decoration-current"
+          href={github.url}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          GitHub <Arrow direction="external" />
+        </a>
+      )}
+    </div>
+  </div>
+  <Image
+    src={landscape}
+    width={820}
+    widths={[440, 600, 820, 1100, 1440]}
+    sizes="(max-width: 759px) min(90vw, 544px), (max-width: 1023px) 50vw, (max-width: 1466px) 54vw, 790px"
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+    format="webp"
+    quality={82}
+    class="landscape"
+  />
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: 2.5rem 2rem;
+    align-items: center;
+  }
+  .intro-text {
+    position: relative;
+    z-index: 1;
+  }
+  h1 {
+    font-size: clamp(1.95rem, 9.5vw, 3.25rem);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.029em;
+  }
+  p {
+    max-width: 49ch;
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 1.48vw, 1.375rem);
+    line-height: 1.52;
+    letter-spacing: -0.012em;
+  }
+  .actions {
+    margin-top: clamp(1.7rem, 2.9vw, 2.65rem);
+    gap: 1rem clamp(0.8rem, 2.3vw, 2.1rem);
+    font-size: clamp(0.875rem, 1.29vw, 1.2rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .intro :global(.landscape) {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    justify-self: center;
+    pointer-events: none;
+  }
+  :global(.dark) .intro :global(.landscape) {
+    filter: brightness(1.55) contrast(0.84) saturate(0.95);
+  }
+  @media (min-width: 760px) {
+    .intro {
+      grid-template-columns: 44% 56%;
+      gap: 0;
+      padding-block: clamp(2.6rem, 3.4vw, 3.2rem) clamp(2.6rem, 4.3vw, 4rem);
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4.21vw, 3.86rem);
+    }
+    p {
+      max-width: 94%;
+      text-wrap: pretty;
+    }
+    .intro :global(.landscape) {
+      width: 107%;
+      max-width: none;
+      justify-self: end;
+    }
+  }
+  @media (min-width: 760px) and (max-width: 1023px) {
+    .intro :global(.landscape) {
+      width: 99%;
+    }
+  }
+  @media (max-width: 360px) {
+    .actions > a:first-child {
+      padding-inline: 0.8rem;
+    }
+  }
+</style>

@@ -8,6 +8,8 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 
 ### Changed
 
+- Local design preview of the bilingual homepage with a shorter introduction, a point landscape and illustrated links to the existing featured projects.
+
 - Updated the build to Astro 7 and Node 24, pinned the npm dependency tree and kept existing bilingual routes.
 - Limited project imports to explicit public exports. Existing articles keep their media without `--force`. Builds now flag stale private project files and `npm run check` verifies generated pages.
 

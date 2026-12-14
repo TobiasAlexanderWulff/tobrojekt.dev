@@ -37,7 +37,6 @@ export type Dictionary = {
   links: Record<'demo' | 'docs' | 'github' | 'source' | 'related' | 'other', string>;
   homepage: {
     metaDescription: string;
-    focus: string;
     projectsCta: string;
     allProjectsCta: string;
     aboutHeading: string;
@@ -120,7 +119,6 @@ const dictionaries: Record<Locale, Dictionary> = {
     homepage: {
       metaDescription:
         'Tobias Wulff builds software with Python, data and local AI. Explore his bachelor thesis, voice agent and web projects.',
-      focus: 'Python · Data · Local AI',
       projectsCta: 'Explore my work',
       allProjectsCta: 'All projects',
       aboutHeading: 'About me',
@@ -135,9 +133,9 @@ const dictionaries: Record<Locale, Dictionary> = {
         { label: 'Data & AI', items: 'pandas · NumPy · PyTorch · Ollama' },
         { label: 'Development & operations', items: 'Git · Linux · Docker · automated tests' },
       ],
-      heroTitle: 'Hey, I am Tobias',
+      heroTitle: 'Hey, I’m Tobias',
       heroIntro:
-        'I build software with Python and explore data, machine learning and local AI. I want to understand how new technologies work and use that understanding to build things that actually work.',
+        'I build software with Python. I’m curious about how we turn data into forecasts and how AI runs on our own computers.',
       featuredProjectsHeading: 'Selected projects',
       featuredProjectsEmpty: 'No featured projects yet.',
       featuredBlogsHeading: 'Featured Blogs',
@@ -190,7 +188,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       description: 'Projektübersicht und Portfolio',
       languageLabel: 'Sprache',
       localeNames: {
-        en: 'Englisch',
+        en: 'English',
         de: 'Deutsch',
       },
       toggleAria: 'Sprache ändern',
@@ -216,7 +214,6 @@ const dictionaries: Record<Locale, Dictionary> = {
     homepage: {
       metaDescription:
         'Tobias Wulff entwickelt Software mit Python, Daten und lokaler AI. Bachelorarbeit, Voice Agent und Webprojekte im Überblick.',
-      focus: 'Python · Daten · Lokale AI',
       projectsCta: 'Projekte entdecken',
       allProjectsCta: 'Alle Projekte',
       aboutHeading: 'Über mich',
@@ -233,7 +230,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       ],
       heroTitle: 'Hey, ich bin Tobias',
       heroIntro:
-        'Ich entwickle Software mit Python und beschäftige mich mit Daten, Machine Learning und lokaler AI. Neue Technologien möchte ich nicht nur einsetzen, sondern verstehen, wie sie funktionieren, und daraus Lösungen bauen, die tatsächlich funktionieren.',
+        'Ich entwickle Software mit Python. Mich interessiert, wie aus Daten Prognosen werden und wie KI auf dem eigenen Rechner läuft.',
       featuredProjectsHeading: 'Ausgewählte Projekte',
       featuredProjectsEmpty: 'Keine hervorgehobenen Projekte.',
       featuredBlogsHeading: 'Hervorgehobene Blogs',

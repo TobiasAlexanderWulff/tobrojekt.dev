@@ -1,0 +1,43 @@
+---
+import { scatter, sigmoid, waveform, type Plot } from './plots';
+
+/** Keep the decorative charts out of the accessible project names. */
+const { plot } = Astro.props as { plot: Plot };
+---
+
+<svg
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 400 200"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  class="mb-5 w-full bg-[#edf2f7] text-[#213b60] dark:bg-slate-900 dark:text-slate-300 md:mb-6"
+>
+  {plot !== 'voice' && (
+    <path
+      d="M35 0v200M90 0v200M145 0v200M200 0v200M255 0v200M310 0v200M365 0v200M0 25h400M0 62.5h400M0 100h400M0 137.5h400M0 175h400"
+      stroke-width="1"
+      opacity=".085"
+    />
+  )}
+  {plot === 'correlation' && (
+    <>
+      <path d={scatter()} stroke-width="3.5" opacity=".92" />
+      <path d="M15 186.5 385 26.3" stroke="#ff7300" />
+    </>
+  )}
+  {plot === 'voice' && (
+    <>
+      <path d={waveform(0, 34) + waveform(61, 80)} />
+      <path d={waveform(34, 61)} stroke="#ff7300" />
+    </>
+  )}
+  {plot === 'sigmoid' && (
+    <>
+      <path d={sigmoid(175, 26)} />
+      <path d={sigmoid(227, 34)} stroke="#ff7300" />
+    </>
+  )}
+</svg>
