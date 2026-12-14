@@ -1,5 +1,11 @@
 # Project Header Design Philosophy
 
+## Local preview for the game and thesis
+
+The two pilot articles put a live demo or a readable results figure next to the introduction. The back link always returns to the current language's project index. Project links sit beside the introduction. The contents, dates, status and tools share a side column. On small screens a native disclosure keeps these links accessible above the article. See [the design plan](Portfolio-vNext-plan.md) and [ADR 0004](../adr/0004-project-detail-layouts.md).
+
+The principles below describe the standard header for all remaining projects.
+
 ## Goal
 
 The project header should help visitors answer three questions in under a few seconds:

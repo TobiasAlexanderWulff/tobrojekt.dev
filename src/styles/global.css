@@ -176,12 +176,13 @@
   margin-top: 0.5rem;
 }
 
-/* Shared frame for the illustrated home and project index. */
+/* Shared frame for the illustrated portfolio pages. */
 .portfolio-width {
   width: min(90%, 82.5rem);
   margin-inline: auto;
 }
-.portfolio-nav a[aria-current='page'] {
+.portfolio-nav a[aria-current='page'],
+.portfolio-nav [data-nav-menu] > div:first-child > a[aria-current='true'] {
   text-decoration: underline;
   text-decoration-color: #ff7300;
   text-decoration-thickness: 2px;

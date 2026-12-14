@@ -8,6 +8,7 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 
 ### Changed
 
+- Added local German and English previews of the Tetris and thesis articles. Tetris opens with the live game, while the thesis compares normalized forecast errors and links to the interpretation.
 - Extended the local preview to the bilingual project index with shared illustrations, a separate play link and shorter introductions.
 - Local design preview of the bilingual homepage with a shorter introduction, a point landscape and illustrated links to the existing featured projects.
 

@@ -1,0 +1,15 @@
+---
+/** Embed the declared HTTPS demo without granting any new permissions. */
+const { src, title } = Astro.props as { src: string; title: string };
+---
+
+<div class="relative aspect-video max-h-[82svh] w-full max-md:portrait:aspect-auto max-md:portrait:h-[74svh]">
+  <iframe
+    src={src}
+    title={`${title} demo`}
+    loading="lazy"
+    allow="autoplay; fullscreen; clipboard-write; gamepad"
+    referrerpolicy="strict-origin-when-cross-origin"
+    class="absolute inset-0 w-full h-full"
+  ></iframe>
+</div>

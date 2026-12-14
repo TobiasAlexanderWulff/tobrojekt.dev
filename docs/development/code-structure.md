@@ -29,6 +29,12 @@ This document captures the current stack-specific implementation details that co
 - The home page and project list share the diagrams in `src/components/projects/`. A project without a plot can use its local `media.social_card`. Text-only entries are supported. `summary` remains the introduction on the home and detail pages. The optional localized `indexSummary` overrides only the short introduction on the project index. Existing entries require no migration.
 - Keep status, priority, tags, visibility and demo URLs in the project collection. The index displays the first four tags. A game with a public demo gets a play link in addition to the local article link. No demo is embedded on the index.
 
+## Project detail pages
+
+- `src/pages/projects/[slug].astro` resolves the public entry and its translated MDX headings. The shared model in `src/lib/project-detail.ts` supplies links, dates and status for the components in `src/components/projects/detail/`.
+- Tetris and the PCA study use `StoryHeader` and `StoryNavigation`. All other articles keep `StandardHeader` and `StandardAside`. The reading styles in `src/styles/project-story.css` apply only to the two previews. See [ADR 0004](../adr/0004-project-detail-layouts.md).
+- When changing the article's rounded results, update `study.ts` with the same values. When renaming the results heading, check both localized anchors. `npm run check` verifies the generated pages, including the comparison and game links. For an actual game test use `http://localhost:4321` and exercise start, pause, resume, language and image navigation.
+
 ## Search & Metadata
 
 - Pagefind runs after `npm run build` and writes index assets to `dist/pagefind/`.

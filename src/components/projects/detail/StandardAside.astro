@@ -1,0 +1,66 @@
+---
+import type { ProjectDetail } from '~/lib/project-detail';
+
+/** Preserve the compact list of facts and resource links on the standard layout. */
+const { detail } = Astro.props as { detail: ProjectDetail };
+const { tocHeadings, tocTitle, locale, resolvedLinks, headerMeta, statusLabel, dictionary } =
+  detail;
+const detailsTitle = locale === 'de' ? 'Überblick' : 'Overview';
+const linksTitle = 'Links';
+const sidebarFacts = statusLabel
+  ? [{ label: dictionary.projectDetail.status, value: statusLabel }, ...headerMeta]
+  : headerMeta;
+---
+
+{tocHeadings.length > 0 || sidebarFacts.length > 0 || resolvedLinks.length > 0 ? (
+  <aside class="content-aside">
+    {tocHeadings.length > 0 ? (
+      <section class="surface-card">
+        <h2 class="rail-title">{tocTitle}</h2>
+        <nav aria-label={tocTitle}>
+          <ul class="toc-list">
+            {tocHeadings.map((heading) => (
+              <li>
+                <a
+                  href={`#${heading.slug}`}
+                  class="toc-link"
+                  data-toc-link
+                  data-depth={String(heading.depth)}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </section>
+    ) : null}
+    {sidebarFacts.length > 0 ? (
+      <section class="surface-card">
+        <h2 class="rail-title">{detailsTitle}</h2>
+        <dl class="meta-list">
+          {sidebarFacts.map((item) => (
+            <div class="meta-row">
+              <dt class="meta-key">{item.label}</dt>
+              <dd class="meta-value">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ) : null}
+    {resolvedLinks.length > 0 ? (
+      <section class="surface-card">
+        <h2 class="rail-title">{linksTitle}</h2>
+        <ul class="toc-list">
+          {resolvedLinks.map((link) => (
+            <li>
+              <a href={link.href} class="toc-link" rel="noopener noreferrer" target="_blank">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : null}
+  </aside>
+) : null}

@@ -1,0 +1,77 @@
+/* The game and study use the same reading measure and navigation rhythm. */
+.story-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  border-top: 1px solid #cbd5e1;
+  gap: 2rem;
+  padding: 0 0 clamp(3rem, 6vw, 6rem);
+}
+.dark .story-body {
+  border-color: #334155;
+}
+.story .content-prose {
+  font-size: clamp(1.05rem, 1.37vw, 1.31rem);
+  line-height: 1.58;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+  color: #0f172a;
+}
+.dark .story .content-prose {
+  color: #e2e8f0;
+}
+.story .content-prose h2 {
+  margin-block: 1.8em 0.43em;
+  font-size: clamp(1.65rem, 2.64vw, 2.5rem);
+  letter-spacing: -0.023em;
+  font-weight: 740;
+  text-wrap: balance;
+  scroll-margin-top: 2rem;
+}
+.story .content-prose > h2:first-child {
+  margin-top: 0;
+}
+.story .content-prose p {
+  margin-block: 0 1.24em;
+  line-height: inherit;
+  text-wrap: pretty;
+}
+.story .content-prose blockquote {
+  border-left: 0.3rem solid #ff7300;
+  padding: 0.15em 0 0.15em 0.95em;
+  font-size: 1.31em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-style: italic;
+  quotes: none;
+  margin-block: 1em;
+}
+.story .content-prose blockquote p {
+  margin: 0;
+}
+.story .content-prose code {
+  font-size: 0.88em;
+}
+.story .content-prose code::before,
+.story .content-prose code::after {
+  content: none;
+}
+.story .content-prose li {
+  margin-block: 0.6em;
+}
+.story .content-prose li::marker {
+  color: #ff7300;
+}
+@media (min-width: 960px) {
+  .story-body {
+    grid-template-columns: 28% minmax(0, 1fr);
+    gap: 4.5%;
+    padding-top: clamp(2.2rem, 3.05vw, 3rem);
+  }
+}
+@media (max-width: 959px) {
+  .story .content-main {
+    width: min(100%, 70ch);
+    margin-inline: auto;
+  }
+}

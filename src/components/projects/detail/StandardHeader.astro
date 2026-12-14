@@ -1,0 +1,174 @@
+---
+import TagList from '~/components/TagList.astro';
+import ProjectDemo from './ProjectDemo.astro';
+import type { ResolvedProjectLink } from '~/lib/links';
+import type { ProjectDetail } from '~/lib/project-detail';
+
+/** Keep the existing header for projects without a custom introduction. */
+const { detail } = Astro.props as { detail: ProjectDetail };
+const {
+  entry,
+  dictionary,
+  status,
+  statusLabel,
+  localizedTitle,
+  localizedSummary,
+  headerMeta,
+  resolvedLinks,
+  inlineDemoUrl,
+  demoLink,
+} = detail;
+type ProjectStatus = 'planned' | 'active' | 'completed' | 'archived';
+const statusToneByValue: Record<ProjectStatus, string> = {
+  planned:
+    'border-amber-300/70 bg-amber-100/80 text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200',
+  active:
+    'border-emerald-300/70 bg-emerald-100/80 text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/40 dark:text-emerald-200',
+  completed:
+    'border-blue-300/70 bg-blue-100/80 text-blue-900 dark:border-blue-700/70 dark:bg-blue-950/40 dark:text-blue-200',
+  archived:
+    'border-slate-300/70 bg-slate-100/80 text-slate-800 dark:border-slate-600/70 dark:bg-slate-800/70 dark:text-slate-200',
+};
+const primaryActionOrder: Array<ResolvedProjectLink['rel']> = ['demo', 'source', 'github'];
+const prioritizedPrimaryAction = primaryActionOrder
+  .map((rel) => resolvedLinks.find((link: ResolvedProjectLink) => link.rel === rel))
+  .find((link): link is ResolvedProjectLink => Boolean(link));
+const primaryActions = prioritizedPrimaryAction
+  ? [prioritizedPrimaryAction]
+  : resolvedLinks.length > 0
+    ? [resolvedLinks[0]]
+    : [];
+const secondaryActions = resolvedLinks.filter(
+  (link: ResolvedProjectLink) => !primaryActions.includes(link),
+);
+---
+
+<header class="mb-8">
+  <div class="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 shadow-sm dark:border-slate-800 dark:from-slate-900/80 dark:to-slate-950/70 sm:p-8">
+    <div class="flex flex-col gap-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <h1 class="max-w-4xl text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
+          {localizedTitle}
+        </h1>
+        {statusLabel && status ? (
+          <span
+            class:list={[
+              'inline-flex w-fit items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider',
+              statusToneByValue[status],
+            ]}
+          >
+            {statusLabel}
+          </span>
+        ) : null}
+      </div>
+
+      <p class="max-w-4xl text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+        {localizedSummary}
+      </p>
+
+      {headerMeta.length > 0 ||
+      primaryActions.length > 0 ||
+      secondaryActions.length > 0 ||
+      entry.data.tags?.length ? (
+        <div class="border-t border-slate-200/80 pt-4 dark:border-slate-700/70">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            {headerMeta.length > 0 ? (
+              <dl class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {headerMeta.map((item) => (
+                  <div class="inline-flex items-baseline gap-2">
+                    <dt class="font-medium text-slate-500 dark:text-slate-400">{item.label}</dt>
+                    <dd class="font-semibold text-slate-800 dark:text-slate-100">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+
+            {primaryActions.length > 0 || secondaryActions.length > 0 ? (
+              <div class="flex flex-wrap gap-2">
+                {primaryActions.map((link: ResolvedProjectLink) => (
+                  <a
+                    href={link.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    title={link.label}
+                    class="inline-flex items-center gap-2 rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:border-slate-800 hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE7C49]/35 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:border-white dark:hover:bg-white"
+                  >
+                    <img
+                      src={link.icon.dark || link.icon.light}
+                      alt=""
+                      width="16"
+                      height="16"
+                      loading="lazy"
+                      class="h-4 w-4 rounded-sm"
+                      data-theme-image
+                      data-theme-src-light={link.icon.dark || link.icon.light}
+                      data-theme-src-dark={link.icon.light}
+                      onerror={link.icon.onError}
+                    />
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+                {secondaryActions.map((link: ResolvedProjectLink) => (
+                  <a
+                    href={link.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    title={link.label}
+                    class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE7C49]/25 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800/70 dark:hover:text-white"
+                  >
+                    <img
+                      src={link.icon.light}
+                      alt=""
+                      width="16"
+                      height="16"
+                      loading="lazy"
+                      class="h-4 w-4 rounded-sm"
+                      data-theme-image
+                      data-theme-src-light={link.icon.light}
+                      data-theme-src-dark={link.icon.dark}
+                      onerror={link.icon.onError}
+                    />
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <TagList tags={entry.data.tags} max={6} className="mt-3" />
+        </div>
+      ) : null}
+    </div>
+  </div>
+
+  {inlineDemoUrl ? (
+    <section class="mx-auto mt-4 max-w-4xl">
+      <div class="rounded border border-slate-200 overflow-hidden dark:border-slate-700">
+        <ProjectDemo src={inlineDemoUrl} title={localizedTitle} />
+        <div class="px-3 py-2 text-xs text-slate-600 bg-slate-50 border-t border-slate-200 dark:text-slate-400 dark:bg-slate-800 dark:border-slate-700">
+          {dictionary.projectDetail.inlineDemoFallback}
+          <a
+            href={demoLink?.url ?? inlineDemoUrl}
+            class="ml-1 text-blue-700 hover:underline dark:text-blue-400"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {demoLink?.label ?? dictionary.projectDetail.openDemo}
+          </a>
+        </div>
+      </div>
+    </section>
+  ) : entry.data.media?.social_card?.src ? (
+    <figure class="mt-4 max-w-4xl mx-auto inline-flex">
+      <img
+        src={entry.data.media.social_card.src}
+        alt={entry.data.media.social_card.alt}
+        width={entry.data.media.social_card.width}
+        height={entry.data.media.social_card.height}
+        class="w-full h-auto rounded border border-slate-200 dark:border-slate-700"
+        loading="eager"
+        decoding="async"
+        onerror="this.style.display='none'"
+      />
+    </figure>
+  ) : null}
+</header>

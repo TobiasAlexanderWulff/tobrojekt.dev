@@ -63,6 +63,8 @@ export type Dictionary = {
     created: string;
     completed: string;
     updated: string;
+    contents: string;
+    playInTab: string;
     inlineDemoFallback: string;
     openDemo: string;
     viewImage: string;
@@ -153,6 +155,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       created: 'Created',
       completed: 'Completed',
       updated: 'Updated',
+      contents: 'On this page',
+      playInTab: 'Play in a new tab',
       inlineDemoFallback: 'If the demo fails to load in your browser, open it in a new tab:',
       openDemo: 'Open demo',
       viewImage: 'View image',
@@ -241,6 +245,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         'deep-learning': 'Deep Learning',
         'activation-function': 'Aktivierungsfunktion',
         game: 'Spiel',
+        reproducibility: 'Reproduzierbarkeit',
       },
       allEmpty: 'Keine Projekte gefunden.',
     },
@@ -250,6 +255,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       created: 'Erstellt',
       completed: 'Abgeschlossen',
       updated: 'Aktualisiert',
+      contents: 'Auf dieser Seite',
+      playInTab: 'Im neuen Tab spielen',
       inlineDemoFallback:
         'Wenn die Demo in deinem Browser nicht geladen wird, öffne sie in einem neuen Tab:',
       openDemo: 'Demo öffnen',

@@ -1,0 +1,104 @@
+---
+import type { Locale } from '~/lib/i18n';
+import studyCopy, { holdout } from './study';
+
+/** Compare normalized RMSE and the frequency of lower errors without mixing their scales. */
+const { locale } = Astro.props as { locale: Locale };
+const copy = studyCopy[locale];
+const count = holdout.forecasts.toLocaleString(locale);
+const reduction = holdout.rmseReduction.toLocaleString(locale, { minimumFractionDigits: 2 });
+const share = holdout.shareWithLowerLoss.toLocaleString(locale);
+const index = 100 - holdout.rmseReduction;
+const rows = [
+  { label: copy.baseline, value: 100, display: '100' },
+  {
+    label: copy.model,
+    value: index,
+    display: index.toLocaleString(locale, { minimumFractionDigits: 2 }),
+  },
+];
+---
+
+<figure class="comparison bg-[#eaf1f7] dark:bg-slate-900">
+  <figcaption>
+    <strong class="block">{copy.heading}</strong>
+    <span>
+      {copy.metric} · {count} {copy.forecasts}
+    </span>
+  </figcaption>
+  <dl>
+    {rows.map(({ label, value, display }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>
+          <span aria-hidden="true" class="bar" style={{ width: `${value}%` }}></span>
+          <span>{display}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p>
+    {locale === 'de' ? (
+      <>
+        Der Gesamtfehler lag <strong>{reduction}&nbsp;%</strong> niedriger. Nur an{' '}
+        <strong>{share}&nbsp;%</strong> der Zeitpunkte war der einzelne Fehler kleiner.
+      </>
+    ) : (
+      <>
+        Overall RMSE was <strong>{reduction}%</strong> lower. The individual error was smaller at
+        only <strong>{share}%</strong> of forecast origins.
+      </>
+    )}
+  </p>
+</figure>
+
+<style>
+  .comparison {
+    padding: clamp(1.2rem, 2.8vw, 2.65rem);
+    font-size: clamp(1rem, 1.64vw, 1.55rem);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+  figcaption strong {
+    margin-bottom: 0.42rem;
+    font-size: clamp(1.48rem, 3.09vw, 2.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  figcaption span {
+    display: block;
+    text-wrap: balance;
+  }
+  dl {
+    display: grid;
+    gap: 0.92em;
+    margin-block: 1.35em 1.55em;
+    font-weight: 700;
+  }
+  dd {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 4.3ch;
+    gap: 0.55em;
+    text-align: right;
+    margin-top: 0.28em;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar {
+    display: block;
+    height: 1.42em;
+    background-color: currentColor;
+  }
+  dl div:last-child .bar {
+    background-color: #ff7300;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  @media (forced-colors: active) {
+    .bar {
+      border-block: 0.6em solid CanvasText;
+    }
+  }
+</style>
