@@ -1,35 +1,44 @@
 ---
 import Base from '~/layouts/Base.astro';
-import ProjectCard from '~/components/ProjectCard.astro';
+import ProjectRow from '~/components/projects/ProjectRow.astro';
 import { getCollection } from 'astro:content';
 import { getDictionary, resolveLocale } from '~/lib/i18n';
 
-const projects = (await getCollection('projects'))
-  .filter((entry) => entry.data.visibility !== 'private')
-  .sort((a, b) => (a.data.priority ?? 999) - (b.data.priority ?? 999));
+/** List public projects by editorial priority in the current language. */
+const projects = (await getCollection('projects', ({ data }) => data.visibility === 'public')).sort(
+  (a, b) => (a.data.priority ?? 999) - (b.data.priority ?? 999),
+);
 const locale = resolveLocale(Astro.currentLocale);
 const dictionary = getDictionary(locale);
+const copy = dictionary.projectsIndex;
+const labels = new Map((await getCollection('tags')).map(({ data }) => [data.id, data.label]));
 ---
 
-<Base
-  title={`${dictionary.projectsIndex.heading} – ${dictionary.site.name}`}
-  description={dictionary.projectsIndex.metaDescription}
->
-  <section class="container py-12 sm:py-16">
-    <h1 class="mb-4 text-3xl font-bold sm:text-4xl">{dictionary.projectsIndex.heading}</h1>
-    <p class="max-w-prose leading-relaxed text-slate-600 dark:text-slate-300">
-      {dictionary.projectsIndex.description}
-    </p>
-    {
-      projects.length ? (
-        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((entry) => (
-            <ProjectCard entry={entry} locale={locale} headingLevel="h2" />
-          ))}
-        </ul>
-      ) : (
-        <p class="mt-10">{dictionary.projectsIndex.allEmpty}</p>
-      )
-    }
+<Base title={`${copy.heading} – ${dictionary.site.name}`} description={copy.metaDescription}>
+  <section class="portfolio-width" aria-labelledby="project-heading">
+    <h1 id="project-heading">
+      {copy.heading}
+      <span class="text-[#ff7300]">.</span>
+    </h1>
+    {projects.length ? (
+      <ul class="divide-y divide-slate-300 dark:divide-slate-700">
+        {projects.map((entry) => (
+          <ProjectRow entry={entry} locale={locale} labels={labels} />
+        ))}
+      </ul>
+    ) : (
+      <p class="mb-12">{copy.allEmpty}</p>
+    )}
   </section>
 </Base>
+
+<style>
+  h1 {
+    margin-top: clamp(2.25rem, 3.4vw, 3.125rem);
+    margin-bottom: clamp(0.75rem, 1.78vw, 1.65rem);
+    font-size: clamp(2.375rem, 4.2vw, 3.875rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+</style>

@@ -8,6 +8,7 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 
 ### Changed
 
+- Extended the local preview to the bilingual project index with shared illustrations, a separate play link and shorter introductions.
 - Local design preview of the bilingual homepage with a shorter introduction, a point landscape and illustrated links to the existing featured projects.
 
 - Updated the build to Astro 7 and Node 24, pinned the npm dependency tree and kept existing bilingual routes.

@@ -2,7 +2,7 @@
 import Base from '~/layouts/Base.astro';
 import Introduction from '~/components/home/Introduction.astro';
 import FeaturedProject from '~/components/home/FeaturedProject.astro';
-import Arrow from '~/components/home/Arrow.astro';
+import Arrow from '~/components/Arrow.astro';
 import { getCollection } from 'astro:content';
 import { getDictionary, resolveLocale, localizePath } from '~/lib/i18n';
 
@@ -16,7 +16,7 @@ const projects = (await getCollection('projects'))
 ---
 
 <Base title={`Tobias Wulff · Python, Software & AI`} description={copy.metaDescription}>
-  <div class="home-width">
+  <div class="portfolio-width">
     <Introduction locale={locale} />
 
     <section id="projects" class="scroll-mt-8 pb-14 sm:pb-20" aria-labelledby="projects-heading">
@@ -47,7 +47,7 @@ const projects = (await getCollection('projects'))
     class="scroll-mt-8 border-t border-slate-200 bg-slate-50/60 py-12 dark:border-slate-800 dark:bg-slate-900/30 sm:py-16"
     aria-labelledby="about-heading"
   >
-    <div class="home-width grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
+    <div class="portfolio-width grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <h2 id="about-heading" class="home-heading mb-5">
           {copy.aboutHeading}

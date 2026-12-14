@@ -53,10 +53,8 @@ export type Dictionary = {
   projectsIndex: {
     heading: string;
     metaDescription: string;
-    description: string;
-    recentHeading: string;
-    recentEmpty: string;
-    allHeading: string;
+    play: string;
+    tagLabels: Record<string, string>;
     allEmpty: string;
   };
   projectDetail: {
@@ -143,12 +141,10 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     projectsIndex: {
       heading: 'Projects',
-      metaDescription: 'All public projects',
-      description:
-        'From data pipelines to local AI and web applications. Here is what I have been building, exploring and learning.',
-      recentHeading: 'Recently Added',
-      recentEmpty: 'No recent projects found.',
-      allHeading: 'All projects',
+      metaDescription:
+        'Explore my work on covariance forecasting, a local voice assistant, neural networks and a playable browser game.',
+      play: 'Play now',
+      tagLabels: { 'deep-learning': 'Deep Learning', 'activation-function': 'Activation Function' },
       allEmpty: 'No projects found.',
     },
     projectDetail: {
@@ -238,12 +234,14 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     projectsIndex: {
       heading: 'Projekte',
-      metaDescription: 'Alle öffentlichen Projekte',
-      description:
-        'Von Datenpipelines über lokale AI bis zu Webanwendungen. Hier zeige ich, was ich baue, untersuche und dabei lerne.',
-      recentHeading: 'Kürzlich hinzugefügt',
-      recentEmpty: 'Keine kürzlich hinzugefügten Projekte gefunden.',
-      allHeading: 'Alle Projekte',
+      metaDescription:
+        'Meine Projekte zu Kovarianzprognosen, lokaler Sprachassistenz und neuronalen Netzen. Tetris kannst du direkt im Browser spielen.',
+      play: 'Jetzt spielen',
+      tagLabels: {
+        'deep-learning': 'Deep Learning',
+        'activation-function': 'Aktivierungsfunktion',
+        game: 'Spiel',
+      },
       allEmpty: 'Keine Projekte gefunden.',
     },
     projectDetail: {

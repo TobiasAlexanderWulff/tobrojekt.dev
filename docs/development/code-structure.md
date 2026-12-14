@@ -24,6 +24,11 @@ This document captures the current stack-specific implementation details that co
 - `LangToggle.astro` keeps the current path when switching locales and stores the preference under `preferred-locale` in `localStorage`.
 - Route helpers `localizePath()` and `stripLocaleFromPath()` ensure URLs stay canonical. Prefer them over manual string concatenation.
 
+## Project index
+
+- The home page and project list share the diagrams in `src/components/projects/`. A project without a plot can use its local `media.social_card`. Text-only entries are supported. `summary` remains the introduction on the home and detail pages. The optional localized `indexSummary` overrides only the short introduction on the project index. Existing entries require no migration.
+- Keep status, priority, tags, visibility and demo URLs in the project collection. The index displays the first four tags. A game with a public demo gets a play link in addition to the local article link. No demo is embedded on the index.
+
 ## Search & Metadata
 
 - Pagefind runs after `npm run build` and writes index assets to `dist/pagefind/`.

@@ -13,9 +13,17 @@ Was baut Tobias, wie denkt er und was davon kann ich öffnen? Der erste Bildschi
 - „Kovarianzprognosen mit PCA“, „Local Voice Agent“, „Sigmoid-Spline-Experiment“. Die Diagramme veranschaulichen die Themen schematisch und zeigen keine gemessenen Forschungsergebnisse. Ein Link je Projekt, alle Illustrationen vor Screenreadern verborgen. Die Projektliste behält Metadaten und vollständige Titel.
 - Bei schmalen Breiten folgen erst Text und Links, dann Grafik, dann Projekte untereinander. Auf Deutsch und Englisch ohne seitlichen Überlauf. Über mich und Fußzeile behalten ihre Inhalte.
 
+## Projektübersicht in der lokalen Vorschau
+
+Die Liste verbindet die drei Illustrationen der Startseite mit dem vorhandenen Tetris-Titelbild. Bei vier Projekten genügen direkte Wege zum Text und zur Demo. Die Reihenfolge folgt weiterhin der Priorität öffentlicher Einträge. Nur ein tatsächlich hinterlegter Demo-Link führt aus dem Portfolio heraus.
+
+- Die Referenz mit 1436 × 1095 px übernimmt die Kopfzeile der Startseite mit „Projekte“, „Über mich“, Farbschema und Sprachwahl. „Projekte“ ist unterstrichen. Als Einstieg genügt „Projekte.“ mit dem orangefarbenen Schlusspunkt. Die Fußzeile verwendet weiterhin den aktuellen Namen und das aktuelle Jahr.
+- Auf Weiß stehen der dunkelblaue Titel mit etwa 60 px und vier offene Zeilen in einem Rahmen von 90 % Breite. Feine Trennlinien, rund 22 px Abstand zur Linie, links etwa 24 % für die unveränderten Diagramme oder das vollständige Titelbild ohne Überlagerung. Daneben jeweils ein Projekttitel mit Rechtspfeil (28 px), ein kurzer Text (18 px) und bis zu vier Begriffe mit Mittelpunkten (16 px). Der Status rechts steht in Textform mit Häkchen oder orangefarbenem Punkt. „Jetzt spielen“ mit Außenpfeil öffnet das Spiel direkt.
+- Die Reihenfolge lautet Bachelorarbeit, Local Voice Agent, Sigmoid-Spline-Experiment, Tetris. Der Link im Titel öffnet den Artikel in der aktuellen Sprache. Die Bildfläche gehört zum gleichen Link. Bei weniger Platz rücken Status und Demo unter den Text, auf dem Smartphone folgt der Text dem Bild. Die dunkle Variante nutzt die Farben der bestehenden Startseite.
+
 ## Kleine nächste Schritte
 
 1. **Startseite ausprobieren.** Ohne Erklärung ein Projekt, die komplette Liste und GitHub finden. Mit 320, 390, 844 und 1440 px, Tastatur, beiden Sprachen und Farbschemata prüfen. Bildgröße und Lesbarkeit beurteilen.
-2. **Projektliste erst nach Feedback.** Den Nutzen der heutigen Metadaten prüfen. Ein spielbares Projekt, eine Studie und ein Experiment sollen eindeutig zu unterscheiden sein. Suche oder Filter erst bei Bedarf.
+2. **Projektliste ausprobieren.** Ohne Umweg zur laufenden Partie gelangen, den Artikel getrennt öffnen und auf Deutsch und Englisch zwischen Studie und Experiment unterscheiden. Suche oder Filter erst bei Bedarf.
 3. **Detailseiten danach.** Tetris und die Bachelorarbeit als unterschiedliche Lesesituationen testen. Bei Tetris zählt der schnelle Spielstart, bei der Arbeit eine nachvollziehbare Fragestellung mit Ergebnissen und Quellen.
 4. **Freigabe getrennt entscheiden.** Erst Wartung, dann Gestaltung beurteilen. Vor einer Veröffentlichung Buildumgebung prüfen, beide Sprachen durchklicken und mobile Darstellung abnehmen. Noch keine Versionsnummer festgelegt.

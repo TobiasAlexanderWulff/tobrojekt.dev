@@ -61,6 +61,7 @@ const projects = defineCollection({
     id: z.string(),
     title: localizedString,
     summary: localizedString,
+    indexSummary: localizedString.optional(),
     description: localizedString.optional(),
     status: z.enum(['planned', 'active', 'completed', 'archived']).default('active').optional(),
     tags: z.array(z.string()).default([]),

@@ -59,6 +59,7 @@ function buildFrontmatter(data, mappedLinks, mediaOut) {
     id: data.id,
     title: data.title,
     summary: data.summary,
+    indexSummary: data.indexSummary,
     status: data.status,
     tags: data.tags || [],
     categories: data.categories || [],

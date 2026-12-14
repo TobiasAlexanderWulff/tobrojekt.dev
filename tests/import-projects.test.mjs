@@ -59,6 +59,15 @@ test('existing articles keep both their text and images without --force', async 
   assert.equal(await readFile(join(f.media, 'preview.png'), 'utf8'), 'preview');
 });
 
+test('an optional bilingual index introduction leaves the main summary intact', async (t) => {
+  const indexSummary = { en: 'Short introduction', de: 'Kurzer Einstieg' };
+  const f = await fixture(t, 'public', { indexSummary });
+  await f.run();
+  const data = parse((await readFile(f.article, 'utf8')).split('---')[1]);
+  assert.deepEqual(data.indexSummary, indexSummary);
+  assert.deepEqual(data.summary, { en: 'Example', de: 'Beispiel' });
+});
+
 test('public galleries retain both languages and the social card', async (t) => {
   const f = await fixture(t);
   await f.run();

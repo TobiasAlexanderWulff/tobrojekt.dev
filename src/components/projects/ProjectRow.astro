@@ -1,0 +1,216 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getDictionary, localizePath, resolveLocalizedValue, type Locale } from '~/lib/i18n';
+import Arrow from '~/components/Arrow.astro';
+import ProjectPlot from './ProjectPlot.astro';
+import { artwork } from './artwork';
+
+/** Present a project and keep its external demo independent of the local article. */
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  locale: Locale;
+  labels: ReadonlyMap<string, string>;
+}
+const { entry, locale, labels } = Astro.props;
+const { data } = entry;
+const { projectsIndex, projectDetail } = getDictionary(locale);
+const title = resolveLocalizedValue(data.title, locale);
+const intro =
+  typeof data.indexSummary === 'string'
+    ? data.indexSummary
+    : (data.indexSummary?.[locale] ?? resolveLocalizedValue(data.summary, locale));
+const diagram = artwork[entry.id]?.plot;
+const cover = data.media?.social_card;
+const demo = data.links.find((link) => link.rel === 'demo' && /^https?:\/\//i.test(link.url));
+const action = data.categories?.includes('game') ? projectsIndex.play : projectDetail.openDemo;
+
+/** Prefer translated labels and the tag collection to technical slugs. */
+function tagLabel(tag: string) {
+  return projectsIndex.tagLabels[tag] ?? labels.get(tag) ?? tag;
+}
+---
+
+<li class:list={['project-row', { illustrated: diagram || cover }]}>
+  {(diagram || cover) && (
+    <div class="visual">
+      {diagram ? (
+        <ProjectPlot plot={diagram} />
+      ) : (
+        cover && (
+          <img
+            src={cover.src}
+            width={cover.width}
+            height={cover.height}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        )
+      )}
+    </div>
+  )}
+  <div class="copy">
+    <h2>
+      <a
+        href={localizePath(`/projects/${entry.id}`, locale)}
+        class="flex w-fit items-center gap-2 hover:underline hover:underline-offset-4"
+      >
+        {title} <Arrow />
+      </a>
+    </h2>
+    <p class="mt-2 text-slate-800 dark:text-slate-200">{intro}</p>
+    {data.tags.length > 0 && (
+      <ul class="tags mt-2 text-slate-600 dark:text-slate-400">
+        {data.tags.slice(0, 4).map((tag) => (
+          <li>
+            <span aria-hidden="true">·</span>
+            {tagLabel(tag)}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+  {(data.status || demo) && (
+    <div class="actions">
+      {data.status && (
+        <span class="status flex items-center gap-2.5 font-semibold text-slate-600 dark:text-slate-300">
+          {projectDetail.statusLabels[data.status]}
+          {data.status === 'active' && (
+            <span class="h-2.5 w-2.5 rounded-full bg-[#ff7300]" aria-hidden="true"></span>
+          )}
+          {data.status === 'completed' && (
+            <svg
+              aria-hidden="true"
+              width="1em"
+              height="1em"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 20 20"
+            >
+              <path d="m3 10 5 5 9-10" />
+            </svg>
+          )}
+        </span>
+      )}
+      {demo && (
+        <a
+          href={demo.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${action} – ${title}`}
+          class="inline-flex min-h-11 items-center gap-2 rounded-md bg-slate-900 px-4 py-2 font-semibold text-white transition-colors hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+        >
+          {action} <Arrow direction="external" />
+        </a>
+      )}
+    </div>
+  )}
+</li>
+
+<style>
+  .project-row {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.75rem;
+    font-size: clamp(1rem, 1.28vw, 1.16rem);
+    line-height: 1.53;
+    letter-spacing: -0.012em;
+  }
+  .copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  h2 {
+    font-size: clamp(1.32rem, 1.95vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.017em;
+  }
+  .tags,
+  .actions {
+    font-size: clamp(0.9rem, 1.18vw, 1.075rem);
+  }
+  /* Clip the separator before the first label on every wrapped line. */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.1em;
+    overflow: hidden;
+  }
+  .tags li {
+    position: relative;
+  }
+  .tags span {
+    position: absolute;
+    left: -0.7em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .actions a:focus-visible {
+    outline-color: #475569;
+  }
+  :global(.dark) .actions a:focus-visible {
+    outline-color: #cbd5e1;
+  }
+  .visual {
+    grid-area: visual;
+    align-self: start;
+  }
+  /* The image and title share a single keyboard stop. Leave the text selectable. */
+  .illustrated h2 a::after {
+    content: '';
+    grid-area: visual;
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+  .illustrated {
+    grid-template-areas: 'visual' 'copy' 'actions';
+  }
+  .illustrated .copy {
+    grid-area: copy;
+  }
+  .illustrated .actions {
+    grid-area: actions;
+  }
+  @media (min-width: 720px) {
+    .illustrated {
+      grid-template-areas: 'visual copy' 'visual actions';
+      grid-template-columns: 29% minmax(0, 1fr);
+      column-gap: 4%;
+    }
+    .project-row {
+      padding-block: clamp(1.15rem, 1.39vw, 1.35rem);
+    }
+  }
+  @media (min-width: 1060px) {
+    .project-row {
+      grid-template-columns: minmax(0, 1fr) max-content;
+      column-gap: 3%;
+    }
+    .illustrated {
+      grid-template-areas: 'visual copy actions';
+      grid-template-columns: 24.5% minmax(0, 1fr) 12.5%;
+      column-gap: 3%;
+    }
+    .actions {
+      flex-flow: column nowrap;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 1.8rem;
+      padding-top: 0.2rem;
+      white-space: nowrap;
+    }
+  }
+</style>

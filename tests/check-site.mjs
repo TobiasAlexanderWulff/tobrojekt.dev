@@ -1,4 +1,5 @@
 import { parse } from 'parse5';
+import { checkProjectIndex } from './check-projects.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -46,6 +47,9 @@ for (const file of files) {
   if (file === 'index.html' || file === 'de/index.html') {
     const prefix = file.startsWith('de/') ? '/de' : '';
     featuredByLocale.set(prefix, checkHomepage(doc, prefix));
+  }
+  if (file === 'projects/index.html' || file === 'de/projects/index.html') {
+    await checkProjectIndex(doc, file.startsWith('de/') ? '/de' : '', elements);
   }
   const ids = new Set();
   const counts = new Map();

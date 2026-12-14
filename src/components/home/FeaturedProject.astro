@@ -1,19 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { localizePath, resolveLocalizedValue, type Locale } from '~/lib/i18n';
-import ProjectPlot from './ProjectPlot.astro';
-import Arrow from './Arrow.astro';
-import type { Plot } from './plots';
-
-/** Keep editorial illustrations and compact titles local to the homepage preview. */
-const artwork: Record<string, { plot: Plot; shortTitle?: Record<Locale, string> }> = {
-  'pca-covariance-forecasting': {
-    plot: 'correlation',
-    shortTitle: { de: 'Kovarianzprognosen mit PCA', en: 'PCA covariance forecasting' },
-  },
-  'local-voice-agent': { plot: 'voice' },
-  'spline-vgp-projekt': { plot: 'sigmoid' },
-};
+import ProjectPlot from '~/components/projects/ProjectPlot.astro';
+import Arrow from '~/components/Arrow.astro';
+import { artwork } from '~/components/projects/artwork';
 
 /** Render a single keyboard stop, falling back to the full title for new entries. */
 const { entry, locale } = Astro.props as { entry: CollectionEntry<'projects'>; locale: Locale };
@@ -22,7 +12,7 @@ const title = art?.shortTitle?.[locale] ?? resolveLocalizedValue(entry.data.titl
 ---
 
 <li class="relative min-w-0">
-  {art && <ProjectPlot plot={art.plot} />}
+  {art && <ProjectPlot plot={art.plot} class="mb-5 md:mb-6" />}
   <h3>
     <a
       class="flex w-fit items-center gap-1.5 after:absolute after:inset-0 after:cursor-pointer hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4"

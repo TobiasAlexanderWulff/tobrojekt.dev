@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import landscape from '~/assets/point-landscape.png';
 import { getDictionary, type Locale } from '~/lib/i18n';
 import { siteConfig } from '~/lib/site-config';
-import Arrow from './Arrow.astro';
+import Arrow from '~/components/Arrow.astro';
 
 /** Introduce Tobias and link to his selected projects and public profile. */
 const { locale } = Astro.props as { locale: Locale };

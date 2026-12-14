@@ -29,6 +29,7 @@ Dieses Template instruiert einen Coding‑Agenten in einem Fremd‑Repository, a
 - `slug`: Aus `title`; lowercase, ASCII, hyphenated; stabil und kollisionsfrei.
 - `title`: README‑H1 bevorzugen; sonst Repo‑Name in Title‑Case.
 - `summary`: 1–2 prägnante Sätze (Outcome/Impact, klarer Nutzen).
+- Optional kann `indexSummary` mit `en` und `de` den Einstieg auf der Projektübersicht kürzen. Ohne diese Angabe erscheint dort `summary`.
 - `description`: Kurzfassung in Markdown (ca. 120–300 Wörter, sachlich, keine PII).
 - `status`: `planned` | `active` | `completed` | `archived` (herleiten und begründen).
 - `tags`/`categories`: Aus Tech/Domain/Use‑Cases; 5–10 Tags, kurz und konsistent.

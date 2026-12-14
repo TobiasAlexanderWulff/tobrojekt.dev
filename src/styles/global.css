@@ -176,37 +176,43 @@
   margin-top: 0.5rem;
 }
 
-/* A wider frame for illustrations on the homepage only. */
-.home-width {
+/* Shared frame for the illustrated home and project index. */
+.portfolio-width {
   width: min(90%, 82.5rem);
   margin-inline: auto;
 }
-.home-nav > div:first-child > a {
+.portfolio-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: #ff7300;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .55em;
+}
+.portfolio-nav > div:first-child > a {
   margin-left: -.95rem;
   font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: -.03em;
 }
-.home-width :where(a:not(h3 a)):focus-visible {
+.portfolio-width :where(a:not(h3 a)):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 @media (min-width: 1024px) {
-  .home-nav {
+  .portfolio-nav {
     min-height: 5.2rem;
     column-gap: 2.35rem;
     font-size: 1.18rem;
   }
-  .home-nav > div:first-child > a {
+  .portfolio-nav > div:first-child > a {
     font-size: 1.25rem;
   }
-  .home-nav [data-nav-menu] > div:first-child {
+  .portfolio-nav [data-nav-menu] > div:first-child {
     gap: 1.9rem;
   }
-  .home-nav [data-storage-key][role='group'] {
+  .portfolio-nav [data-storage-key][role='group'] {
     gap: .85rem;
   }
-  .home-nav [data-lang-link] {
+  .portfolio-nav [data-lang-link] {
     padding: .45rem .85rem;
     font-size: 1rem;
     border-radius: .375rem;
