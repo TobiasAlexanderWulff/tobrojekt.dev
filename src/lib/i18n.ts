@@ -127,7 +127,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       aboutStudy:
         'One thing I loved about studying Computer Visualistics and Design was switching between programming and design.',
       aboutGame:
-        'In {project}, I can write a test to check the score at the end of a game. To find out whether a combo sounds right with the music, I have to play and listen for myself.',
+        'In my version of {project}, I spent a lot of time fine-tuning the sound of a combo. I wanted it to feel like the music was playing along.',
       aboutLab:
         'I run my own services on Linux with Docker in my homelab. I also look after monitoring and backups.',
       toolsHeading: 'What I work with',
@@ -227,7 +227,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       aboutStudy:
         'Schon im Studium „Computervisualistik und Design“ mochte ich den Wechsel zwischen Programmieren und Gestalten.',
       aboutGame:
-        'Bei {project} kann ich mit einem Test prüfen, ob am Ende einer Partie die Punktzahl stimmt. Ob eine Combo zur Musik passt, finde ich nur heraus, wenn ich selbst spiele und hinhöre.',
+        'Bei meiner Version von {project} habe ich lange am Klang einer Combo getüftelt. Ich wollte, dass es sich anfühlt, als würde die Musik mitspielen.',
       aboutLab:
         'In meinem Homelab betreibe ich eigene Dienste mit Linux und Docker. Dort kümmere ich mich auch um Monitoring und Backups.',
       toolsHeading: 'Womit ich arbeite',

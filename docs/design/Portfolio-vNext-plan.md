@@ -15,9 +15,9 @@ Was baut Tobias, wie denkt er und was davon kann ich öffnen? Der erste Bildschi
 
 ## Über mich in der lokalen Vorschau
 
-Der Abschnitt unter `#about` erzählt auf Deutsch und Englisch vom Studium, vom Zusammenspiel aus Tests und Hinhören bei Tetris und vom eigenen Homelab. Der Link im Fließtext führt in der gewählten Sprache direkt zur Combo im Tetris-Artikel. Er erscheint zusammen mit dem Beispiel nur bei einem öffentlichen Eintrag. Der Sprachwechsel behält die beiden gemeinsamen Sprungziele der Startseite bei.
+Der Abschnitt unter `#about` erzählt auf Deutsch und Englisch vom Studium, vom Klang einer Combo bei Tetris und vom eigenen Homelab. Der Link im Fließtext führt in der gewählten Sprache direkt zur Combo im Tetris-Artikel. Er erscheint zusammen mit dem Beispiel nur bei einem öffentlichen Eintrag. Der Sprachwechsel behält die beiden gemeinsamen Sprungziele der Startseite bei.
 
-Die Illustration zeigt einen stilisierten Arbeitsplatz. Auf dem Bildschirm kehrt die Punktlandschaft der Startseite wieder, auf dem Server schläft die Katze aus dem Dachkonzert. Für das helle und das dunkle Farbschema gibt es je eine eigene Fassung. Auf schmalen Geräten steht das Bild zwischen Studium und Praxisbeispiel. Die drei Werkzeuggruppen folgen unter einer feinen Trennlinie. Die Icons dienen der Orientierung, die Bezeichnungen stehen im Text.
+Die Illustration zeigt einen stilisierten Arbeitsplatz. Der Monitor neben dem Server zeigt die Punktlandschaft der Startseite. Für das helle und das dunkle Farbschema gibt es je eine eigene Fassung. Auf schmalen Geräten steht das Bild zwischen Studium und Praxisbeispiel. Die drei Werkzeuggruppen folgen unter einer feinen Trennlinie. Die Icons dienen der Orientierung, die Bezeichnungen stehen im Text.
 
 ## Projektübersicht in der lokalen Vorschau
 
