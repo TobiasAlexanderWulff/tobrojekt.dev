@@ -40,7 +40,11 @@ const groups = [
 ];
 ---
 
-<Base title={pageTitle} description={posts.length ? copy.metaDescription : copy.allEmpty}>
+<Base
+  title={pageTitle}
+  description={posts.length ? copy.metaDescription : copy.allEmpty}
+  noindex={!posts.length}
+>
   <section class="portfolio-width pb-12">
     <h1 class="portfolio-title">
       {copy.heading}

@@ -1,19 +1,21 @@
 # Retired public routes: keep existing bookmarks useful in the same language.
-/projects/tobrojekt-dev /projects 301
-/projects/tobrojekt-dev/ /projects 301
-/de/projects/tobrojekt-dev /de/projects 301
-/de/projects/tobrojekt-dev/ /de/projects 301
-/search /projects 301
-/search/ /projects 301
-/de/search /de/projects 301
-/de/search/ /de/projects 301
-/tags /projects 301
-/de/tags /de/projects 301
-/tags/* /projects 301
-/de/tags/* /de/projects 301
+/projects/tobrojekt-dev /projects/ 301
+/projects/tobrojekt-dev/ /projects/ 301
+/de/projects/tobrojekt-dev /de/projects/ 301
+/de/projects/tobrojekt-dev/ /de/projects/ 301
+/search /projects/ 301
+/search/ /projects/ 301
+/de/search /de/projects/ 301
+/de/search/ /de/projects/ 301
+/tags /projects/ 301
+/de/tags /de/projects/ 301
 
-# Blog is paused, so use temporary redirects rather than publish empty pages.
+# Temporary while the blog is paused.
 /blogs / 302
 /de/blogs /de/ 302
+
+# Keep wildcard matches after the exact routes.
+/tags/* /projects/ 301
+/de/tags/* /de/projects/ 301
 /blogs/* / 302
 /de/blogs/* /de/ 302

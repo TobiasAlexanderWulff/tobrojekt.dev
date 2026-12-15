@@ -25,6 +25,11 @@ export type Dictionary = {
     toggleAria: string;
     themeToggle: string;
   };
+  notFound: {
+    title: string;
+    description: string;
+    home: string;
+  };
   nav: {
     primary: string;
     skipToContent: string;
@@ -103,6 +108,11 @@ const dictionaries: Record<Locale, Dictionary> = {
       },
       toggleAria: 'Change language',
       themeToggle: 'Dark mode',
+    },
+    notFound: {
+      title: 'Page not found',
+      description: 'The link may be out of date or the address may be incorrect.',
+      home: 'Back to home',
     },
     nav: {
       primary: 'Main navigation',
@@ -205,6 +215,11 @@ const dictionaries: Record<Locale, Dictionary> = {
       },
       toggleAria: 'Sprache ändern',
       themeToggle: 'Dunkelmodus',
+    },
+    notFound: {
+      title: 'Seite nicht gefunden',
+      description: 'Vielleicht ist der Link veraltet oder die Adresse stimmt nicht.',
+      home: 'Zur Startseite',
     },
     nav: {
       primary: 'Hauptnavigation',
@@ -389,4 +404,10 @@ export function localizePath(pathname: string, locale: Locale): string {
     return `/${locale}`;
   }
   return `/${locale}${normalized}`;
+}
+
+/** Return the public directory URL that Pages serves directly for a localized HTML page. */
+export function pagePath(pathname: string, locale: Locale): string {
+  const path = localizePath(pathname, locale);
+  return path.endsWith('/') ? path : path + '/';
 }

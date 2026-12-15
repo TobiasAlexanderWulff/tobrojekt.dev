@@ -3,13 +3,14 @@ import '~/styles/global.css';
 import SiteHeader from '~/components/site/SiteHeader.astro';
 import SiteFooter from '~/components/site/SiteFooter.astro';
 import type { Locale, LocalizedValue } from '~/lib/i18n';
-import { getDictionary, resolveLocale, resolveLocalizedValue } from '~/lib/i18n';
+import { getDictionary, pagePath, resolveLocale, resolveLocalizedValue } from '~/lib/i18n';
 import { siteConfig } from '~/lib/site-config';
 import { THEME_STORAGE_KEY } from '~/lib/theme';
 
 type BaseProps = {
   title?: LocalizedValue<string>;
   description?: LocalizedValue<string>;
+  noindex?: boolean;
 };
 
 // Shared page shell: sets up navigation, metadata, and localized scaffolding.
@@ -31,6 +32,11 @@ const resolvedDescription =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{resolvedTitle}</title>
     <meta name="description" content={resolvedDescription} />
+    {props.noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={new URL(pagePath(Astro.url.pathname, locale), Astro.site)} />
+    )}
     <link rel="icon" href="/favicon.ico" />
     <script is:inline>
       (function () {
@@ -58,8 +64,13 @@ const resolvedDescription =
       })();
     </script>
   </head>
-  <body class="flex min-h-screen flex-col bg-white text-slate-900 motion-safe:transition-colors motion-safe:duration-200 dark:bg-slate-950 dark:text-slate-100">
-    <a class="skip-link" href="#main-content">{dictionary.nav.skipToContent}</a>
+  <body
+    data-pagefind-ignore={props.noindex ? 'all' : undefined}
+    class="flex min-h-screen flex-col bg-white text-slate-900 motion-safe:transition-colors motion-safe:duration-200 dark:bg-slate-950 dark:text-slate-100"
+  >
+    <a class="skip-link" href="#main-content">
+      {dictionary.nav.skipToContent}
+    </a>
     <SiteHeader locale={locale} />
     <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />

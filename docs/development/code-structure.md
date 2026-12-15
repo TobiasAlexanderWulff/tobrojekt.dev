@@ -54,7 +54,9 @@ This document captures the current stack-specific implementation details that co
 
 ## Search & Metadata
 
-- Pagefind runs after `npm run build` and writes index assets to `dist/pagefind/`.
+- `Base.astro` emits the canonical directory URL for each indexed page. `pagePath` in `i18n.ts` keeps this address in sync with `sitemap.xml.ts`. The sitemap lists both languages separately and supplies the same [alternate links](https://developers.google.com/search/docs/specialty/international/localized-versions) on each side.
+- The shared 404 template and empty blog index use `noindex` and exclude their body from [Pagefind](https://pagefind.app/docs/indexing/). The language switch on an error page leads to the chosen homepage.
+- The `postbuild` script prepares the localized 404 files, then writes Pagefind assets to `dist/pagefind/`. See the [release guide](release.md) for Pages behavior and local checks.
 - A dedicated search route is not wired yet; Pagefind indexing is in place for future integration.
 - `src/pages/sitemap.xml.ts` builds a localized sitemap at build time, merging project timestamps with optional GitHub commit dates.
 - `src/pages/robots.txt.ts` references the sitemap and allows all crawlers by default.
@@ -64,7 +66,7 @@ This document captures the current stack-specific implementation details that co
 
 - `scripts/import-portfolio-export.mjs` imports project exports into content collections, rewrites media paths, and keeps YAML tidy. See the header comment for usage examples (`--slug`, `--force`).
 - `scripts/portfolio-media.mjs` handles images only for explicit public imports. `npm run validate:content` runs before every build and flags remaining public project folders and articles for private exports.
-- `npm run check` includes the tests in `tests/*.test.mjs` and validates bilingual generated pages, local links, anchors, sitemap entries and Pagefind output via `tests/check-site.mjs`.
+- `npm run check` includes the tests in `tests/*.test.mjs` and validates bilingual generated pages, local links, anchors, sitemap entries and Pagefind output via `tests/check-site.mjs`. The delivery checks in `tests/check-delivery.mjs` compare the actual HTML with canonical URLs, language pairs, redirects and search counts.
 - Keep new scripts colocated under `scripts/` with a short usage block at the top.
 
 ## Conventions

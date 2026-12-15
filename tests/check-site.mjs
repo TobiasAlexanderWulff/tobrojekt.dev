@@ -2,6 +2,7 @@ import { parse } from 'parse5';
 import { checkProjectIndex } from './check-projects.mjs';
 import { checkNavigation } from './check-navigation.mjs';
 import { checkStory } from './check-stories.mjs';
+import { checkDelivery, checkMetadata } from './check-delivery.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -106,12 +107,14 @@ function checkBlogIndex(doc, file) {
       file,
     );
   }
+  return empty;
 }
 
 const featuredByLocale = new Map();
+const indexed = new Set();
 for (const file of files) {
-  if (!file.endsWith('index.html')) continue;
-  const url = new URL('/' + file.slice(0, -10), site);
+  if (!file.endsWith('.html')) continue;
+  const url = new URL('/' + file.replace(/index\.html$/, ''), site);
   const doc = parse(await readFile(join('dist', file), 'utf8'), {
     /** Reject duplicates before the HTML parser silently discards them. */
     onParseError(issue) {
@@ -129,7 +132,9 @@ for (const file of files) {
   if (file === 'projects/index.html' || file === 'de/projects/index.html') {
     await checkProjectIndex(doc, file.startsWith('de/') ? '/de' : '', elements);
   }
-  if (file === 'blogs/index.html' || file === 'de/blogs/index.html') checkBlogIndex(doc, file);
+  const emptyBlog =
+    (file === 'blogs/index.html' || file === 'de/blogs/index.html') && checkBlogIndex(doc, file);
+  if (checkMetadata(doc, url, elements, attr, emptyBlog)) indexed.add(url.href);
   checkNavigation(doc, url.pathname, elements, attr);
   checkStory(doc, url.pathname, elements);
   const ids = new Set();
@@ -177,11 +182,7 @@ for (const file of pages.keys()) {
   const alternate = file.startsWith('de/') ? file.slice(3) : 'de/' + file;
   assert(pages.has(alternate), file + ' missing translation ' + alternate);
 }
-const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-for (const [, loc, href] of sitemap.matchAll(/<loc>(.*?)<\/loc>|href="([^"]+)"/g)) {
-  const link = loc ?? href;
-  assert(pages.has(localFile(new URL(link))), 'missing sitemap page ' + link);
-}
+await checkDelivery(site, pages, indexed);
 assert.deepEqual(featuredByLocale.get(''), featuredByLocale.get('/de'));
 assert(pages.has('index.html') && pages.has('de/index.html'));
 assert(

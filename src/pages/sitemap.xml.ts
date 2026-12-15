@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getLatestCommitDate } from '~/lib/github';
-import { defaultLocale, localizePath, locales } from '~/lib/i18n';
+import { defaultLocale, locales, pagePath } from '~/lib/i18n';
 
 type GitHubExternal = {
   github?: {
@@ -27,7 +27,7 @@ function toIsoOrUndefined(value: string | undefined): string | undefined {
  */
 export async function GET({ site }: { site: URL }) {
   const projects = await getCollection('projects', ({ data }) => data.visibility === 'public');
-  const blogs: CollectionEntry<'blogs'>[] = await getCollection('blogs');
+  const blogs = await getCollection('blogs', ({ data }) => data.visibility === 'public');
 
   // Pre-fetch external updated dates for projects with GitHub metadata
   const externalUpdated = new Map<string, string>();
@@ -51,7 +51,7 @@ export async function GET({ site }: { site: URL }) {
   const entries: SitemapEntry[] = [];
 
   const staticPaths = ['/', '/projects'];
-  if (blogs.some((blog) => blog.data.visibility !== 'private')) {
+  if (blogs.length) {
     staticPaths.push('/blogs');
   }
   for (const path of staticPaths) {
@@ -67,7 +67,6 @@ export async function GET({ site }: { site: URL }) {
   }
 
   for (const b of blogs) {
-    if (b.data.visibility === 'private') continue;
     const lastmod = b.data.dates?.updated ?? b.data.dates?.created;
     entries.push({
       path: `/blogs/${b.id}`,
@@ -79,11 +78,9 @@ export async function GET({ site }: { site: URL }) {
     .map((entry) => {
       const localized = locales.map((locale) => ({
         locale,
-        href: new URL(localizePath(entry.path, locale), site).href,
+        href: new URL(pagePath(entry.path, locale), site).href,
       }));
-      const defaultHref =
-        localized.find((item) => item.locale === defaultLocale)?.href ??
-        new URL(entry.path, site).href;
+      const defaultHref = new URL(pagePath(entry.path, defaultLocale), site).href;
       const lastmodTag = entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : '';
       const alternateLinks =
         localized
@@ -92,7 +89,9 @@ export async function GET({ site }: { site: URL }) {
               `<xhtml:link rel="alternate" hreflang="${item.locale}" href="${item.href}" />`,
           )
           .join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${defaultHref}" />`;
-      return `<url><loc>${defaultHref}</loc>${lastmodTag}${alternateLinks}</url>`;
+      return localized
+        .map(({ href }) => `<url><loc>${href}</loc>${lastmodTag}${alternateLinks}</url>`)
+        .join('');
     })
     .join('');
 

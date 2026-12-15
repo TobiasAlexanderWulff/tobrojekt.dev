@@ -1,0 +1,82 @@
+---
+import Base from '~/layouts/Base.astro';
+import Arrow from '~/components/Arrow.astro';
+import { getDictionary, pagePath, resolveLocale } from '~/lib/i18n';
+
+/** Offer a localized route back to the portfolio from any missing address. */
+const locale = resolveLocale(Astro.currentLocale);
+const { notFound, site, homepage } = getDictionary(locale);
+---
+
+<Base title={`404 · ${notFound.title} – ${site.name}`} description={notFound.description} noindex>
+  <section class="portfolio-width missing">
+    <div>
+      <h1 class="portfolio-title">
+        <span class="sr-only">404 · </span>
+        {notFound.title}
+        <span class="text-[#ff7300]">.</span>
+      </h1>
+      <p class="text-lg text-slate-700 dark:text-slate-300">{notFound.description}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 font-semibold">
+        <a
+          class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+          href={pagePath('/projects', locale)}
+        >
+          {homepage.allProjectsCta} <Arrow />
+        </a>
+        <a
+          class="inline-flex min-h-11 items-center underline decoration-slate-400 underline-offset-[6px]"
+          href={pagePath('/', locale)}
+        >
+          {notFound.home}
+        </a>
+      </div>
+    </div>
+    <span class="code" aria-hidden="true">
+      404
+    </span>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 11svh, 8rem);
+  }
+  h1 {
+    margin-top: 0;
+    text-wrap: balance;
+  }
+  .code {
+    grid-row: 1;
+    justify-self: center;
+    font-size: min(41vw, 14rem);
+    font-weight: 900;
+    line-height: 1;
+  }
+  @media (forced-colors: none) {
+    .code {
+      --ink: #17345b;
+      background: linear-gradient(155deg, var(--ink) 49%, #ff7300 49%);
+      background-clip: text;
+      color: transparent;
+      mask-image: radial-gradient(circle, black 44%, transparent 49%);
+      mask-size: 0.033em 0.033em;
+    }
+    :global(.dark) .code {
+      --ink: #a4cafa;
+    }
+  }
+  @media (min-width: 48rem) {
+    .missing {
+      grid-template-columns: 1fr 1fr;
+      min-height: 65svh;
+    }
+    .code {
+      grid-column: 2;
+      font-size: min(21vw, 19rem);
+    }
+  }
+</style>

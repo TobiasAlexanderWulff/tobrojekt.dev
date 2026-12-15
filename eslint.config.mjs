@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', '.astro/**', 'node_modules/**', 'public/pagefind/**'],
+    ignores: ['dist/**', '.astro/**', '.wrangler/**', 'node_modules/**', 'public/pagefind/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

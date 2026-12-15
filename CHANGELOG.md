@@ -1,23 +1,37 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-The format is inspired by Keep a Changelog. Semantic Versioning will be adopted once releases begin.
+The website follows Semantic Versioning. The version of a featured project is independent of the portfolio version.
 
 ## [Unreleased]
 
+## [1.0.0-rc.1] - 2026-12-15
+
+First local release candidate for the portfolio. The production baseline is `3aaf034`.
+
+### Added
+
+- A bilingual homepage with an orange and blue landscape, three illustrated projects, a personal introduction and grouped tools.
+- Four project introductions with a playable Tetris demo, a forecast comparison, an interactive example of voice interruptions and a comparison across three image datasets.
+- Localized error pages with direct links back to the project list and homepage.
+- Checks for public imports, generated links, bilingual metadata, redirects and search coverage.
+
 ### Changed
 
-- Improved keyboard navigation, focus visibility and reduced motion in the local preview. Project images now use responsive WebP previews with the original PNGs available at full size. The empty blog index links back to the projects.
-- Updated the local navigation and footer in both languages. The mobile menu supports keyboard dismissal and keeps links available without JavaScript. Smaller logo assets, active section markers, a dotted landscape and a back-to-top link now appear across the site.
-- Refreshed the bilingual About section in the local preview with a personal note on the music in Tetris, day and night illustrations of a desk with a home server and grouped tools. The language switch preserves homepage anchors, and the mobile menu closes on a jump to About.
-- Extended the local portfolio preview to Local Voice Agent and the sigmoid spline experiment in English and German. The articles now illustrate interruptions and compare three datasets with keyboard-accessible controls. All five experiment plots link to their full size. The German captions now follow the heatmaps' colour scale.
-- Added local German and English previews of the Tetris and thesis articles. Tetris opens with the live game, while the thesis compares normalized forecast errors and links to the interpretation.
-- Extended the local preview to the bilingual project index with shared illustrations, a separate play link and shorter introductions.
-- Local design preview of the bilingual homepage with a shorter introduction, a point landscape and illustrated links to the existing featured projects.
+- Unified navigation, footer and project list across both languages and colour schemes. The mobile menu supports keyboard dismissal and keeps links available without JavaScript.
+- Added responsive WebP previews while keeping the original PNGs available. The gallery respects reduced motion.
+- Moved the static build to Astro 7 and Node 24 with a committed npm lockfile. Only explicitly public exports are imported. Existing articles retain their images unless replacement is requested.
 
-- Updated the build to Astro 7 and Node 24, pinned the npm dependency tree and kept existing bilingual routes.
-- Limited project imports to explicit public exports. Existing articles keep their media without `--force`. Builds now flag stale private project files and `npm run check` verifies generated pages.
+### Fixed
+
+- The game menu no longer takes the reader's keyboard focus when loading. A skip link and visible focus indicators support keyboard navigation.
+- Missing URLs now have real error pages in both languages. Retired links point directly to the localized project index. The paused blog and error pages stay out of search.
+- The sitemap now lists each public language version with its canonical URL and reciprocal language links.
+
+## Before versioned releases
+
+The following notes cover work already present in the production baseline.
+
+### Content
 
 - Rewrote the Tetris article in English and German for v2.0.0, with new screenshots, localised gallery descriptions and a link to the release. The embedded game uses a taller viewport on phones in portrait mode.
 

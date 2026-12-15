@@ -1,6 +1,6 @@
 {
   "name": "tobrojekt.dev",
-  "version": "0.1.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "postbuild": "pagefind --site dist",
+    "postbuild": "node scripts/prepare-pages.mjs && pagefind --site dist",
     "validate:content": "node tests/validate-content.mjs",
     "import:projects": "node scripts/import-portfolio-export.mjs",
     "typecheck": "astro check",

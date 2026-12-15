@@ -18,6 +18,7 @@ export function checkNavigation(doc, path, elements, attr) {
   const de = path.startsWith('/de/');
   const prefix = de ? '/de' : '';
   const route = path.slice(prefix.length);
+  const languageTarget = route === '/404.html' ? '/' : route;
   const toggle = nodes.find((node) => attr(node, 'data-nav-toggle') !== undefined);
   const menu = nodes.find((node) => attr(node, 'data-nav-menu') !== undefined);
   const theme = nodes.find((node) => attr(node, 'data-theme-toggle') !== undefined);
@@ -35,7 +36,7 @@ export function checkNavigation(doc, path, elements, attr) {
     const lang = attr(link, 'hreflang');
     assert.equal(
       attr(link, 'href').replace(/\/$/, ''),
-      ((lang === 'de' ? '/de' : '') + route).replace(/\/$/, ''),
+      ((lang === 'de' ? '/de' : '') + languageTarget).replace(/\/$/, ''),
       path,
     );
     assert.equal(

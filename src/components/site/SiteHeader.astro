@@ -74,7 +74,7 @@ function current(href: string) {
       </div>
       <div class="language">
         <span aria-hidden="true">{site.languageLabel}</span>
-        <LangToggle locale={locale} pathname={pathname} />
+        <LangToggle locale={locale} pathname={route === '/404' ? '/' : pathname} />
       </div>
     </div>
   </nav>
