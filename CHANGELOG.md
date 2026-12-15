@@ -4,9 +4,9 @@ The website follows Semantic Versioning. The version of a featured project is in
 
 ## [Unreleased]
 
-## [1.0.0-rc.1] - 2026-12-15
+## [1.0.0] - 2026-12-15
 
-First local release candidate for the portfolio. The production baseline is `3aaf034`.
+First stable portfolio release. The site uses the same content, layout and routing as the approved `1.0.0-rc.1` preview (`34e1f8a`). The previous production commit was `3aaf034`.
 
 ### Added
 

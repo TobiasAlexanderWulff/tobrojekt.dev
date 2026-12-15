@@ -89,6 +89,6 @@ See `CHANGELOG.md` for notable changes.
 
 ## Release and deployment
 
-The first local candidate for `v1.0.0` is `1.0.0-rc.1`. See the [release guide](docs/development/release.md) for the local walkthrough, Cloudflare settings, publication steps and rollback. See the [design review](docs/design/Portfolio-vNext-Abnahme.md) for the visual and accessibility checks.
+The first stable portfolio release is [v1.0.0](CHANGELOG.md). See the [release guide](docs/development/release.md) for the local walkthrough, Cloudflare settings, publication steps and rollback. See the [design review](docs/design/Portfolio-vNext-Abnahme.md) for the visual and accessibility checks.
 
-The Cloudflare Pages build uses `npm run build` from the repository root with `dist` as the output directory. Keep npm lifecycle scripts enabled. The `postbuild` step prepares localized error pages and the search index. Pages deploys `main` automatically. Automatic preview builds are disabled. Recheck the Node version in the first Pages build log for the candidate. Astro preview does not apply the [Pages routing rules](public/_redirects).
+The Cloudflare Pages build uses `npm run build` from the repository root with `dist` as the output directory. Keep npm lifecycle scripts enabled. The `postbuild` step prepares localized error pages and the search index. Pages deploys `main` automatically. Automatic preview builds are disabled. Use `.node-version` and check the Pages build log when updating Node. Astro preview does not apply the [Pages routing rules](public/_redirects).

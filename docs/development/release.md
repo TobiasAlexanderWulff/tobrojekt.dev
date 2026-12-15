@@ -1,10 +1,10 @@
 # Release von tobrojekt.dev
 
-## Aktueller Kandidat
+## Version 1.0.0
 
-Für die Website ist `1.0.0-rc.1` der erste lokale Kandidat für `v1.0.0`. Das Paket bleibt privat. Die Versionsnummer des Spiels Tetris ist davon unabhängig. Die bisherige Website führte `0.1.0` in `package.json`, ohne einen zugehörigen Git-Tag.
+`v1.0.0` ist die erste stabile Version von [tobrojekt.dev](https://tobrojekt.dev/de/). Das npm-Paket bleibt privat. Die Versionsnummer des Spiels Tetris ist davon unabhängig.
 
-Der Kandidat basiert auf dem Designstand `b1c0c4c`. Er enthält die Wartung ab `a499285` und die [überarbeitete Gestaltung](../design/Portfolio-vNext-plan.md). Der zuletzt über GitHub bestätigte produktive Vergleichsstand war am 15. Dezember 2026 `3aaf034` mit dem bereits veröffentlichten Tetris-Artikel. Die [Abnahme der Gestaltung](../design/Portfolio-vNext-Abnahme.md) beschreibt den Stand vor den Änderungen für die Auslieferung.
+Die freigegebene [Cloudflare-Vorschau](https://902d186f.tobrojekt-dev.pages.dev/de/) stammt vom Commit `34e1f8a` (`1.0.0-rc.1`). Für die stabile Fassung wurden nur die Versionsangaben und die Dokumentation aktualisiert. Der vorherige Produktionsstand war `3aaf034`. Die [Gestaltungsentscheidungen](../design/Portfolio-vNext-plan.md) und die [Abnahme](../design/Portfolio-vNext-Abnahme.md) dokumentieren die Entwicklung der Oberfläche.
 
 ## Lokale Prüfung
 
@@ -49,16 +49,18 @@ Am 15. Dezember 2026 wurden die Einstellungen des Projekts `tobrojekt-dev` und d
 | Produktionsbranch | `main` mit automatischer Veröffentlichung |
 | Vorschauen | Automatische Branch-Deployments sind ausgeschaltet. Die Vorschau-URLs sind öffentlich zugänglich. |
 | Build | Build-System v3, Projektwurzel im Stammverzeichnis, `npm run build`, Ausgabe `dist` |
-| Bisherige Laufzeit | Node 22.23.4 und npm 10.9.9, automatische Installation mit `npm install --progress=false` |
-| Kandidat | `.node-version` gibt Node 24.22.3 vor. In den sichtbaren Einstellungen für Produktion und Vorschau war keine abweichende `NODE_VERSION` gesetzt. |
+| Produktion vor v1.0.0 | Node 22.23.4 und npm 10.9.9, automatische Installation mit `npm install --progress=false` |
+| Vorschau `34e1f8a` | Node 24.22.3 gemäß `.node-version`, `npm clean-install --progress=false` und `npm run build`. Der Schritt `postbuild` bereitete beide Fehlerseiten vor und indexierte zwölf Seiten. |
 
 Der Installationsbefehl aus dem Protokoll und `npm run build` wurden lokal mit beiden Node-Versionen durchgespielt. Das offizielle Node-24-Archiv enthält npm 11.19.1 und ließ die Lockdatei unverändert. npm 10.9.9 entfernte in der temporären Kopie 42 Angaben zu `libc` bei optionalen Paketen. Die aufgelösten Paketversionen blieben gleich. Für die Entwicklung weiterhin `npm ci` verwenden.
 
-Die [Buildumgebung](https://developers.cloudflare.com/pages/configuration/build-image/) unterstützt die Versionsdatei. Beim ersten Cloudflare-Build dieses Kandidaten die tatsächlich gewählte Node-Version, die Installation und den Lauf von `postbuild` im Protokoll prüfen. Die bestehenden [Build-Einstellungen](https://developers.cloudflare.com/pages/configuration/build-configuration/) wurden beibehalten.
+Die [Buildumgebung](https://developers.cloudflare.com/pages/configuration/build-image/) unterstützt die Versionsdatei. Nach Änderungen die tatsächlich gewählte Node-Version, die Installation und den Lauf von `postbuild` im Protokoll prüfen. Die bestehende [Buildkonfiguration](https://developers.cloudflare.com/pages/configuration/build-configuration/) wurde beibehalten.
+
+Das Spiel erlaubt die Einbettung auf `https://tobrojekt.dev` und `http://localhost:4321`. Auf der Vorschau-Domain `pages.dev` funktioniert der separate Spiellink. Die eingebettete Partie nach der Veröffentlichung auf der Hauptdomain prüfen.
 
 ## Freigabe und Rückkehr
 
-1. Vor einem Push über die öffentliche Bereitstellung des Kandidaten entscheiden. Ein Push auf `dev` veröffentlicht den Quellstand auf GitHub und erzeugt bei der aktuellen Einstellung keine automatische Pages-Vorschau. Für eine externe Vorschau gezielt einen freigegebenen Branch auswählen. Die bestehende Freigabe des eingebetteten Spiels für die jeweilige Domain separat prüfen.
-2. Nach der Entscheidung für den stabilen Release `package.json` und die Lockdatei mit `npm version 1.0.0 --no-git-tag-version --ignore-scripts` aktualisieren. Im [Changelog](../../CHANGELOG.md) das tatsächliche Veröffentlichungsdatum eintragen. Tests und Vorschau auf dem endgültigen Stand wiederholen.
-3. Vor dem Wechsel auf `main` den zuletzt funktionierenden Produktionsstand in Cloudflare festhalten. Nach Freigabe den geprüften Stand veröffentlichen, die öffentliche Domain anhand der Tabelle kontrollieren und den produktiven Commit mit `v1.0.0` kennzeichnen.
+1. Vor dem Push prüfen, welche Inhalte öffentlich werden. Für eine gezielte Vorschau in Cloudflare nur den gewählten Branch einschließen. Nach dem Build die vorherigen Branch-Einstellungen wiederherstellen.
+2. Versionsnummer und Lockdatei mit `npm version <version> --no-git-tag-version --ignore-scripts` aktualisieren. Den Platzhalter durch die Zielversion ersetzen, das Veröffentlichungsdatum im [Changelog](../../CHANGELOG.md) eintragen und die Prüfungen wiederholen.
+3. Vor dem Wechsel auf `main` das letzte funktionierende Produktionsdeployment festhalten. Nach Freigabe den geprüften Stand veröffentlichen, die öffentliche Domain anhand der Tabelle kontrollieren und den produktiven Commit mit dem passenden Git-Tag und GitHub-Release kennzeichnen.
 4. Bei einer Regression nach Freigabe zum [letzten funktionierenden Produktionsdeployment zurückkehren](https://developers.cloudflare.com/pages/configuration/rollbacks/). Anschließend die öffentliche Domain erneut prüfen und die Ursache im Repository korrigieren. Den veröffentlichten Tag auf dem ursprünglichen Commit belassen.
