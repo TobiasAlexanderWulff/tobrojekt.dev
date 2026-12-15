@@ -1,4 +1,6 @@
-# Portfolio vNext • Startseite zur lokalen Vorschau
+# Portfolio vNext • Lokale Vorschau
+
+Die Ergebnisse der [Design- und Qualitätsabnahme vom 15. Dezember 2026](Portfolio-vNext-Abnahme.md) ergänzen die folgenden Entwurfsentscheidungen. Die Veröffentlichung bleibt eine eigene Entscheidung.
 
 ## Leitidee
 
@@ -47,7 +49,7 @@ Beim Sigmoid-Spline-Experiment zeigt „Genauigkeit im Vergleich“ die Werte f�
 
 Die Seiten nutzen den weißen Hintergrund, den orangefarbenen Schlusspunkt, dieselbe Schrift und dieselbe Navigation wie die Übersicht. Unter der Trennlinie stehen links das mitlaufende Inhaltsverzeichnis und die Projektdaten, rechts der Artikel. Auf mobilen Geräten ist das Verzeichnis aufklappbar. Links und Diagrammwerte funktionieren auch ohne zusätzliche Visualisierungsbibliothek.
 
-## Kleine nächste Schritte
+## Prüfschritte für die Vorschau
 
 1. **Startseite ausprobieren.** Ohne Erklärung ein Projekt, die komplette Liste und GitHub finden. Mit 320, 390, 844 und 1440 px, Tastatur, beiden Sprachen und Farbschemata prüfen. Bildgröße und Lesbarkeit beurteilen.
 2. **Projektliste ausprobieren.** Ohne Umweg zur laufenden Partie gelangen, den Artikel getrennt öffnen und auf Deutsch und Englisch zwischen Studie und Experiment unterscheiden. Suche oder Filter erst bei Bedarf.

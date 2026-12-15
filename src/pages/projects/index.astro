@@ -16,7 +16,7 @@ const labels = new Map((await getCollection('tags')).map(({ data }) => [data.id,
 
 <Base title={`${copy.heading} – ${dictionary.site.name}`} description={copy.metaDescription}>
   <section class="portfolio-width" aria-labelledby="project-heading">
-    <h1 id="project-heading">
+    <h1 id="project-heading" class="portfolio-title">
       {copy.heading}
       <span class="text-[#ff7300]">.</span>
     </h1>
@@ -31,14 +31,3 @@ const labels = new Map((await getCollection('tags')).map(({ data }) => [data.id,
     )}
   </section>
 </Base>
-
-<style>
-  h1 {
-    margin-top: clamp(2.25rem, 3.4vw, 3.125rem);
-    margin-bottom: clamp(0.75rem, 1.78vw, 1.65rem);
-    font-size: clamp(2.375rem, 4.2vw, 3.875rem);
-    font-weight: 750;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-  }
-</style>

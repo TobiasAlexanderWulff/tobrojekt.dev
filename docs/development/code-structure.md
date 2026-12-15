@@ -38,6 +38,12 @@ This document captures the current stack-specific implementation details that co
 - `src/components/home/About.astro` renders the localized profile and `Toolbox.astro` lists the tools. Keep the `{project}` placeholder once in each translation of `aboutGame`. The paragraph is conditional on the public Tetris article. Its fragment matches the localized heading on combo sound.
 - The desk is a decorative `picture` with a light fallback. `ThemeToggle.astro` selects the responsive dark source through its media attribute. Astro generates WebP sizes from the two local PNGs. The browser requests one variant at a time. `LangToggle.astro` keeps `#about` and `#projects` only on the homepage.
 
+## Project previews and keyboard access
+
+- `ProjectImage.astro` asks Astro to generate WebP sizes for referenced local PNGs under `public/projects/<slug>/`. Keep the original URL as `src` and as the destination of gallery and plot links. Other sources keep their original URL without a generated `srcset`. The project import and public visibility checks still apply.
+- The first link in `Base.astro` jumps to `#main-content`. The article outline is a labelled navigation region. Keep visible focus rings outside clipping containers. The gallery respects reduced motion.
+- The game menu cycles Tab within its own dialog. The new-tab link before the frame provides keyboard access to the same URL. Keep the live game available for pointer and touch input. When changing the embed, check for unsolicited focus both during loading and after the menu appears. See the [local review](../design/Portfolio-vNext-Abnahme.md).
+
 ## Project detail pages
 
 - `src/pages/projects/[slug].astro` resolves the public entry and its translated MDX headings. The shared model in `src/lib/project-detail.ts` supplies links, dates and status for the components in `src/components/projects/detail/`.

@@ -16,7 +16,7 @@ const dateFormat = new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', 
 });
 ---
 
-<aside class="guide">
+<div class="guide">
   <details open data-story-guide>
     <summary>{tocTitle}</summary>
     <nav aria-label={tocTitle}>
@@ -67,7 +67,7 @@ const dateFormat = new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', 
       {tags.length > 0 && <p>{tags.join('\u00a0· ')}</p>}
     </div>
   </details>
-</aside>
+</div>
 <script>
   const guide = document.querySelector<HTMLDetailsElement>('[data-story-guide]');
   if (guide) {

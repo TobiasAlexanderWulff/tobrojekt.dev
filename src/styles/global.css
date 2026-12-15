@@ -181,8 +181,46 @@
   width: min(90%, 82.5rem);
   margin-inline: auto;
 }
+.portfolio-title {
+  margin-top: clamp(2.25rem, 3.4vw, 3.125rem);
+  margin-bottom: clamp(0.75rem, 1.78vw, 1.65rem);
+  font-size: clamp(2.375rem, 4.2vw, 3.875rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+/* The ring sits outside the control, so it must contrast with the surrounding page. */
+:root {
+  --focus-ring: #1d4ed8;
+}
+.dark {
+  --focus-ring: #93c5fd;
+}
 nav.portfolio-width button:focus-visible,
-.portfolio-width :where(a:not(h3 a)):focus-visible {
-  outline: 2px solid currentColor;
+.portfolio-width :where(a:not(h3 a), summary):focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
+}
+.skip-link {
+  position: absolute;
+  inset: 0.75rem auto auto max(5%, 50% - 41.25rem);
+  z-index: 20;
+  width: min(55vw, 12.5rem);
+  text-align: center;
+  padding: 0.75rem 0.65rem;
+  border-radius: .5rem;
+  background: #0f172a;
+  color: #fff;
+  font-weight: 650;
+  transform: translateY(calc(-100% - 2rem));
+}
+@media (min-width: 46rem) {
+  .skip-link {
+    top: 1.1rem;
+  }
+}
+.skip-link:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  transform: none;
 }

@@ -72,7 +72,9 @@ const resources = resolvedLinks.filter((link) => link.rel !== 'demo');
   {story === 'study' && <StudyComparison locale={locale} />}
   {story === 'voice' && <VoiceComparison locale={locale} />}
   {story === 'spline' && <SplineComparison locale={locale} />}
-  {story === 'game' && inlineDemoUrl && <ProjectDemo src={inlineDemoUrl} title={localizedTitle} />}
+  {story === 'game' && inlineDemoUrl && (
+    <ProjectDemo src={inlineDemoUrl} title={localizedTitle} game />
+  )}
 </header>
 
 <style>

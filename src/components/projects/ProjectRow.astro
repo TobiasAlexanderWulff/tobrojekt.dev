@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getDictionary, localizePath, resolveLocalizedValue, type Locale } from '~/lib/i18n';
 import Arrow from '~/components/Arrow.astro';
+import ProjectImage from './ProjectImage.astro';
 import ProjectPlot from './ProjectPlot.astro';
 import { artwork } from './artwork';
 
@@ -37,13 +38,12 @@ function tagLabel(tag: string) {
         <ProjectPlot plot={diagram} />
       ) : (
         cover && (
-          <img
+          <ProjectImage
+            variant="cover"
             src={cover.src}
             width={cover.width}
             height={cover.height}
             alt=""
-            loading="lazy"
-            decoding="async"
             class="block h-auto w-full"
           />
         )

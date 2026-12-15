@@ -59,8 +59,9 @@ const resolvedDescription =
     </script>
   </head>
   <body class="flex min-h-screen flex-col bg-white text-slate-900 motion-safe:transition-colors motion-safe:duration-200 dark:bg-slate-950 dark:text-slate-100">
+    <a class="skip-link" href="#main-content">{dictionary.nav.skipToContent}</a>
     <SiteHeader locale={locale} />
-    <main class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
     <SiteFooter locale={locale} />

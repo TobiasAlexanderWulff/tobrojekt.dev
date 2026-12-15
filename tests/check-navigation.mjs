@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 /** Read just the body-level landmarks, apart from article headers and outlines. */
 export function checkNavigation(doc, path, elements, attr) {
   const body = [...elements(doc)].find((node) => node.tagName === 'body');
+  const firstLink = [...elements(body)].find((node) => node.tagName === 'a');
+  const main = body.childNodes.find((node) => node.tagName === 'main');
+  assert.equal(attr(firstLink, 'href'), '#main-content', path);
+  assert.equal(attr(main, 'id'), 'main-content', path);
+  assert.equal(attr(main, 'tabindex'), '-1', path);
   const headers = body.childNodes.filter((node) => node.tagName === 'header');
   const footers = body.childNodes.filter((node) => node.tagName === 'footer');
   assert.equal(headers.length, 1, path);

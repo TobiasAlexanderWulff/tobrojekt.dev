@@ -8,6 +8,7 @@ The format is inspired by Keep a Changelog. Semantic Versioning will be adopted 
 
 ### Changed
 
+- Improved keyboard navigation, focus visibility and reduced motion in the local preview. Project images now use responsive WebP previews with the original PNGs available at full size. The empty blog index links back to the projects.
 - Updated the local navigation and footer in both languages. The mobile menu supports keyboard dismissal and keeps links available without JavaScript. Smaller logo assets, active section markers, a dotted landscape and a back-to-top link now appear across the site.
 - Refreshed the bilingual About section in the local preview with a personal note on the music in Tetris, day and night illustrations of a desk with a home server and grouped tools. The language switch preserves homepage anchors, and the mobile menu closes on a jump to About.
 - Extended the local portfolio preview to Local Voice Agent and the sigmoid spline experiment in English and German. The articles now illustrate interruptions and compare three datasets with keyboard-accessible controls. All five experiment plots link to their full size. The German captions now follow the heatmaps' colour scale.

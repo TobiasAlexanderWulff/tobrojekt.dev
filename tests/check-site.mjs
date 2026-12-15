@@ -79,11 +79,49 @@ function checkHomepage(doc, localePrefix) {
   return featured.map((href) => href.slice(localePrefix.length));
 }
 
+/** Keep responsive previews and the unmodified public images reachable independently. */
+function checkProjectImage(attrs, file) {
+  assert(attrs.width && attrs.height && attrs.sizes, file + ' incomplete preview dimensions');
+  assert.equal(attrs.loading, 'lazy', file);
+  const variants = attrs.srcset?.split(',') ?? [];
+  assert(variants.length >= 2, file + ' missing image sizes');
+  for (const variant of variants) assert.match(variant.trim(), /\.webp \d+w$/, file);
+}
+
+/** An empty blog index should give visitors one way back to the work. */
+function checkBlogIndex(doc, file) {
+  const main = [...elements(doc)].find((node) => node.tagName === 'main');
+  const nodes = [...elements(main)];
+  const prefix = file.startsWith('de/') ? '/de/' : '/';
+  const empty = ![...files].some(
+    (item) =>
+      item.startsWith(prefix.slice(1) + 'blogs/') && item !== file && item.endsWith('/index.html'),
+  );
+  if (empty) {
+    assert.equal(nodes.filter((node) => node.tagName === 'p').length, 1, file);
+    const links = nodes.filter((node) => node.tagName === 'a');
+    assert.deepEqual(
+      links.map((node) => attr(node, 'href')),
+      [prefix + 'projects'],
+      file,
+    );
+  }
+}
+
 const featuredByLocale = new Map();
 for (const file of files) {
   if (!file.endsWith('index.html')) continue;
   const url = new URL('/' + file.slice(0, -10), site);
-  const doc = parse(await readFile(join('dist', file), 'utf8'));
+  const doc = parse(await readFile(join('dist', file), 'utf8'), {
+    /** Reject duplicates before the HTML parser silently discards them. */
+    onParseError(issue) {
+      assert.notEqual(
+        issue.code,
+        'duplicate-attribute',
+        file + ' duplicate attribute at ' + issue.startOffset,
+      );
+    },
+  });
   if (file === 'index.html' || file === 'de/index.html') {
     const prefix = file.startsWith('de/') ? '/de' : '';
     featuredByLocale.set(prefix, checkHomepage(doc, prefix));
@@ -91,6 +129,7 @@ for (const file of files) {
   if (file === 'projects/index.html' || file === 'de/projects/index.html') {
     await checkProjectIndex(doc, file.startsWith('de/') ? '/de' : '', elements);
   }
+  if (file === 'blogs/index.html' || file === 'de/blogs/index.html') checkBlogIndex(doc, file);
   checkNavigation(doc, url.pathname, elements, attr);
   checkStory(doc, url.pathname, elements);
   const ids = new Set();
@@ -104,7 +143,12 @@ for (const file of files) {
     }
     if (node.tagName === 'html')
       assert.equal(attrs.lang, file.startsWith('de/') ? 'de' : 'en', file);
-    if (node.tagName === 'img') assert('alt' in attrs, file + ' missing alt');
+    if (node.tagName === 'img') {
+      assert('alt' in attrs, file + ' missing alt');
+      if (/^\/projects\/(tetris|spline-vgp-projekt)\/[^/]+\.png$/.test(attrs.src)) {
+        checkProjectImage(attrs, file);
+      }
+    }
     for (const value of [
       attrs.href,
       attrs.src,

@@ -1,4 +1,5 @@
 ---
+import ProjectImage from './projects/ProjectImage.astro';
 import { resolveLocale, resolveLocalizedValue, type LocalizedValue } from '~/lib/i18n';
 
 type GalleryImage = {
@@ -21,6 +22,7 @@ type Props = {
   labels: GalleryLabels;
 };
 
+/** Open the original images in a keyboard-operated dialog from the responsive gallery. */
 const props = Astro.props as Props;
 const locale = resolveLocale(Astro.currentLocale);
 const images = props.images.map((image) => ({
@@ -35,11 +37,11 @@ const labels = props.labels;
     <section class="mt-8">
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((img, index) => (
-          <li class="border rounded overflow-hidden border-slate-200 dark:border-slate-700">
+          <li class="rounded border border-slate-200 dark:border-slate-700">
             <a
               href={img.src}
               class:list={[
-                'group relative flex w-full items-center justify-center bg-slate-50 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-slate-900 dark:focus-visible:ring-offset-slate-950',
+                'group relative flex w-full items-center justify-center overflow-hidden rounded bg-slate-50 dark:bg-slate-900',
                 img.width && img.height && img.width > img.height ? 'aspect-video' : 'h-64',
               ]}
               data-gallery-open
@@ -52,14 +54,13 @@ const labels = props.labels;
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img
+              <ProjectImage
+                variant="gallery"
                 src={img.src}
                 alt={img.alt}
                 width={img.width}
                 height={img.height}
-                loading="lazy"
-                decoding="async"
-                class="max-h-full max-w-full object-contain transition duration-200 group-hover:scale-105"
+                class="max-h-full max-w-full object-contain motion-safe:transition motion-safe:duration-200 motion-safe:group-hover:scale-105"
               />
             </a>
           </li>
@@ -446,11 +447,15 @@ const labels = props.labels;
       dialog[data-gallery-dialog]::backdrop {
         background: rgba(5, 7, 18, 0.88);
         backdrop-filter: blur(18px);
-        animation: gallery-backdrop-fade 200ms ease;
       }
 
-      dialog[data-gallery-dialog][data-state='open'] .gallery-lightbox__body {
-        animation: gallery-body-enter 190ms ease;
+      @media (prefers-reduced-motion: no-preference) {
+        dialog[data-gallery-dialog]::backdrop {
+          animation: gallery-backdrop-fade 200ms ease;
+        }
+        dialog[data-gallery-dialog][data-state='open'] .gallery-lightbox__body {
+          animation: gallery-body-enter 190ms ease;
+        }
       }
 
       .dark dialog[data-gallery-dialog] {

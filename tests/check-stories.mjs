@@ -24,6 +24,15 @@ export function checkStory(doc, path, elements) {
   const links = nodes.filter((node) => node.tagName === 'a');
   const sections = nodes.filter((node) => ['h2', 'h3'].includes(node.tagName) && attr(node, 'id'));
   const contents = links.filter((node) => attr(node, 'data-toc-link') !== undefined);
+  const guide = nodes.find((node) => attr(node, 'data-story-guide') !== undefined);
+  const outline = [...elements(guide)].find((node) => node.tagName === 'nav');
+  assert(attr(outline, 'aria-label'), path + ' missing outline name');
+  assert.notEqual(guide.parentNode.tagName, 'aside', path + ' nested complementary landmark');
+  assert.equal(
+    [...elements(outline)].filter((n) => n.tagName === 'a').length,
+    contents.length,
+    path,
+  );
   assert(sections.length > 0, path + ' lost the article');
   assert.deepEqual(
     contents.map((node) => attr(node, 'href')),
@@ -37,6 +46,9 @@ export function checkStory(doc, path, elements) {
   if (match[2] === 'tetris') {
     assert.equal(frames.length, 1, path);
     assert(attr(frames[0], 'title'));
+    assert.equal(attr(frames[0], 'tabindex'), '-1');
+    assert.equal(attr(frames[0], 'loading'), 'lazy');
+    assert.equal(attr(links[1], 'href'), attr(frames[0], 'src'), 'Keyboard route to the game');
     assert.equal(attr(frames[0], 'src'), 'https://tetris.tobrojekt.dev/');
     const repo = 'https://github.com/TobiasAlexanderWulff/tetris';
     for (const href of [attr(frames[0], 'src'), repo, repo + '/releases/tag/v2.0.0']) {
@@ -47,6 +59,11 @@ export function checkStory(doc, path, elements) {
     }
     const gallery = links.filter((node) => attr(node, 'data-gallery-open') !== undefined);
     assert.equal(gallery.length, 3, path);
+    for (const link of gallery) {
+      const thumbnail = [...elements(link)].find((node) => node.tagName === 'img');
+      assert.equal(attr(thumbnail, 'src'), attr(link, 'href'), path);
+      assert.equal(attr(link, 'data-gallery-src'), attr(link, 'href'), path);
+    }
     assert.match(attr(gallery[0], 'aria-label'), de ? /zehnten/ : /tenth/);
     return;
   }

@@ -1,15 +1,58 @@
 ---
-/** Embed the declared HTTPS demo without granting any new permissions. */
-const { src, title } = Astro.props as { src: string; title: string };
+/** Embed a public demo and keep the game menu out of the article's Tab order. */
+interface Props {
+  src: string;
+  title: string;
+  game?: boolean;
+}
+const { src, title, game = false } = Astro.props;
 ---
 
 <div class="relative aspect-video max-h-[82svh] w-full max-md:portrait:aspect-auto max-md:portrait:h-[74svh]">
+  <!-- The game cycles Tab inside its menu. The preceding new-tab link provides keyboard access. -->
   <iframe
     src={src}
     title={`${title} demo`}
     loading="lazy"
+    tabindex={game ? -1 : undefined}
     allow="autoplay; fullscreen; clipboard-write; gamepad"
     referrerpolicy="strict-origin-when-cross-origin"
     class="absolute inset-0 w-full h-full"
   ></iframe>
+  {game && (
+    <script is:inline>
+      /** The external menu can focus itself before or after load. Only intercept its first focus. */
+      (() => {
+        const frame = document.currentScript.previousElementSibling;
+        const guard = new AbortController();
+        const { signal } = guard;
+        let reader = document.activeElement;
+        document.addEventListener('focusin', (event) => {
+          if (event.target !== frame) reader = event.target;
+        }, { signal });
+
+        /** Firefox can move into the frame without blurring the parent window. */
+        function restoreReader() {
+          if (document.activeElement !== frame) return;
+          // Let the game finish focusing its initial button before restoring the reading position.
+          requestAnimationFrame(() => {
+            if (signal.aborted) return;
+            guard.abort();
+            if (document.activeElement !== frame) return;
+            frame.blur();
+            // With no previous control, the next Tab should still reach the skip link.
+            if (reader === document.body) reader.tabIndex = -1;
+            reader.focus({ preventScroll: true });
+            if (reader === document.body) reader.removeAttribute('tabindex');
+          });
+        }
+        window.addEventListener('blur', restoreReader, { signal });
+        document.addEventListener('focusout', restoreReader, { signal });
+        frame.addEventListener('load', () => {
+          restoreReader();
+          frame.addEventListener('pointerenter', () => guard.abort(), { signal });
+        }, { signal });
+      })();
+    </script>
+  )}
 </div>

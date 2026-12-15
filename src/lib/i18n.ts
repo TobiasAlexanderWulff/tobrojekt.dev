@@ -27,6 +27,7 @@ export type Dictionary = {
   };
   nav: {
     primary: string;
+    skipToContent: string;
     menu: string;
     home: string;
     projects: string;
@@ -84,7 +85,6 @@ export type Dictionary = {
     metaDescription: string;
     description: string;
     recentHeading: string;
-    recentEmpty: string;
     allHeading: string;
     allEmpty: string;
   };
@@ -106,6 +106,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     nav: {
       primary: 'Main navigation',
+      skipToContent: 'Skip to content',
       menu: 'Menu',
       home: 'Home',
       projects: 'Projects',
@@ -185,14 +186,12 @@ const dictionaries: Record<Locale, Dictionary> = {
       },
     },
     blogIndex: {
-      heading: 'Blogs',
-      metaDescription: 'My blogs all around programming',
-      description:
-        'Here I share my blogs on various programming-related topics.\n\nYou might find something interesting.',
+      heading: 'Blog',
+      metaDescription: 'Notes on programming and software projects by Tobias Wulff.',
+      description: 'I write about programming and my software projects here.',
       recentHeading: 'Recently Added',
-      recentEmpty: 'No recent blogs found.',
-      allHeading: 'All Blogs',
-      allEmpty: 'No blogs found.',
+      allHeading: 'All posts',
+      allEmpty: 'I haven’t published any posts here yet.',
     },
   },
   de: {
@@ -209,6 +208,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     nav: {
       primary: 'Hauptnavigation',
+      skipToContent: 'Zum Inhalt',
       menu: 'Menü',
       home: 'Start',
       projects: 'Projekte',
@@ -295,14 +295,12 @@ const dictionaries: Record<Locale, Dictionary> = {
       },
     },
     blogIndex: {
-      heading: 'Blogs',
-      metaDescription: 'Hier poste ich meine Blogs',
-      description:
-        'Hier poste ich meine Blogs zu verschiedenen Themen rund ums Programmieren. Vielleicht findest du etwas, das dich interessiert. ',
+      heading: 'Blog',
+      metaDescription: 'Beiträge von Tobias Wulff über Programmierung und Softwareprojekte.',
+      description: 'Hier schreibe ich übers Programmieren und meine Softwareprojekte.',
       recentHeading: 'Kürzlich hinzugefügt',
-      recentEmpty: 'Keine kürzlich hinzugefügten Blogs gefunden.',
-      allHeading: 'Alle Blogs',
-      allEmpty: 'Keine Blogs gefunden.',
+      allHeading: 'Alle Beiträge',
+      allEmpty: 'Hier habe ich noch keine Beiträge veröffentlicht.',
     },
   },
 };

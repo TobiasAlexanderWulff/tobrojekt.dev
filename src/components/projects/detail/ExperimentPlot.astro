@@ -1,5 +1,6 @@
 ---
 import { resolveLocale } from '~/lib/i18n';
+import ProjectImage from '../ProjectImage.astro';
 import Arrow from '~/components/Arrow.astro';
 
 /** Keep each original experiment plot readable in the article and link to its full resolution. */
@@ -17,7 +18,7 @@ const expand = resolveLocale(Astro.currentLocale) === 'de' ? 'Originalgröße' :
 
 <figure>
   <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${expand} · ${alt}`}>
-    <img src={src} {alt} {width} {height} loading="lazy" decoding="async" />
+    <ProjectImage variant="plot" {src} {alt} {width} {height} />
     <span>
       {expand} <Arrow direction="external" />
     </span>
@@ -33,7 +34,7 @@ const expand = resolveLocale(Astro.currentLocale) === 'de' ? 'Originalgröße' :
     position: relative;
     cursor: zoom-in;
   }
-  figure a img {
+  figure a :global(img) {
     padding: 0.5rem;
     background: white;
     width: 100%;
@@ -60,9 +61,5 @@ const expand = resolveLocale(Astro.currentLocale) === 'de' ? 'Originalgröße' :
       float: none;
       margin-left: 0;
     }
-  }
-  a:focus-visible img {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
   }
 </style>
